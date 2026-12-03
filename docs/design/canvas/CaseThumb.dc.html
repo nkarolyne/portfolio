@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case image placeholder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div role="img" aria-label="{{alt}}" style="width:100%;aspect-ratio:16/10;position:relative;overflow:hidden;border-radius:2px;font-family:Manrope,sans-serif;color:#0B0B0C">
+<sc-if value="{{dark}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;background:#16161A"></div></sc-if>
+<sc-if value="{{light}}" hint-placeholder-val="{{true}}"><div style="position:absolute;inset:0;background:#E9E6E0"></div></sc-if>
+
+<sc-if value="{{zoomed}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:0;transform:scale(1.03)">
+<sc-if value="{{renner}}" hint-placeholder-val="{{true}}"><div style="position:absolute;left:50%;top:12%;width:36%;height:100%;transform:translateX(-50%);background:#FAFAF7;border-radius:4px 4px 0 0;padding:8% 7%;box-sizing:border-box"><div style="height:5px;width:40%;background:#D6D3CC"></div><p style="margin:14% 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:17px;line-height:1.05;letter-spacing:-.02em">Seu pedido está a caminho</p><div style="height:5px;width:90%;background:#D6D3CC;margin-top:10%"></div><div style="height:5px;width:70%;background:#D6D3CC;margin-top:5px"></div><div style="margin-top:14%;height:26px;background:#0B0B0C;color:#FAFAF7;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700">Acompanhar pedido</div></div></sc-if>
+<sc-if value="{{chat}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:14% 16%;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:11px;line-height:1.35"><div style="align-self:flex-end;max-width:60%;background:#0B0B0C;color:#FAFAF7;border-radius:4px;padding:7px 10px">cancel my thing</div><div style="align-self:flex-start;max-width:70%;background:#FAFAF7;border-radius:4px;padding:7px 10px">I can cancel an order or a subscription. Which one?</div><div style="align-self:flex-start;display:flex;gap:6px"><span style="border:1px solid #0B0B0C;border-radius:3px;padding:3px 8px">Order</span><span style="border:1px solid #0B0B0C;border-radius:3px;padding:3px 8px">Subscription</span></div></div></sc-if>
+<sc-if value="{{dita}}" hint-placeholder-val="{{false}}"><div style="position:absolute;left:10%;right:10%;top:12%;bottom:0;background:#FAFAF7;border-radius:4px 4px 0 0;display:grid;grid-template-columns:28% 1fr;font-size:10px;line-height:1.4"><div style="border-right:1px solid rgba(11,11,12,.12);padding:10px;display:flex;flex-direction:column;gap:6px"><div style="height:4px;width:80%;background:#D6D3CC"></div><div style="height:4px;width:60%;background:#0B0B0C"></div><div style="height:4px;width:70%;background:#D6D3CC"></div><div style="height:4px;width:50%;background:#D6D3CC"></div></div><div style="padding:10px 12px"><p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:13px;line-height:1.1">Enviar um relatório de despesas</p><ol style="margin:6px 0 0;padding-left:14px"><li>Abra o relatório em <b>Meus relatórios</b>.</li><li>Confira o valor total.</li><li>Anexe os recibos.</li><li>Clique em <b>Enviar</b>.</li></ol></div></div></sc-if>
+</div></sc-if>
+
+<sc-if value="{{still}}" hint-placeholder-val="{{true}}"><div style="position:absolute;inset:0">
+<sc-if value="{{renner}}" hint-placeholder-val="{{true}}"><div style="position:absolute;left:50%;top:12%;width:36%;height:100%;transform:translateX(-50%);background:#FAFAF7;border-radius:4px 4px 0 0;padding:8% 7%;box-sizing:border-box"><div style="height:5px;width:40%;background:#D6D3CC"></div><p style="margin:14% 0 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:17px;line-height:1.05;letter-spacing:-.02em">Seu pedido está a caminho</p><div style="height:5px;width:90%;background:#D6D3CC;margin-top:10%"></div><div style="height:5px;width:70%;background:#D6D3CC;margin-top:5px"></div><div style="margin-top:14%;height:26px;background:#0B0B0C;color:#FAFAF7;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700">Acompanhar pedido</div></div></sc-if>
+<sc-if value="{{chat}}" hint-placeholder-val="{{false}}"><div style="position:absolute;inset:14% 16%;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:11px;line-height:1.35"><div style="align-self:flex-end;max-width:60%;background:#0B0B0C;color:#FAFAF7;border-radius:4px;padding:7px 10px">cancel my thing</div><div style="align-self:flex-start;max-width:70%;background:#FAFAF7;border-radius:4px;padding:7px 10px">I can cancel an order or a subscription. Which one?</div><div style="align-self:flex-start;display:flex;gap:6px"><span style="border:1px solid #0B0B0C;border-radius:3px;padding:3px 8px">Order</span><span style="border:1px solid #0B0B0C;border-radius:3px;padding:3px 8px">Subscription</span></div></div></sc-if>
+<sc-if value="{{dita}}" hint-placeholder-val="{{false}}"><div style="position:absolute;left:10%;right:10%;top:12%;bottom:0;background:#FAFAF7;border-radius:4px 4px 0 0;display:grid;grid-template-columns:28% 1fr;font-size:10px;line-height:1.4"><div style="border-right:1px solid rgba(11,11,12,.12);padding:10px;display:flex;flex-direction:column;gap:6px"><div style="height:4px;width:80%;background:#D6D3CC"></div><div style="height:4px;width:60%;background:#0B0B0C"></div><div style="height:4px;width:70%;background:#D6D3CC"></div><div style="height:4px;width:50%;background:#D6D3CC"></div></div><div style="padding:10px 12px"><p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:13px;line-height:1.1">Enviar um relatório de despesas</p><ol style="margin:6px 0 0;padding-left:14px"><li>Abra o relatório em <b>Meus relatórios</b>.</li><li>Confira o valor total.</li><li>Anexe os recibos.</li><li>Clique em <b>Enviar</b>.</li></ol></div></div></sc-if>
+</div></sc-if>
+
+<span style="position:absolute;left:10px;bottom:8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:#55524E;background:#E9E6E0;padding:1px 4px">[PLACEHOLDER]</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["renner","chat","dita"],"default":"renner"},"dark":{"editor":"boolean","default":false},"zoom":{"editor":"boolean","default":false},"$preview":{"width":410,"height":256}}'>
+class Component extends DCLogic {
+renderVals() {
+const k = this.props.kind ?? 'renner';
+const z = this.props.zoom === true || this.props.zoom === 'true';
+const d = this.props.dark === true || this.props.dark === 'true';
+const alts = { renner: 'Renner app screen with interface text highlighted', chat: 'Chatbot conversation bubbles', dita: 'Help center topic with numbered steps' };
+return { renner: k === 'renner', chat: k === 'chat', dita: k === 'dita', zoomed: z, still: !z, dark: d, light: !d, alt: alts[k] || '' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+:root {
+  /* color · light */
+  --color-bg: #FAFAF7; --color-text: #0B0B0C; --color-text-muted: #55524E;
+  --color-rule: rgba(11,11,12,.12); --color-accent: #6B0F24; --color-accent-text: #6B0F24;
+  --color-on-accent: #FAFAF7; --color-band: #0B0B0C; --color-screen: #1E1E22;
+  --color-placeholder: #E9E6E0; --color-mark: rgba(107,15,36,.12);
+  /* type */
+  --font-display: "Bricolage Grotesque", sans-serif; --font-text: "Manrope", sans-serif; --font-mono: "JetBrains Mono", monospace;
+  --fs-168: 168px; --fs-120: 120px; --fs-88: 88px; --fs-64: 64px; --fs-44: 44px; --fs-30: 30px;
+  --fs-22: 22px; --fs-19: 19px; --fs-16: 16px; --fs-14: 14px; --fs-12: 12px;
+  --lh-display: .98; --lh-lead: 1.3; --lh-text: 1.6;
+  /* layout */
+  --content-max: 1280px; --cols: 12; --gutter: 24px;
+  --margin-desktop: 80px; --margin-tablet: 40px; --margin-mobile: 20px;
+  --measure: 66ch; --text-col-max: 680px;
+  /* space */
+  --space-section: 152px; --space-section-tablet: 80px; --space-section-mobile: 64px;
+  --space-lead-text: 24px; --space-text-block: 56px; --space-block-block: 96px;
+  /* shape, focus, touch */
+  --radius: 4px; --radius-tag: 2px; --rule: 1px;
+  --focus-width: 2px; --focus-offset: 3px; --focus-color: #6B0F24; --focus-on-accent: #FAFAF7;
+  --touch-min: 48px;
+  /* motion */
+  --dur-reveal: 600ms; --dur-hover: 240ms; --dur-fade: 150ms; --zoom-hover: 1.03;
+  /* breakpoints (reference): mobile < 768, tablet 768–1023, desktop >= 1024 */
+}
+[data-theme="dark"] {
+  --color-bg: #0B0B0C; --color-text: #F4F2EE; --color-text-muted: #B9B5AE;
+  --color-rule: rgba(255,255,255,.14); --color-accent-text: #E29AA8;
+  --color-band: #16161A; --color-placeholder: #1E1E22; --color-mark: rgba(226,154,168,.16);
+  --focus-color: #E29AA8;
+}

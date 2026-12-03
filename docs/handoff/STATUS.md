@@ -1,6 +1,6 @@
 # STATUS — Portfólio Nicole (v2)
 
-> **TL;DR (03/12/2026):** F0 técnica pronta: repo `nkarolyne/portfolio` com Pages + CI, staging no ar **com noindex** (https://nkarolyne.github.io/portfolio/). **Gate F0 não passou:** faltam itens da seção 11 (material da Nicole). **F2 bloqueada:** falta o export do canvas (`design-export-2026-12-03.zip` → `docs/design/`).
+> **TL;DR (03/12/2026):** F0 técnica pronta: repo `nkarolyne/portfolio` com Pages + CI, staging no ar **com noindex** (https://nkarolyne.github.io/portfolio/). **Gate F0 não passou:** faltam itens da seção 11 (material da Nicole). **Export do canvas em `docs/design/`** (03/12, versão `1796326769-b1ba`) + `DECISOES.md` + `src/styles/tokens.css`: pré-requisito da F2 cumprido. Falta escolher Hero A/B.
 
 ## F0 Intake
 
@@ -24,8 +24,8 @@
 - `estudos/` ainda não copiado para `public/estudos` (F2).
 
 ## Bloqueios
-1. **Export do canvas** ausente: sem `docs/design/` (HANDOFF.md, tokens.css, canvas/) não começa F2 (§4.4).
+1. ~~Export do canvas~~ resolvido 03/12: baixado direto do artifact (zip não estava no Downloads; conteúdo idêntico, hashes conferidos).
 2. **Material da Nicole** (§11): foto, cargo/data, CV EN, hero A/B, cases 2–3 pessoais?, case 3 = DITA?, domínio.
 
 ## Próximo
-- Com o zip: descompactar em `docs/design/`, criar `DECISOES.md`, copiar `tokens.css` → `src/styles/`. Aí F1 (A1 ∥ A2) / F2.
+- F1 (A1 ∥ A2: `CONTENT.md`, `DESIGN.md` v2 conferido contra o canvas) → gate humano. F2 (A3 ∥ A7) pode começar com conteúdo `[TODO-NICOLE]`.

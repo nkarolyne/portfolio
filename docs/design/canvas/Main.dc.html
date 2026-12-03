@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home desktop · Hero A</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B0B0C}a:hover{color:#6B0F24}
+.grain{background-image:radial-gradient(rgba(250,250,247,.07) 1px,transparent 1px);background-size:3px 3px}
+a:focus-visible,button:focus-visible{outline:2px solid #6B0F24;outline-offset:3px}
+.on-burgundy a:focus-visible{outline:2px solid #FAFAF7;outline-offset:3px}
+</style>
+</helmet>
+<div style="width:1440px;background:#FAFAF7;color:#0B0B0C;font-family:Manrope,sans-serif;font-size:16px;line-height:1.6">
+
+<header style="position:sticky;top:0;background:#FAFAF7;border-bottom:1px solid rgba(11,11,12,.12)">
+<nav aria-label="Main" style="max-width:1280px;margin:0 auto;padding:0 80px;height:72px;display:flex;align-items:center;justify-content:space-between">
+<a href="#top" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em;text-decoration:none">Nicole Karolyne</a>
+<div style="display:flex;align-items:center;gap:40px;font-size:16px">
+<a href="#work" style="text-decoration:none">Work</a>
+<a href="#about" style="text-decoration:none">About</a>
+<a href="#cv" style="text-decoration:none">CV</a>
+<button aria-label="Switch to dark theme" style="width:44px;height:44px;border:1px solid rgba(11,11,12,.12);border-radius:4px;background:transparent;font-size:19px;color:#0B0B0C;cursor:pointer">◐</button>
+</div>
+</nav>
+</header>
+
+<section id="top" style="max-width:1280px;margin:0 auto;padding:120px 80px 140px">
+<p style="margin:0 0 48px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;color:#55524E">SENIOR CONTENT DESIGNER · UX WRITER</p>
+<h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:168px;line-height:.92;letter-spacing:-.045em">Clarity is a<br><em style="font-style:normal;text-decoration:underline;text-decoration-color:#6B0F24;text-decoration-thickness:10px;text-underline-offset:18px">design decision.</em></h1>
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-top:88px">
+<div style="grid-column:1 / span 6">
+<p style="margin:0;font-size:19px;line-height:1.55;max-width:600px">Product content, voice &amp; tone systems, and technical documentation. Based in Brazil, working in English and Portuguese.</p>
+<p style="margin:24px 0 0;font-family:'JetBrains Mono',monospace;font-size:14px;color:#55524E">Lojas Renner · Santander · PUCRS · English C1</p>
+</div>
+<div style="grid-column:8 / span 5;display:flex;gap:12px;align-items:flex-end;justify-content:flex-end;flex-wrap:wrap">
+<a href="#work" style="display:inline-flex;align-items:center;height:52px;padding:0 24px;background:#0B0B0C;color:#FAFAF7;text-decoration:none;font-weight:700;border-radius:4px">See work ↓</a>
+<a href="#cv" style="display:inline-flex;align-items:center;height:52px;padding:0 20px;border:1px solid rgba(11,11,12,.12);text-decoration:none;border-radius:4px">CV ↓</a>
+<a href="#in" style="display:inline-flex;align-items:center;height:52px;padding:0 20px;border:1px solid rgba(11,11,12,.12);text-decoration:none;border-radius:4px">LinkedIn ↗</a>
+<a href="#mail" style="display:inline-flex;align-items:center;height:52px;padding:0 20px;border:1px solid rgba(11,11,12,.12);text-decoration:none;border-radius:4px">Email</a>
+</div>
+</div>
+</section>
+
+<section id="work" style="max-width:1280px;margin:0 auto;padding:0 80px 160px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #0B0B0C;padding-bottom:20px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;letter-spacing:-.03em">Selected work</h2>
+<span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#55524E">03 CASES</span>
+</div>
+<sc-for list="{{cases}}" as="c" hint-placeholder-count="3">
+<a href="CasePage.dc.html" style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding:48px 0;border-bottom:1px solid rgba(11,11,12,.12);text-decoration:none;color:#0B0B0C">
+<div style="grid-column:1 / span 8;display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px">
+<span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;line-height:.9;color:#6B0F24;letter-spacing:-.04em">{{c.n}}</span>
+<div>
+<sc-if value="{{c.self}}" hint-placeholder-val="{{false}}"><span style="display:inline-block;margin-bottom:12px;padding:2px 8px;border:1px solid rgba(11,11,12,.12);border-radius:2px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#55524E">Self-initiated project</span></sc-if>
+<h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.02em">{{c.title}}</h3>
+<p style="margin:12px 0 0;color:#55524E;max-width:560px">{{c.pre}}<b style="color:#0B0B0C">{{c.bold}}</b>{{c.post}}</p>
+<div style="display:flex;align-items:baseline;gap:12px;margin-top:24px">
+<span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px;line-height:1;letter-spacing:-.03em">{{c.result}}</span>
+<span style="font-size:14px;color:#55524E">{{c.caption}}</span>
+</div>
+<div style="display:flex;justify-content:space-between;gap:16px;margin-top:24px;padding-top:16px;border-top:1px solid rgba(11,11,12,.12);font-family:'JetBrains Mono',monospace;font-size:12px">
+<span style="color:#55524E">{{c.tags}}</span>
+<span style="white-space:nowrap;font-size:14px">Read case · {{c.min}} →</span>
+</div>
+</div>
+</div>
+<div style="grid-column:9 / span 4">
+<dc-import name="CaseThumb" kind="{{c.kind}}" hint-size="100%,256px"></dc-import>
+</div>
+</a>
+</sc-for>
+</section>
+
+<section style="border-top:1px solid rgba(11,11,12,.12);border-bottom:1px solid rgba(11,11,12,.12)">
+<div style="max-width:1280px;margin:0 auto;padding:140px 80px">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:40px">
+<div>
+<p style="margin:0 0 16px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;color:#55524E">BEFORE / AFTER</p>
+<h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;letter-spacing:-.03em">Microcopy in context</h2>
+</div>
+<div role="tablist" aria-label="Topics" style="display:flex;gap:4px;font-family:'JetBrains Mono',monospace;font-size:14px">
+<button role="tab" aria-selected="true" style="height:44px;padding:0 16px;border:1px solid #0B0B0C;background:#0B0B0C;color:#FAFAF7;border-radius:2px;font:inherit">Errors</button>
+<button role="tab" aria-selected="false" style="height:44px;padding:0 16px;border:1px solid rgba(11,11,12,.12);background:transparent;color:#0B0B0C;border-radius:2px;font:inherit">Empty states</button>
+<button role="tab" aria-selected="false" style="height:44px;padding:0 16px;border:1px solid rgba(11,11,12,.12);background:transparent;color:#0B0B0C;border-radius:2px;font:inherit">Onboarding</button>
+<button role="tab" aria-selected="false" style="height:44px;padding:0 16px;border:1px solid rgba(11,11,12,.12);background:transparent;color:#0B0B0C;border-radius:2px;font:inherit">Confirmations</button>
+<button role="tab" aria-selected="false" style="height:44px;padding:0 16px;border:1px solid rgba(11,11,12,.12);background:transparent;color:#0B0B0C;border-radius:2px;font:inherit">Bot messages</button>
+</div>
+</div>
+<p style="margin:24px 0 0;font-family:'JetBrains Mono',monospace;font-size:12px;color:#55524E">[PLACEHOLDER EXAMPLES — replace with Nicole's real strings]</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px">
+
+<div style="border:1px solid rgba(11,11,12,.12);border-radius:4px;display:flex;flex-direction:column">
+<div style="height:200px;padding:32px;border-bottom:1px solid rgba(11,11,12,.12);display:flex;flex-direction:column;justify-content:center;gap:8px">
+<span style="font-size:14px;color:#55524E">Delivery date</span>
+<div style="height:44px;border:1.5px solid #0B0B0C;border-radius:4px;padding:0 12px;display:flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:14px">31/02/2026</div>
+<span style="font-size:14px">⚠ Field message</span>
+</div>
+<div style="padding:28px 32px 32px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.6;flex-grow:1">
+<p style="margin:0;color:#55524E"><span style="font-size:12px;letter-spacing:.1em;display:block">BEFORE</span><s>Invalid input.</s></p>
+<p style="margin:16px 0 0"><span style="font-size:12px;letter-spacing:.1em;display:block;color:#55524E">AFTER</span><mark style="background:rgba(107,15,36,.12);color:#6B0F24;padding:2px 4px">Enter a real date, like 28/02/2026.</mark></p>
+<p style="margin:20px 0 0;font-family:Manrope,sans-serif;font-size:14px;color:#55524E"><b style="color:#0B0B0C">Why:</b> it says how to fix it, not what went wrong.</p>
+</div>
+</div>
+
+<div style="border:1px solid rgba(11,11,12,.12);border-radius:4px;display:flex;flex-direction:column">
+<div style="height:200px;padding:32px;border-bottom:1px solid rgba(11,11,12,.12);display:flex;align-items:flex-end">
+<div style="width:100%;background:#0B0B0C;color:#FAFAF7;border-radius:4px;padding:14px 16px;font-size:14px;display:flex;justify-content:space-between"><span>Toast message</span><span style="text-decoration:underline">Retry</span></div>
+</div>
+<div style="padding:28px 32px 32px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.6;flex-grow:1">
+<p style="margin:0;color:#55524E"><span style="font-size:12px;letter-spacing:.1em;display:block">BEFORE</span><s>Error 500. Please try again later.</s></p>
+<p style="margin:16px 0 0"><span style="font-size:12px;letter-spacing:.1em;display:block;color:#55524E">AFTER</span><mark style="background:rgba(107,15,36,.12);color:#6B0F24;padding:2px 4px">We couldn't save your changes. Try again in a minute.</mark></p>
+<p style="margin:20px 0 0;font-family:Manrope,sans-serif;font-size:14px;color:#55524E"><b style="color:#0B0B0C">Why:</b> no codes; say what happened to their work.</p>
+</div>
+</div>
+
+<div style="border:1px solid rgba(11,11,12,.12);border-radius:4px;display:flex;flex-direction:column">
+<div style="height:200px;padding:32px;border-bottom:1px solid rgba(11,11,12,.12);display:flex;flex-direction:column;justify-content:center;gap:10px">
+<div style="align-self:flex-end;background:#0B0B0C;color:#FAFAF7;border-radius:4px;padding:10px 14px;font-size:14px">cancel my thing</div>
+<div style="align-self:flex-start;border:1px solid rgba(11,11,12,.12);border-radius:4px;padding:10px 14px;font-size:14px">Bot reply</div>
+</div>
+<div style="padding:28px 32px 32px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.6;flex-grow:1">
+<p style="margin:0;color:#55524E"><span style="font-size:12px;letter-spacing:.1em;display:block">BEFORE</span><s>Sorry, I didn't understand.</s></p>
+<p style="margin:16px 0 0"><span style="font-size:12px;letter-spacing:.1em;display:block;color:#55524E">AFTER</span><mark style="background:rgba(107,15,36,.12);color:#6B0F24;padding:2px 4px">I can cancel an order or a subscription. Which one?</mark></p>
+<p style="margin:20px 0 0;font-family:Manrope,sans-serif;font-size:14px;color:#55524E"><b style="color:#0B0B0C">Why:</b> offer a way forward instead of a dead end.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section style="max-width:1280px;margin:0 auto;padding:140px 80px">
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px">
+<h2 style="grid-column:1 / span 4;margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:64px;line-height:1;letter-spacing:-.03em">How I work</h2>
+<ol style="grid-column:5 / span 8;margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px">
+<sc-for list="{{how}}" as="h" hint-placeholder-count="5">
+<li style="border-top:1px solid rgba(11,11,12,.12);padding:28px 0 36px">
+<span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#6B0F24">{{h.n}}</span>
+<h3 style="margin:8px 0 8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px;letter-spacing:-.01em">{{h.t}}</h3>
+<p style="margin:0;color:#55524E;font-size:16px">{{h.d}}</p>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section id="about" style="border-top:1px solid rgba(11,11,12,.12)">
+<div style="max-width:1280px;margin:0 auto;padding:140px 80px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px">
+<div role="img" aria-label="Portrait placeholder" style="grid-column:1 / span 4;aspect-ratio:4/5;background:#E6E4DF;border-radius:2px;display:flex;align-items:flex-end;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#55524E">[B&amp;W PORTRAIT · 4:5]</div>
+<div style="grid-column:6 / span 7">
+<p style="margin:0 0 16px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.12em;color:#55524E">ABOUT</p>
+<p style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:400;font-size:30px;line-height:1.25;letter-spacing:-.015em;max-width:640px">I studied language before I designed with it. Today I lead content design at Lojas Renner, after years writing for banking chatbots. I care most about the moments when something goes wrong.</p>
+<p style="margin:16px 0 0;font-family:'JetBrains Mono',monospace;font-size:12px;color:#55524E">[TODO-NICOLE: review the 3 sentences]</p>
+<dl style="margin:56px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px">
+<div style="border-top:1px solid rgba(11,11,12,.12);padding-top:16px"><dt style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#55524E;letter-spacing:.08em">EDUCATION</dt><dd style="margin:8px 0 0;font-size:16px">BA Letters–English<br>Postgrad UX Design, PUCRS</dd></div>
+<div style="border-top:1px solid rgba(11,11,12,.12);padding-top:16px"><dt style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#55524E;letter-spacing:.08em">LANGUAGES</dt><dd style="margin:8px 0 0;font-size:16px">Portuguese (native)<br>English (C1)</dd></div>
+<div style="border-top:1px solid rgba(11,11,12,.12);padding-top:16px"><dt style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#55524E;letter-spacing:.08em">TOOLS</dt><dd style="margin:8px 0 0;font-size:16px">Figma · Jira · Git · Markdown · DITA/XML · WalkMe</dd></div>
+</dl>
+</div>
+</div>
+</section>
+
+<section class="grain on-burgundy" style="background-color:#6B0F24;color:#FAFAF7">
+<div style="max-width:1280px;margin:0 auto;padding:160px 80px 120px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:168px;line-height:.9;letter-spacing:-.045em">Let's talk.</h2>
+<a href="mailto:nkarolyneg@gmail.com" style="display:inline-block;margin-top:64px;font-family:'Bricolage Grotesque',sans-serif;font-size:64px;letter-spacing:-.02em;color:#FAFAF7;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:12px">nkarolyneg@gmail.com</a>
+<div style="display:flex;gap:40px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(250,250,247,.3);font-family:'JetBrains Mono',monospace;font-size:14px">
+<a href="#in" style="color:#FAFAF7">LinkedIn ↗</a>
+<a href="#cv" style="color:#FAFAF7">CV ↓</a>
+<span style="margin-left:auto;color:rgba(250,250,247,.8)">© 2026 Nicole Karolyne Gomes</span>
+</div>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5750}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+cases: [
+{ n: '01', title: 'Voice, tone and controlled vocabulary at scale', self: false, pre: 'A shared voice and glossary for Lojas Renner, ', bold: 'tested with real customers', post: ' before rollout.', tags: 'VOICE & TONE · TERMINOLOGY · TESTING', result: '[TODO]', caption: '[TODO-NICOLE] main result', min: '5 min', kind: 'renner' },
+{ n: '02', title: 'Conversation design for error recovery', self: true, pre: 'Chatbot flows that ', bold: 'turn dead ends into next steps', post: ' when users get lost.', tags: 'CONVERSATION DESIGN · ERROR MESSAGES', result: '[TODO]', caption: '[TODO-NICOLE] outcome', min: '4 min', kind: 'chat' },
+{ n: '03', title: 'In-app help for an expense report flow', self: true, pre: 'Task-based help written in ', bold: 'DITA, published as docs-as-code', post: '.', tags: 'DITA/XML · INFORMATION ARCHITECTURE · DOCS-AS-CODE', result: '[TODO]', caption: '[TODO-NICOLE] outcome', min: '4 min', kind: 'dita' }
+],
+how: [
+{ n: '01', t: 'Voice & tone systems', d: 'Principles and examples that let any team write like one product.' },
+{ n: '02', t: 'Terminology & glossaries', d: 'One name per thing, agreed once and used everywhere.' },
+{ n: '03', t: 'Accessibility & plain language', d: 'Short sentences, clear labels and text that screen readers can follow.' },
+{ n: '04', t: 'Localization-ready writing', d: 'Strings built to survive translation between English and Portuguese.' },
+{ n: '05', t: 'Responsible AI use', d: 'AI drafts, people decide, and every claim gets checked.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

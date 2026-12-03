@@ -1,0 +1,324 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "CaseBlocks.dc.html": {
+      "h": 6180,
+      "title": "Blocos 01–06",
+      "w": 1440,
+      "x": 0,
+      "y": 0,
+      "page": "blocks"
+    },
+    "CaseGrid.dc.html": {
+      "h": 5950,
+      "title": "T4 · Overlay de grid · parte 1",
+      "w": 1440,
+      "x": 1520,
+      "y": 0,
+      "page": "case"
+    },
+    "CaseMobile.dc.html": {
+      "h": 4960,
+      "title": "T4 · Case 01 mobile · parte 1",
+      "w": 390,
+      "x": 5474,
+      "y": 0,
+      "page": "case"
+    },
+    "CasePage.dc.html": {
+      "h": 5950,
+      "title": "T4 · Case 01 desktop · parte 1",
+      "w": 1440,
+      "x": 0,
+      "y": 0,
+      "page": "case"
+    },
+    "CaseRowStates.dc.html": {
+      "h": 1630,
+      "title": "T3 · Linha de case · 3 estados",
+      "w": 1440,
+      "x": 3040,
+      "y": 0,
+      "page": "blocks"
+    },
+    "CaseTablet.dc.html": {
+      "h": 5100,
+      "title": "T4 · Case 01 tablet · parte 1",
+      "w": 834,
+      "x": 4560,
+      "y": 0,
+      "page": "case"
+    },
+    "CaseThumb.dc.html": {
+      "h": 256,
+      "title": "Componente · imagem do case (16:10)",
+      "w": 410,
+      "x": 3040,
+      "y": 1750,
+      "page": "blocks"
+    },
+    "Dark.dc.html": {
+      "h": 2350,
+      "title": "T6 · Home tema escuro (hero + cases)",
+      "w": 1440,
+      "x": 1520,
+      "y": 1120,
+      "page": "home"
+    },
+    "DitaBlock.dc.html": {
+      "h": 1040,
+      "is_interactive": true,
+      "title": "T5 · Bloco DITA (clicável)",
+      "w": 1200,
+      "x": 3040,
+      "y": 2126,
+      "page": "blocks"
+    },
+    "HeroB.dc.html": {
+      "h": 1000,
+      "title": "T1 · Home desktop · Hero B (só o hero)",
+      "w": 1440,
+      "x": 1520,
+      "y": 0,
+      "page": "home"
+    },
+    "Main.dc.html": {
+      "h": 5750,
+      "title": "T1 · Home desktop · Hero A",
+      "w": 1440,
+      "x": 0,
+      "y": 0,
+      "page": "home"
+    },
+    "Mobile.dc.html": {
+      "h": 5680,
+      "title": "T2 · Home mobile 390",
+      "w": 390,
+      "x": 3954,
+      "y": 0,
+      "page": "home"
+    },
+    "StyleBoard.dc.html": {
+      "h": 3090,
+      "title": "Prancha de estilo",
+      "w": 1440,
+      "x": 0,
+      "y": 0,
+      "page": "style"
+    },
+    "CasePage2.dc.html": {
+      "x": 0,
+      "y": 6070,
+      "w": 1440,
+      "h": 3580,
+      "title": "T4 · Case 01 desktop · parte 2",
+      "page": "case"
+    },
+    "CaseGrid2.dc.html": {
+      "x": 1520,
+      "y": 6070,
+      "w": 1440,
+      "h": 3580,
+      "title": "T4 · Overlay de grid · parte 2",
+      "page": "case"
+    },
+    "CaseTablet2.dc.html": {
+      "x": 4560,
+      "y": 5220,
+      "w": 834,
+      "h": 3160,
+      "title": "T4 · Case 01 tablet · parte 2",
+      "page": "case"
+    },
+    "CaseMobile2.dc.html": {
+      "x": 5474,
+      "y": 5080,
+      "w": 390,
+      "h": 3910,
+      "title": "T4 · Case 01 mobile · parte 2",
+      "page": "case"
+    },
+    "CaseBlocks2.dc.html": {
+      "x": 0,
+      "y": 6300,
+      "w": 1440,
+      "h": 5560,
+      "title": "Blocos 07–12 + versões sem imagem",
+      "page": "blocks"
+    },
+    "CaseBlocks3.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 7370,
+      "title": "Blocos novos 13–17 (desktop + mobile)",
+      "page": "blocks"
+    },
+    "CaseDark.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 5950,
+      "title": "T6 · Case 01 tema escuro · parte 1",
+      "page": "case"
+    },
+    "CaseDark2.dc.html": {
+      "x": 3040,
+      "y": 6070,
+      "w": 1440,
+      "h": 3580,
+      "title": "T6 · Case 01 tema escuro · parte 2",
+      "page": "case"
+    },
+    "HomeTablet.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 834,
+      "h": 5430,
+      "title": "T1 · Home tablet 834",
+      "page": "home"
+    },
+    "Handoff.dc.html": {
+      "page": "handoff",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 5860,
+      "title": "00 · Handoff · comece por aqui"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-03T15:55:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas",
+    "page": "handoff"
+  },
+  "noteOrder": [
+    "m1",
+    "m2",
+    "m3",
+    "m4",
+    "m5",
+    "q1",
+    "m6",
+    "g1"
+  ],
+  "notes": {
+    "g1": {
+      "fill": "blue",
+      "text": "HERO: largura total (rótulo, título col 1–10, resumo col 1–7, ficha nas 12 col) + imagem de abertura full-bleed preta.\nSHOWCASE: faixa preta; A = 1 tela col 2–11; B = 2–3 telas; legenda mono a partir da col 4.\n\nGRID EDITORIAL depois do hero (1440 · conteúdo 1280 · 12 col · gutter 24)\n• Col 1–3: rótulo “01 — CONTEXT”, mono 13px, na linha de base do lead.\n• Col 4 (x=406) é a borda esquerda de tudo.\n• Lead 30px: col 4–11 · texto 19/1.6: col 4–9 · blocos: col 4–12 · quote: col 4–11.\n• ImageText: imagem 4–9 + texto 10–12, ou texto 4–6 + imagem 7–12.\n• Seções: fio de 1px nas 12 col; sempre 152px (96 + 56), inclusive depois de faixas.\n• Before/After: col. 4–7 e 8–12.\n• Tablet: rótulo acima do lead, largura total (texto corrido limitado a 640px). Mobile: coluna única, antes/depois empilhado.",
+      "w": 600,
+      "x": 1520,
+      "y": -900,
+      "page": "case"
+    },
+    "m1": {
+      "fill": "gray",
+      "text": "MOVIMENTO · Home\n• Título do hero entra linha a linha, 80ms entre linhas, total < 600ms.\n• O grifo bordô se desenha da esquerda pra direita depois do texto.\n• Seções sobem 16px + fade, 300ms, ao entrar na tela.\n• Cartões de microcopy: ao aparecer, o antes é riscado e o depois é digitado (animação assinatura).\n• Reduced motion: tudo já no estado final, sem transição.",
+      "w": 460,
+      "x": 0,
+      "y": -720,
+      "page": "home"
+    },
+    "m2": {
+      "fill": "gray",
+      "text": "MOVIMENTO · Hero B e tema escuro\n• Mesmo reveal linha a linha do hero A.\n• Troca de tema: cores fazem crossfade em 200ms; nada se move.\n• No escuro o grifo e os números usam #E29AA8; o painel e o hover seguem #6B0F24.",
+      "w": 460,
+      "x": 1520,
+      "y": -720,
+      "page": "home"
+    },
+    "m3": {
+      "fill": "gray",
+      "text": "MOVIMENTO · Mobile\n• Menu abre em tela cheia com fade de 200ms.\n• Carrossel de microcopy com scroll-snap, 1 cartão por vez.\n• Sem hover: o toque leva direto ao case.",
+      "w": 440,
+      "x": 3954,
+      "y": -720,
+      "page": "home"
+    },
+    "m4": {
+      "fill": "gray",
+      "text": "MOVIMENTO · Linha de case e DITA\n• Hover/foco: bordô entra da esquerda em 240ms; seta avança 8px.\n• Clique: o título da linha vira o título da página de case (transição compartilhada).\n• Abas Rendered / XML: crossfade de 150ms, sem deslizar.",
+      "w": 460,
+      "x": 3040,
+      "y": -720,
+      "page": "blocks"
+    },
+    "m5": {
+      "fill": "gray",
+      "text": "MOVIMENTO · Página de case\n• Única navegação: barra de progresso bordô 2px fixa no topo + painel Next case.\n• Insight: frase entra linha a linha.\n• BeforeAfter: risca o antes e digita o depois, uma vez.\n• Gallery: as 3 telas sobem em sequência (80ms).\n• Reduced motion: tudo estático.",
+      "w": 460,
+      "x": 0,
+      "y": -720,
+      "page": "case"
+    },
+    "m6": {
+      "fill": "gray",
+      "text": "MOVIMENTO · Imagem do case e blocos\n• Hover na linha: imagem faz zoom 1.03 dentro da moldura, 400ms, junto com o bordô.\n• FullImage e ImageText: só a subida padrão das seções.\n• Stats: números aparecem prontos (sem contador), para não atrasar a leitura.\n• Reduced motion: tudo estático.",
+      "w": 460,
+      "x": 0,
+      "y": -720,
+      "page": "blocks"
+    },
+    "q1": {
+      "fill": "orange",
+      "text": "DECIDIDO (03/12)\n• Grifo no hero, sem itálico.\n• Título do case: 120px; 88px quando passar de 2 linhas.\n• A abertura do hero não conta como Showcase; Showcase sem limite (nunca 2 faixas seguidas).\n• Textos em EN; telas em PT com legenda de tradução em EN.\n• Sem seletor EN/PT por enquanto.\n• Home tablet e case no tema escuro: feitos.\n• Lead de 22px no mobile: ok.\n• Ficha do case em 5 colunas (exceção do grid).\n• Os 5 blocos novos (13–17) entram na biblioteca.\n• Conteúdo real entra depois do layout.\n\nEM ABERTO\n1. Hero A ou B (Jeff + Nicole).\n2. Cases 2 e 3 pessoais ou não; pode haver mais de 3 cases (a lista da Home aceita N linhas).",
+      "w": 600,
+      "x": 1520,
+      "y": 0,
+      "page": "handoff"
+    }
+  },
+  "order": [
+    "Handoff.dc.html",
+    "Main.dc.html",
+    "HeroB.dc.html",
+    "Dark.dc.html",
+    "HomeTablet.dc.html",
+    "Mobile.dc.html",
+    "CasePage.dc.html",
+    "CasePage2.dc.html",
+    "CaseGrid.dc.html",
+    "CaseGrid2.dc.html",
+    "CaseDark.dc.html",
+    "CaseDark2.dc.html",
+    "CaseTablet.dc.html",
+    "CaseTablet2.dc.html",
+    "CaseMobile.dc.html",
+    "CaseMobile2.dc.html",
+    "CaseBlocks.dc.html",
+    "CaseBlocks2.dc.html",
+    "CaseBlocks3.dc.html",
+    "CaseRowStates.dc.html",
+    "CaseThumb.dc.html",
+    "DitaBlock.dc.html",
+    "StyleBoard.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "handoff",
+      "name": "00 Handoff"
+    },
+    {
+      "id": "home",
+      "name": "01 Home"
+    },
+    {
+      "id": "case",
+      "name": "02 Case page"
+    },
+    {
+      "id": "blocks",
+      "name": "03 Blocks"
+    },
+    {
+      "id": "style",
+      "name": "04 Style"
+    }
+  ],
+  "title": "Portfólio Nicole Karolyne — Direção visual"
+}

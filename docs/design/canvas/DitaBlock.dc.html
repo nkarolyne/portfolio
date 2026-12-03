@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case 03 · DITA block</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button:focus-visible{outline:2px solid #6B0F24;outline-offset:3px}
+</style>
+</helmet>
+<div style="width:1200px;box-sizing:border-box;padding:72px 80px;background:#FAFAF7;color:#0B0B0C;font-family:Manrope,sans-serif;font-size:16px;line-height:1.6">
+<p style="margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.12em;color:#55524E">CASE 03 · COMPONENT</p>
+<h1 style="margin:0 0 32px;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:44px;letter-spacing:-.02em">One topic, two views</h1>
+
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(11,11,12,.12)">
+<div role="tablist" aria-label="View" style="display:flex;font-family:'JetBrains Mono',monospace;font-size:14px">
+<sc-if value="{{rendered}}" hint-placeholder-val="{{true}}">
+<button role="tab" id="tab-rendered" aria-controls="panel" tabIndex="0" aria-selected="true" onClick="{{showRendered}}" onKeyDown="{{onKey}}" style="height:48px;padding:0 20px;background:transparent;border:0;border-bottom:2px solid #6B0F24;margin-bottom:-1px;color:#0B0B0C;font:inherit;font-weight:500;cursor:pointer">Rendered</button>
+<button role="tab" id="tab-source" aria-controls="panel" tabIndex="-1" aria-selected="false" onClick="{{showSource}}" onKeyDown="{{onKey}}" style="height:48px;padding:0 20px;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#55524E;font:inherit;cursor:pointer">XML source</button>
+</sc-if>
+<sc-if value="{{source}}" hint-placeholder-val="{{false}}">
+<button role="tab" id="tab-rendered" aria-controls="panel" tabIndex="-1" aria-selected="false" onClick="{{showRendered}}" onKeyDown="{{onKey}}" style="height:48px;padding:0 20px;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#55524E;font:inherit;cursor:pointer">Rendered</button>
+<button role="tab" id="tab-source" aria-controls="panel" tabIndex="0" aria-selected="true" onClick="{{showSource}}" onKeyDown="{{onKey}}" style="height:48px;padding:0 20px;background:transparent;border:0;border-bottom:2px solid #6B0F24;margin-bottom:-1px;color:#0B0B0C;font:inherit;font-weight:500;cursor:pointer">XML source</button>
+</sc-if>
+</div>
+<div style="display:flex;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12px">
+<span style="padding:4px 10px;border:1px solid rgba(11,11,12,.12);border-radius:2px;color:#55524E">Concept</span>
+<span style="padding:4px 10px;border:1px solid #6B0F24;border-radius:2px;color:#6B0F24;font-weight:500">Task ●</span>
+<span style="padding:4px 10px;border:1px solid rgba(11,11,12,.12);border-radius:2px;color:#55524E">Reference</span>
+</div>
+</div>
+
+<div id="panel" role="tabpanel" aria-labelledby="{{panelBy}}" tabIndex="0" style="min-height:640px;padding-top:40px">
+<sc-if value="{{rendered}}" hint-placeholder-val="{{true}}">
+<div style="max-width:680px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;letter-spacing:-.01em">Enviar um relatório de despesas</h2>
+<p style="margin:8px 0 0;color:#55524E">Envie o relatório para que seu gestor possa aprovar o reembolso.</p>
+<p style="margin:24px 0 0;padding:12px 16px;border:1px solid rgba(11,11,12,.12);border-radius:2px;font-size:16px"><b>Antes de começar:</b> todas as despesas precisam ter um recibo anexado.</p>
+<ol style="margin:24px 0 0;padding-left:24px">
+<li style="padding:4px 0">Abra o relatório em <b>Meus relatórios</b>.</li>
+<li style="padding:4px 0">Confira se o valor total está certo.</li>
+<li style="padding:4px 0">Anexe os recibos que faltam.</li>
+<li style="padding:4px 0">Clique em <b>Enviar</b>.<br><span style="color:#55524E;font-size:16px">O status muda para Enviado.</span></li>
+</ol>
+<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid rgba(11,11,12,.12)">Seu gestor recebe uma notificação para aprovar.</p>
+<div style="margin-top:32px;padding-top:16px;border-top:1px solid #0B0B0C">
+<p style="margin:0 0 8px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;color:#55524E">EN · TRANSLATION</p>
+<p style="margin:0;font-size:14px;line-height:1.5;color:#55524E"><b style="color:#0B0B0C">Submit an expense report.</b> Submit the report so your manager can approve the reimbursement. Before you start: every expense needs a receipt attached. 1 Open the report in My reports. 2 Check that the total is right. 3 Attach the missing receipts. 4 Click Submit; the status changes to Submitted. Your manager gets a notification to approve.</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{source}}" hint-placeholder-val="{{false}}">
+<pre style="margin:0;padding:28px 32px;background:#0B0B0C;color:#F4F2EE;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;white-space:pre;overflow-x:auto">&lt;task id="enviar-relatorio"&gt;
+  &lt;title&gt;Enviar um relatório de despesas&lt;/title&gt;
+  &lt;shortdesc&gt;Envie o relatório para que seu gestor possa aprovar o reembolso.&lt;/shortdesc&gt;
+  &lt;taskbody&gt;
+    &lt;prereq&gt;Todas as despesas precisam ter um recibo anexado.&lt;/prereq&gt;
+    &lt;steps&gt;
+      &lt;step&gt;&lt;cmd&gt;Abra o relatório em &lt;uicontrol&gt;Meus relatórios&lt;/uicontrol&gt;.&lt;/cmd&gt;&lt;/step&gt;
+      &lt;step&gt;&lt;cmd&gt;Confira se o valor total está certo.&lt;/cmd&gt;&lt;/step&gt;
+      &lt;step&gt;&lt;cmd&gt;Anexe os recibos que faltam.&lt;/cmd&gt;&lt;/step&gt;
+      &lt;step&gt;&lt;cmd&gt;Clique em &lt;uicontrol&gt;Enviar&lt;/uicontrol&gt;.&lt;/cmd&gt;
+        &lt;stepresult&gt;O status muda para Enviado.&lt;/stepresult&gt;&lt;/step&gt;
+    &lt;/steps&gt;
+    &lt;result&gt;Seu gestor recebe uma notificação para aprovar.&lt;/result&gt;
+  &lt;/taskbody&gt;
+&lt;/task&gt;</pre>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1200,"height":1040}}'>
+class Component extends DCLogic {
+renderVals() {
+const v = (this.state && this.state.view) || 'rendered';
+return {
+rendered: v === 'rendered',
+source: v === 'source',
+showRendered: () => this.setState({ view: 'rendered' }),
+showSource: () => this.setState({ view: 'source' }),
+panelBy: v === 'rendered' ? 'tab-rendered' : 'tab-source',
+onKey: (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); this.setState({ view: v === 'rendered' ? 'source' : 'rendered' }); } }
+};
+}
+}
+</script>
+</body>
+</html>
