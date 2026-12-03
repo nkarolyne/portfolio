@@ -1,9 +1,17 @@
 # sistema
 .DS_Store
 
+# build
+node_modules/
+dist/
+.astro/
+
 # skills locais / ferramentas (não fazem parte do site)
 .agents/
 skills-lock.json
 
-# assets não usados no site
+# material privado (repo é público)
 Profile.pdf
+renner/
+*renner-raw*
+.env*
