@@ -24,6 +24,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
+      # PLAN §9.4 + CRITIQUE C2: marcadores de conteúdo pendente.
+      # Staging avisa; lançamento (PUBLIC_INDEXABLE=true) falha.
+      - name: Check content markers
+        run: |
+          if grep -rEl '\[(TODO|PLACEHOLDER|00\])' dist; then
+            if [ "$PUBLIC_INDEXABLE" = "true" ]; then echo "::error::Marcadores de conteúdo pendente no build"; exit 1; fi
+            echo "::warning::Marcadores de conteúdo pendente (ok no staging)"
+          fi
   deploy:
     if: github.event_name != 'pull_request'
     needs: build

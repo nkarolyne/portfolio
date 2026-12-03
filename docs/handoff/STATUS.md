@@ -1,6 +1,6 @@
 # STATUS — Portfólio Nicole (v2)
 
-> **TL;DR (03/12/2026):** F0 técnica pronta: repo `nkarolyne/portfolio` com Pages + CI, staging no ar **com noindex** (https://nkarolyne.github.io/portfolio/). **Gate F0 não passou:** faltam itens da seção 11 (material da Nicole). **Export do canvas em `docs/design/`** (03/12, versão `1796326769-b1ba`) + `DECISOES.md` + `src/styles/tokens.css`: pré-requisito da F2 cumprido. Falta escolher Hero A/B.
+> **TL;DR (03/12/2026):** F0 técnica pronta (staging com noindex: https://nkarolyne.github.io/portfolio/). **F1 entregue:** `CONTENT.md` (A1), `DESIGN.md` v2 + `MOTION.md` (A2), crítica A9 com 4 críticos **todos resolvidos**. Hero B escolhido. **Aguardando gate F1: OK Jeff + Nicole.** Gate F0 ainda pendente: material da Nicole (§11).
 
 ## F0 Intake
 
@@ -29,3 +29,20 @@
 
 ## Próximo
 - F1 (A1 ∥ A2: `CONTENT.md`, `DESIGN.md` v2 conferido contra o canvas) → gate humano. F2 (A3 ∥ A7) pode começar com conteúdo `[TODO-NICOLE]`.
+
+## F1 Estratégia + direção (03/12/2026)
+
+| Entrega | Dono | Status |
+|---|---|---|
+| `docs/CONTENT.md` (home, CV, metas, roteiro dos 3 cases, 25 perguntas para a Nicole) | A1 | Pronto; 56 `[TODO-NICOLE]` |
+| `docs/DESIGN.md` v2 + `docs/MOTION.md` | A2 | Pronto |
+| Tokens adicionados em `src/styles/tokens.css` (só adições) | A2 | Pronto |
+| `docs/handoff/CRITIQUE.md` | A9 | 4 CRÍTICO resolvidos · 15 IMPORTANTE · 12 MENOR (A1 resolveu os de texto) |
+
+**Críticos A9:** C1 (canvas só manda no layout; texto vem do CONTENT) · C2 (CI checa marcadores) · C3 (selo "Self-initiated" em todos os lugares) · C4 (CV + contato no case). Decisões em `docs/design/DECISOES.md` §14–18.
+
+**Ajustes pendentes no canvas:** D1 (painéis do CaseDark em #6B0F24), D2 (foco em faixa preta #E29AA8), C4 (CV/contato no case), barra de progresso escura #E29AA8.
+
+**Perguntas críticas para a Nicole (CONTENT §9):** cargo e data; Compass.uol × Santander; projeto do case 1; testes de compreensão; o que pode ser mostrado.
+
+**Próximo:** gate F1 (OK Jeff + Nicole) → F2 (A3 ∥ A7, A5): Astro, home EN completa.

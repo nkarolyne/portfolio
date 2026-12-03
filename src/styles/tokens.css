@@ -69,3 +69,7 @@
 [data-theme="dark"] {
   --color-rule-strong: rgba(255,255,255,.3);
 }
+
+/* ── A2 · decisão do Jeff (03/12/2026): barra de progresso de leitura ── */
+:root { --color-progress: #6B0F24; }
+[data-theme="dark"] { --color-progress: #E29AA8; }

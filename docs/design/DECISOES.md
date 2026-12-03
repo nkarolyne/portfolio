@@ -1,6 +1,6 @@
 # DECISOES — design
 
-> **TL;DR:** direção aprovada em 03/12/2026 (canvas `1796326769-b1ba`). Hero A/B pendente. `DitaSample` só se o case 3 for DITA. F1: A2 adicionou 56 tokens (só adições) e 2 divergências de contraste (D1 painéis do `CaseDark` voltam a #6B0F24; D2 foco em faixa preta = #E29AA8): canvas precisa de ajuste.
+> **TL;DR:** direção aprovada 03/12/2026 (canvas `1796326769-b1ba`). **Hero B escolhido.** Case mostra CV + contato. Sem página /about/ (só seção na home). Barra de progresso escura = #E29AA8. `DitaSample` só se o case 3 for DITA. A2 adicionou tokens (só adições) e 2 divergências de contraste (D1, D2): canvas precisa de ajuste.
 
 ## Decisões (03/12/2026)
 1. Grifo bordô no hero, sem itálico.
@@ -18,7 +18,14 @@
 13. Microcopy in context ≠ cases: trabalhos avulsos que não aparecem em nenhum case.
 
 ## Hero
-- **Pendente (Jeff + Nicole).** A: "Clarity is a design decision." (`Main.dc.html`) · B: "I write the words that make complex products feel simple." (`HeroB.dc.html`). Até a escolha, a F2 constrói os dois atrás de uma prop.
+- **Hero B (03/12/2026, Jeff, após crítica A9):** "I write the words that make complex products feel simple." (`HeroB.dc.html`). Hero A ("Clarity is a design decision.") descartado: o H1 do B diz o que ela faz e cabe com subtítulo e botões em 1366×768.
+
+## Decisões pós-crítica A9 (03/12/2026, Jeff)
+14. **C4:** página de case mostra CV + Email no cabeçalho (sempre visíveis, PLAN §1) e fileira de contato no painel Next case. Diverge do canvas: ajustar o canvas.
+15. Barra de progresso no tema escuro = #E29AA8 (bordô sobre preto dava 1,61:1).
+16. **Sem página /about/:** About fica só como seção da home. Nav "About" → `#about` da home. Página CV segue a proposta do A2 (DESIGN §8.5).
+17. **C2:** CI checa marcadores `[TODO…]`, `[PLACEHOLDER]`, `[00]` no `dist`: avisa no staging, falha com `PUBLIC_INDEXABLE=true`.
+18. **C1:** canvas manda só em layout e valores visuais; todo texto do site vem de `docs/CONTENT.md`.
 
 ## Em aberto
 - Cases 2 e 3: projetos pessoais ou não.
@@ -55,3 +62,8 @@ Detalhes em `docs/DESIGN.md` §8. Textos são do A1 (`[PLACEHOLDER]`).
 - Showcase B no tablet/mobile, DitaSample no tablet/mobile, estados de hover de botão e Next case, pontos/fios bordô no escuro em #E29AA8, `SkipLink`, imagem OG.
 - Hero B no tablet (64px) e no mobile (44px), com grifo 5/9 e 4/7: só o desktop foi desenhado.
 - Barra de progresso mantida com reduced motion (diverge do PLAN §4; pendente com o Jeff).
+
+## Correções da crítica (A9) — A2, 03/12/2026
+- **C1 · Texto:** o canvas é a fonte da verdade só de layout e valores visuais. Todo texto do site vem de `docs/CONTENT.md`. Texto do canvas é placeholder (parte sem fonte) e nunca é copiado para o build. Regra no topo do `docs/DESIGN.md`.
+- **C3 · Selo "Self-initiated project":** controlado por `selfInitiated: true` no frontmatter. Aparece no `WorkRow` (dentro do nome acessível do link), no `CaseHero` (kicker + `Tag` acima da ficha), no `NextCase` (dentro do link) e na meta description/OG. Spec em `docs/DESIGN.md` §6.19.
+- C4 (CV/contato no case) aguarda decisão do Jeff; não mexido.

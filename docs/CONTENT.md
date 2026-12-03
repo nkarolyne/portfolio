@@ -1,10 +1,11 @@
 # CONTENT.md — Portfólio Nicole Karolyne Gomes (v2)
 
 > **TL;DR (03/12/2026, A1, F1)**
-> - **Pronto para a F2:** textos EN da home (hero A e B, Selected work, How I work, About, Contact, nav, rodapé, 404), página About, estrutura da página CV, metas (title ≤ 60, description ≤ 155, conferidos por script) e mapa de palavras-chave.
+> - **Pronto para a F2:** textos EN da home (hero B, Selected work, How I work, About, Contact, nav, rodapé, 404), estrutura da página CV, rótulos de contato do case, metas (title ≤ 60, description ≤ 155, conferidos por script) e mapa de palavras-chave.
 > - **Depende da Nicole (`[TODO-NICOLE]`):** todos os resultados, as datas e o cargo sênior, os itens da Microcopy, o conteúdo dos 3 cases, a foto e a lista de ferramentas. Lista de perguntas no fim (seção 9), em ordem de prioridade para a F3.
 > - **Conflitos entre fontes (seção 8):** o PLAN diz "Santander (via Compass.uol)", mas o CV põe o trabalho para a Renner na Compass e o Santander na SX Negócios. Também há textos do canvas sem fonte, e o case 3 tem commits feitos pelo Jeff. Resolvido aqui sem afirmar nada que as fontes não sustentem.
-> - **Regras:** texto do site em inglês. `[TODO-NICOLE]` = fato que só a Nicole tem. `[PLACEHOLDER]` = exemplo escrito por mim, para trocar. O build falha se sobrar `TODO-NICOLE` em página publicada (PLAN §9, regra 4).
+> - **Regras:** texto do site em inglês. `[TODO-NICOLE]` = fato que só a Nicole tem. `[PLACEHOLDER]` = exemplo escrito por mim, para trocar. O build falha se sobrar `[TODO`, `[PLACEHOLDER` ou `[00` em página publicada (regex `/\[(TODO|PLACEHOLDER|00)/`; amplia o PLAN §9, regra 4, conforme o CRITIQUE C2).
+> - **Pós-crítica (A9, 03/12):** C3 resolvido (selo `selfInitiated` em 4 lugares, seção 2.2a). I2, I5, I6, I8–I12 e M1–M4, M6, M7 corrigidos aqui. Hero B escolhido e About só na home (Jeff, 03/12). I3 e I4 ainda dependem de Jeff/Nicole (ver `handoff/A1.md`).
 
 Fontes usadas: `PLAN.md`, `docs/design/` (canvas, HANDOFF, DECISOES), CV (PDF), export do LinkedIn (só fatos públicos), `legacy/`, `central-ajuda-despesas/`, `DESIGN-BRIEF.md`. Precedência do layout: canvas > tokens > HANDOFF > PLAN. Em caso de conflito sobre fatos, segui o PLAN e anotei na seção 8.
 
@@ -13,16 +14,10 @@ Fontes usadas: `PLAN.md`, `docs/design/` (canvas, HANDOFF, DECISOES), CV (PDF), 
 ## 1. Posicionamento
 
 - **Mensagem central (interna, não vai para o site):** Nicole reduz complexidade, cria consistência em escala e protege o usuário nos momentos de erro.
-- **Hero: decisão pendente (Jeff + Nicole).** A F2 constrói as duas versões atrás de uma prop (DECISOES.md).
+- **Hero: B (decisão do Jeff, 03/12/2026).** H1: `I write the words that make complex products **feel simple.**` · grifo bordô (`<em>` sem itálico) em "feel simple." · 88px, até 3 linhas (`HeroB.dc.html`).
+- _Histórico:_ o Hero A ("Clarity is a design decision.", `Main.dc.html`) foi descartado. A prop A/B sai da F2.
 
-| | Hero A (`Main.dc.html`) | Hero B (`HeroB.dc.html`) |
-|---|---|---|
-| H1 | Clarity is a ⏎ **design decision.** | I write the words that make complex products **feel simple.** |
-| Grifo bordô (`<em>` sem itálico) | "design decision." | "feel simple." |
-| Tamanho | 168px, 2 linhas | 88px, até 3 linhas |
-| Quando escolher | Frase-manifesto curta (modelo Sarah Ann). Mais memorável, diz menos sobre o trabalho | Diz o que ela faz em 1 frase. Mais claro no teste dos 30s, menos marcante |
-
-- **Eyebrow (mono, as duas versões):** `SENIOR CONTENT DESIGNER · UX WRITER`
+- **Eyebrow (mono):** `SENIOR CONTENT DESIGNER · UX WRITER`
 - **Subtítulo fixo (PLAN §3; o canvas tira o cargo do subtítulo porque o eyebrow já o mostra):**
   - Na tela: `Product content, voice & tone systems, and technical documentation. Based in Brazil, working in English and Portuguese.`
   - A frase completa do PLAN ("Senior Content Designer & UX Writer — product content, …") vai inteira na `meta description` da home e no JSON-LD `Person.description`, para o SEO não perder o cargo.
@@ -38,12 +33,16 @@ Fontes usadas: `PLAN.md`, `docs/design/` (canvas, HANDOFF, DECISOES), CV (PDF), 
 |---|---|
 | `skip` | Skip to content |
 | `nav.home` (wordmark) | Nicole Karolyne |
-| `nav.work` · `nav.about` · `nav.cv` | Work · About · CV |
+| `nav.work` · `nav.about` · `nav.cv` | Work · About · CV (Work → `/#work`, About → `/#about`, CV → `/cv/`). Não existe página `/about/` |
 | `theme.toDark` / `theme.toLight` (aria-label do ◐) | Switch to dark theme / Switch to light theme |
 | `menu.open` / `menu.close` (mobile) | Menu / Close |
 | `nav.label` (aria-label do `<nav>`) | Main |
 | `case.back` | ← Work |
 | `case.next` | Next case → |
+| `case.header.cv` (cabeçalho do case, à direita) | CV (→ `/cv/`) |
+| `case.header.email` | Email (mailto; nome acessível "Email Nicole") |
+| `case.contact.label` (fileira de contato no painel Next case, mono 12) | GET IN TOUCH |
+| `case.contact.links` | nkarolyneg@gmail.com · LinkedIn ↗ · CV → (e-mail com mailto; LinkedIn abre fora; CV → `/cv/`) |
 | `case.read` | Read case · {min} min → |
 | `case.soon` | Coming soon |
 | `badge.self` | Self-initiated project |
@@ -51,7 +50,13 @@ Fontes usadas: `PLAN.md`, `docs/design/` (canvas, HANDOFF, DECISOES), CV (PDF), 
 | `caption.en` | EN |
 | `caption.screenPt` | Screen in Portuguese. |
 | `progress` | (barra decorativa, `aria-hidden`, sem texto) |
-| `carousel.count` | {n} / {total} |
+| `carousel.count` | {n} / {total} (sem "swipe": nada depende de gesto) |
+| `carousel.label` (aria-label da região) | Microcopy examples |
+| `carousel.noJs` | {total} examples |
+| `mock.label` (aria-label de cada mock) | Example: {surface} |
+| `theme.menu` (texto visível no menu mobile) | ◐ Dark theme / ◐ Light theme |
+| `case.nextSingle` (Next case quando só há 1 case publicado) | MORE WORK · `Back to all work →` |
+| `cv.download` | Download CV (PDF) ↓ (texto único; o DESIGN §8.5 deve usar este) |
 | `dita.tabs` | Rendered · XML source |
 | `dita.types` | Concept · Task · Reference |
 
@@ -60,13 +65,13 @@ Fontes usadas: `PLAN.md`, `docs/design/` (canvas, HANDOFF, DECISOES), CV (PDF), 
 ### 2.1 Hero
 - H1, eyebrow, subtítulo e prova: seção 1.
 - CTA principal: `See work ↓` (âncora para `#work`)
-- Links: `CV ↓` (PDF) · `LinkedIn ↗` · `Email` (mailto)
+- Links: `CV →` (página `/cv/`) · `LinkedIn ↗` · `Email` (mailto). "CV" sempre leva a `/cv/`; o PDF fica só no botão da página `/cv/` (CRITIQUE I10).
   - E-mail público: `nkarolyneg@gmail.com` (é o que aparece no canvas e no v1).
   - LinkedIn: `https://www.linkedin.com/in/nicole-karolyne-gomes/` (URL do v1). `[TODO-NICOLE: confirmar a URL]`
   - Nome acessível do link de e-mail: "Email Nicole" (o texto visível fica "Email").
 
 ### 2.2 Selected work
-- H2: `Selected work` · contador mono: `03 CASES` (gerado pela quantidade de cases)
+- H2: `Selected work` · contador mono: `0N CASES` (conta só os cases publicados, não os Coming soon)
 - `WorkRow`: a linha inteira é um link. Resumo com 1 trecho em negrito. Resultado aparece antes do clique.
 
 | Campo | 01 Renner | 02 Chatbot | 03 DITA |
@@ -74,7 +79,7 @@ Fontes usadas: `PLAN.md`, `docs/design/` (canvas, HANDOFF, DECISOES), CV (PDF), 
 | Número | 01 | 02 | 03 |
 | Selo | — (trabalho real) | `Self-initiated project` **se** confirmado `[TODO-NICOLE]` | `Self-initiated project` **se** confirmado `[TODO-NICOLE]` |
 | Título | Voice, tone and controlled vocabulary at scale | Conversation design for error recovery | In-app help for an expense report flow |
-| Resumo (pre / **bold** / post) | A shared voice and glossary for Lojas Renner, / **checked with comprehension tests** / . `[TODO-NICOLE: confirmar que os testes foram deste projeto]` | Chatbot flows that / **turn dead ends into next steps** / when users get lost. `[TODO-NICOLE: confirmar o objetivo do bot]` | Task-based help / **structured in DITA XML** / and reviewed in Git. |
+| Resumo (pre / **bold** / post) | A shared voice and glossary for Lojas Renner, / **checked with comprehension tests** / . `[TODO-NICOLE: confirmar que os testes foram deste projeto]` | `[TODO-NICOLE: resumo do projeto do chatbot]`. Até a Nicole confirmar que o projeto existe, a linha fica **Coming soon e sem resumo** (só título e tags). | Task-based help / **structured in DITA XML** / . `[TODO-NICOLE: confirmar autoria (P2-21)]`. "and reviewed in Git" só entra se a revisão foi dela ou de alguém nomeado. |
 | Resultado (número grande) | `[TODO-NICOLE]` | `[TODO-NICOLE]` | `[TODO-NICOLE]` |
 | Legenda do resultado | `[TODO-NICOLE: main result]` | `[TODO-NICOLE: outcome]` | `[TODO-NICOLE: outcome]` |
 | Tags (mono) | VOICE & TONE · TERMINOLOGY · TESTING | CONVERSATION DESIGN · ERROR MESSAGES | DITA/XML · INFORMATION ARCHITECTURE · DOCS-AS-CODE |
@@ -83,9 +88,23 @@ Fontes usadas: `PLAN.md`, `docs/design/` (canvas, HANDOFF, DECISOES), CV (PDF), 
 | Estado provável no lançamento | Normal | Normal ou Coming soon | Coming soon até a confirmação |
 
 Notas:
-- Mudei 2 resumos do canvas que afirmavam fatos sem fonte. Case 01: "tested with real customers before rollout" virou "checked with comprehension tests", que é o que o CV diz. Case 03: "published as docs-as-code" virou "reviewed in Git", porque o material existe em Git mas não há prova de publicação. Se a Nicole confirmar, voltar ao texto do canvas.
+- Mudei 2 resumos do canvas que afirmavam fatos sem fonte. Case 01: "tested with real customers before rollout" virou "checked with comprehension tests", que é o que o CV diz. Case 03: "published as docs-as-code" saiu, porque não há prova de publicação; "reviewed in Git" também, até a autoria ser confirmada. Se a Nicole confirmar, voltar ao texto do canvas.
 - **Resultado sem número:** se não houver número autorizado, a linha mostra uma frase curta no lugar do número grande (ex.: `[PLACEHOLDER] Adopted by [N] squads`). Pedir ao A2 o estado "resultado em texto" da linha.
 - **Estado Coming soon:** a linha mantém título, resumo e tags. O link vira o rótulo `Coming soon`. Não é link e não recebe foco (CaseRowStates).
+
+### 2.2a Selo "Self-initiated project" (CRITIQUE C3)
+
+Flag no frontmatter do case: `selfInitiated: boolean`. Case 1 = `false`. **Cases 2 e 3 = em aberto** (`[TODO-NICOLE: P2-18]`); até a resposta, tratar como `true` se forem publicados. Com `true`, o selo aparece nos 4 lugares abaixo e na OG image. Com `false`, nada muda.
+
+| Onde | `selfInitiated: true` | `selfInitiated: false` |
+|---|---|---|
+| `WorkRow`: selo visível | `Self-initiated project` (Tag acima do título, como no canvas) | sem Tag |
+| `WorkRow`: nome acessível | `aria-labelledby="row-{n}-title row-{n}-tag"` → lê "In-app help for an expense report flow, Self-initiated project". `aria-describedby` = resumo + resultado | `aria-labelledby="row-{n}-title"` |
+| CaseHero: kicker | `CASE 03 · SELF-INITIATED PROJECT` (`CASE {n} · SELF-INITIATED PROJECT`) | `CASE 01 · LOJAS RENNER` (`CASE {n} · {CLIENT}`) |
+| CaseHero: tag acima da ficha (layout do A2) | `Self-initiated project` (só a tag; a ficha não ganha linha CONTEXT). O contexto de curso, se confirmado, entra no texto do Challenge | sem tag; ficha ROLE · TEAM · TIMELINE · TOOLS · RESULT |
+| Next case (painel do case anterior) | `NEXT CASE →` / `03` / `In-app help for an expense report flow` / linha mono 12: `SELF-INITIATED PROJECT` | `NEXT CASE →` / número / título |
+| Meta description | começa com `Self-initiated case study:` (seção 5) | sem prefixo obrigatório (ex.: case 1 "Content design case study:") |
+| OG image (A5) | mesma linha do kicker: `SELF-INITIATED PROJECT` | sem linha |
 
 ### 2.3 Microcopy in context
 **Os itens vêm da Nicole. Não reaproveitar os exemplos do canvas nem os dos cases.** Os 3 mocks do canvas ("Invalid input.", "Error 500…", "cancel my thing") são `[PLACEHOLDER]` e saem do site.
@@ -125,17 +144,19 @@ Nota: no 05, o texto do canvas ("AI drafts, people decide…") não tinha sujeit
 - Rótulo: `ABOUT`
 - 3 frases. A versão do canvas dizia "I lead content design" e "years writing for banking chatbots". Nenhuma das duas está nas fontes, então reescrevi:
 
-> I trained as an English teacher, then moved into content design. Today I'm a Senior Content Designer at Lojas Renner, where I write the voice and tone guides, glossaries and controlled vocabularies that product teams share. I care most about the moments when something goes wrong. `[TODO-NICOLE: revisar as 3 frases; confirmar o cargo]`
+> I trained as an English teacher, then moved into content design. Today I'm a Senior Content Designer at Lojas Renner, where I build the voice and tone guides, glossaries and controlled vocabularies that product teams share. I care most about the moments when something goes wrong. `[TODO-NICOLE: revisar as 3 frases; confirmar o cargo]`
 
-- `EDUCATION`: Licentiate in Letters (English), ULBRA · Postgrad in UX Design, PUCRS. `[TODO-NICOLE: "Licentiate" (LinkedIn) ou "BA" (canvas)?]`
+- `EDUCATION`: Teaching degree in English and Literature (Licenciatura), ULBRA · Postgrad in UX Design, PUCRS.
 - `LANGUAGES`: Portuguese (native) · English (C1) · Spanish (A2). O espanhol está no CV; se ela preferir, sai.
 - `TOOLS`: Figma · Git · DITA/XML · `[TODO-NICOLE: confirmar Jira, Markdown, WalkMe]`. As três vêm do PLAN, mas não aparecem no CV nem no LinkedIn. Git e DITA/XML têm prova no material do case 3.
-- Link: `More about me →` (para `/about/`)
+- Sem link "More about me": não há página `/about/` (decisão do Jeff, 03/12). A trajetória completa (Santander, Compass, cursos) fica na página `/cv/`.
+- Âncora da seção: `id="about"` (alvo do item About da nav).
+- Tamanho: as 3 frases têm ~270 caracteres, perto do slot do canvas (~230). Não acrescentar frases. "build" no lugar de "write" evita repetir o verbo do Hero B (CRITIQUE M5).
 
 ### 2.6 Contact (painel bordô, full-bleed)
 - H2: `Let's talk.`
 - E-mail grande: `nkarolyneg@gmail.com` (mailto)
-- Links: `LinkedIn ↗` · `CV ↓`
+- Links: `LinkedIn ↗` · `CV →` (página `/cv/`)
 - Sem "open to work", "available" nem "hire me" (sinalização discreta, PLAN §1).
 
 ### 2.7 Rodapé
@@ -150,39 +171,14 @@ O canvas não desenhou o 404. Proposta para o A2: usar o padrão antes/depois (r
 - H1 (grifo bordô em "doesn't exist"): `This page **doesn't exist.**`
 - Texto: `The link may be old, or the address has a typo.`
 - Ações: `See work →` (home `#work`) · `Go to the home page`
-- Com reduced motion, o "antes" já aparece riscado (PLAN §4.5).
+- O "antes" já aparece riscado no carregamento, sem animação (MOTION: bloco visível no carregamento não anima).
+- **Este texto é o canônico** (CRITIQUE I9). O DESIGN §8.4 define só o layout; kicker, H1 e botões vêm daqui.
 
 ---
 
-## 3. Página About (`/about/`)
+## 3. Página About
 
-- H1: `About`
-- Lead (30px): `I write product content that stays clear when the product gets complex.`
-- Corpo:
-
-> I trained as an English teacher, with a degree in Letters and a postgrad in bilingual education. I moved into UX writing in 2022. `[TODO-NICOLE: revisar]`
->
-> At SX Negócios, part of Grupo Santander, I worked as a dialogue designer: I set the voice and tone for customer service and rewrote phone scripts so they were clear and human. At Compass.uol I was a UX writer for Lojas Renner's digital products and helped build its writing guide. Since 2024 I've been at Lojas Renner, now as Senior Content Designer. `[TODO-NICOLE: confirmar a data do cargo sênior e se a Compass era mesmo para a Renner (seção 8.1)]`
->
-> At Renner I work across tribes. I build and maintain voice and tone guides, a glossary and controlled vocabularies. I run comprehension tests, support usability tests and work with product owners, CX and marketing on communication problems.
->
-> I care about content that includes everyone. Before UX, I supported students with disabilities in a public school, and I later trained in inclusive content design and plain language. `[TODO-NICOLE: ok mencionar o apoio à inclusão?]`
-
-- **Experience** (lista curta; as datas completas ficam no `/cv/`)
-  - Lojas Renner — Senior Content Designer · `[TODO-NICOLE: desde quando]`; Content Designer since Jul 2024
-  - Compass.uol — UX Writer · 2022–2024
-  - SX Negócios, Grupo Santander — Dialogue Designer · 2022
-  - English teacher · until 2022 `[TODO-NICOLE: incluir ou não]`
-- **Education:** Postgrad, User Experience Design and Beyond — PUCRS · Postgrad, Bilingual Education and Cognition — IENH · Licentiate in Letters, English and English Literature — ULBRA. Sem anos no site por enquanto (conflito de datas da PUCRS, seção 8).
-- **Selected courses** (do CV; nomes originais em PT com `lang="pt-BR"` + tradução):
-  - Design de Conteúdo Avançado (Advanced content design) — Mergo, 2024
-  - Design de Conteúdo Inclusivo (Inclusive content design) — Mergo, 2022
-  - Design de Conversas para Assistentes Virtuais (Conversation design for virtual assistants) — Collis, 2022
-  - Texto Fácil (Easy-to-read writing) — UFRGS, 2021
-  - Arquitetura de Informação (Information architecture) — Udemy, 2021
-  - DITA from scratch (structured authoring, XML, Git) `[TODO-NICOLE: confirmar e dar o nome oficial do curso]`
-- **Languages · Tools:** iguais à seção 2.5.
-- Painel de contato (2.6) no fim.
+Removida (decisão do Jeff, 03/12/2026). About existe só como seção da home (2.5). O que era essencial na página foi para o CV (seção 4).
 
 ---
 
@@ -190,6 +186,10 @@ O canvas não desenhou o 404. Proposta para o A2: usar o padrão antes/depois (r
 - H1: `CV` · subtítulo: `Senior Content Designer & UX Writer · Novo Hamburgo, RS, Brazil`
 - Botão: `Download CV (PDF) ↓`. Precisa do CV final em inglês com texto real `[TODO-NICOLE]`.
 - Seções: Experience (cargo, empresa, mês/ano, 2–4 bullets com verbos de ação) · Education · Languages · Courses · Tools.
+- Material herdado da antiga página About (fatos do CV, com `[TODO-NICOLE]` onde falta confirmar):
+  - Experience: Lojas Renner — Senior Content Designer `[TODO-NICOLE: desde quando]`; Content Designer since Jul 2024 · Compass.uol — UX Writer, 2022–2024 (produtos digitais da Lojas Renner, Guia de Redação; ver seção 8.1) · SX Negócios, Grupo Santander — Dialogue Designer, 2022 (tom de voz do atendimento, roteiros telefônicos) · English teacher, até 2022 `[TODO-NICOLE: incluir ou não]` · School inclusion support, 2016–2018 `[TODO-NICOLE: ok mencionar?]`.
+  - Education: Postgrad, User Experience Design and Beyond — PUCRS · Postgrad, Bilingual Education and Cognition — IENH · Teaching degree in English and Literature (Licenciatura) — ULBRA. Sem anos até resolver o conflito da PUCRS.
+  - Courses (nome original em PT com `lang="pt-BR"` + tradução): Design de Conteúdo Avançado (Advanced content design) — Mergo, 2024 · Design de Conteúdo Inclusivo (Inclusive content design) — Mergo, 2022 · Design de Conversas para Assistentes Virtuais (Conversation design for virtual assistants) — Collis, 2022 · Texto Fácil (Easy-to-read writing) — UFRGS, 2021 · Arquitetura de Informação (Information architecture) — Udemy, 2021 · DITA `[TODO-NICOLE: nome oficial do curso]`.
 - Os bullets saem do CV PT traduzido. Eu escrevo a partir do CV EN quando ele chegar. **Sem telefone e sem endereço.**
 
 ---
@@ -199,14 +199,14 @@ O canvas não desenhou o 404. Proposta para o A2: usar o padrão antes/depois (r
 | Página | Title | Description |
 |---|---|---|
 | Home | Nicole Karolyne Gomes — Senior Content Designer & UX Writer | Senior Content Designer & UX Writer in Brazil: voice and tone systems, controlled vocabulary, microcopy and DITA help, in English and Portuguese. |
-| About | About — Nicole Karolyne Gomes, Content Designer | From English teacher to Senior Content Designer at Lojas Renner. Letters degree, UX postgrad at PUCRS, English C1. Based in Novo Hamburgo, Brazil. |
 | CV | CV — Nicole Karolyne Gomes, Senior Content Designer | CV of Nicole Karolyne Gomes, Senior Content Designer & UX Writer: Lojas Renner, Santander, PUCRS UX postgrad, English C1. PDF download. |
-| Case 1 | Voice & tone at scale, Lojas Renner — Nicole K. Gomes | Content design case study: a shared voice, glossary and controlled vocabulary for Lojas Renner's digital products, checked with comprehension tests. |
-| Case 2 | Conversation design for error recovery — Nicole K. Gomes | Conversation design case study: chatbot error messages and fallback flows that give lost users a next step. [TODO-NICOLE: contexto do bot] |
-| Case 3 | DITA in-app help for expense reports — Nicole K. Gomes | Technical writing case study: in-app help for an expense report flow, written as DITA concept, task and reference topics and reviewed in Git. |
+| Case 1 | Renner voice & tone — Nicole Karolyne Gomes | Content design case study: a shared voice, glossary and controlled vocabulary for Lojas Renner's digital products, checked with comprehension tests. |
+| Case 2 | Chatbot error recovery — Nicole Karolyne Gomes | `true`: Self-initiated case study: [TODO-NICOLE: resumo do chatbot em ≤ 125 caracteres]. `false`: Case study: [TODO-NICOLE: idem, ≤ 140]. |
+| Case 3 | DITA in-app help — Nicole Karolyne Gomes | `true`: Self-initiated case study: in-app help for an expense report flow, written as DITA concept, task and reference topics. |
 | 404 | Page not found — Nicole Karolyne Gomes | The page you tried to open doesn't exist. See Nicole Karolyne Gomes's content design work instead. |
 
-- Nos cases, "Nicole K. Gomes" é para caber em 60. O `<h1>` e o JSON-LD usam o nome completo.
+- Nos titles dos cases, encurta-se o nome do case, nunca o dela (CRITIQUE M6).
+- Case 3 com `false` (se não for projeto próprio): `Case study: in-app help for an expense report flow, written as DITA concept, task and reference topics.`
 - As descriptions dos cases 1 e 3 dependem da confirmação dos fatos marcados na seção 2.2.
 
 ---
@@ -214,6 +214,10 @@ O canvas não desenhou o 404. Proposta para o A2: usar o padrão antes/depois (r
 ## 6. Cases
 
 Regras comuns: escaneável em 60s, lido em 4–5 min. Cada seção abre com 1 frase de conclusão (lead, 30px, até ~12 palavras, 1–2 linhas em col. 4–11). Rótulo `0N — NAME`. Limites por case (HANDOFF): Insight 1 · Inverted 1–2 · BeforeAfter 3–5 · Stats 1 · Quote 1 · Timeline 1 · Showcase sem limite. Nunca 2 Prose seguidos, nunca 2 full-bleed seguidos.
+
+**Orçamento de palavras (CRITIQUE I12, ~750 palavras + legendas ≈ 4 min a 230/min):** resumo 40 · Context 80 · Problem 100 · My role 60 + 3 passos de 15 · Research 120 · Decisions 3 × (Why 20 + Rejected 15) · Solution 50 · Impact 60 · Learnings 60. O resumo do CaseHero leva o resultado em `<b>`.
+
+**Leads finais (CRITIQUE M1):** sem antítese "não X, mas Y" e sem tríade. Os leads `[PLACEHOLDER]` abaixo vêm do canvas e têm esses tiques; serão reescritos com os fatos da Nicole e revisados com o slop-stopper antes da F3.
 
 ### 6.1 Case 1 — Lojas Renner (Template A) · `/work/renner-voice-system/` · **F3**
 
@@ -231,9 +235,9 @@ Regras comuns: escaneável em 60s, lido em 4–5 min. Cada seção abre com 1 fr
 | 4 | Research | `[PLACEHOLDER] Customers used one word for checkout. We used four.` | Prose + Showcase A (tela do teste) | Showcase A → faixa preta com 2–3 strings em mono | **Método dos testes de compreensão:** formato (preferência? compreensão? remoto?), nº de pessoas, perguntas, achados. Nada disso pode ser inventado |
 | 5 | Decisions | `[PLACEHOLDER] Every rule came from a test, not a taste.` | BeforeAfter × 3–5 (Before col. 4–7, After col. 8–12, Why + Rejected) | Já é só texto | 3–5 pares antes/depois com **texto exato em PT** + tradução EN · por quê · alternativa descartada. Os 3 pares do canvas (Finalizar compra, cupom, Entrega) são `[PLACEHOLDER]` |
 | 6 | Solution | `[PLACEHOLDER] One checkout, one vocabulary, one voice.` | Inverted (1/2) com Gallery de 3 telas, ou Callouts (tela com pinos) | Lista numerada de strings reais | Fluxo final · telas autorizadas (só públicas) · strings-chave para a legenda EN |
-| 7 | Impact | `[TODO-NICOLE: the result in one sentence]` | Stats (1/1, até 3 números + linha de fonte) **só com número autorizado** | Se não houver número: Prose com feedback dos squads ou adoção (quantos squads usam o glossário). Se nem isso: "What I'd measure", com 2–3 métricas que ela acompanharia | Número autorizado + fonte, **ou** feedback por escrito, **ou** adoção. Nunca deixar o Stats com `[00]` |
+| 7 | Impact | `[TODO-NICOLE: the result in one sentence]` | Stats (1/1, até 3 números + linha de fonte) **só com número autorizado** | Se não houver número: **Quote** com feedback escrito de um squad (o Quote do Problem sai, limite 1). Se nem isso: **Process** com 3 itens "What I'd measure". Nunca Prose aqui: o Learnings é Prose e ficariam 2 seguidos (CRITIQUE I11) | Número autorizado + fonte, **ou** feedback por escrito, **ou** adoção. Nunca deixar o Stats com `[00]` |
 | 8 | Learnings | `[PLACEHOLDER] A glossary only works when someone owns it.` | Marginalia (conta como Prose) ou Prose | — | O que faria diferente · como isso escala |
-| 9 | Next case | `NEXT CASE →` + nº e título do case 02 (ou do próximo publicado) | Next case (bordô, 2/2) | — | — |
+| 9 | Next case | `NEXT CASE →` + nº e título do case 02 (ou do próximo publicado), com a linha `SELF-INITIATED PROJECT` se o próximo tiver o flag (2.2a) | Next case (bordô, 2/2) | — | — |
 
 Ritmo conferido: Prose → Insight (full-bleed) → Prose → … Showcase A (full-bleed) → BeforeAfter → Inverted (full-bleed) → Stats → Prose → Next case (full-bleed). Nunca 2 full-bleed seguidos. Bordô só em Insight e Next case.
 
@@ -254,7 +258,7 @@ Ritmo conferido: Prose → Insight (full-bleed) → Prose → … Showcase A (fu
 | 4 | Research | `[TODO-NICOLE]` | Prose + Callouts (conversa com pinos) | Logs, testes, heurísticas usadas |
 | 5 | Decisions | `[TODO-NICOLE]` | BeforeAfter × 3 (diálogos: erro, fallback, repetição) | 2–3 diálogos antes/depois, texto exato |
 | 6 | Solution | `[TODO-NICOLE]` | Inverted com o fluxo final (mock CSS de chat) | Fluxo final (diagrama ou roteiro) |
-| 7 | Impact | `[TODO-NICOLE]` ou "What I'd measure" | Stats só com número real; senão Prose | Resultado ou métricas que ela mediria |
+| 7 | Impact | `[TODO-NICOLE]` ou "What I'd measure" | Stats só com número real; senão Quote ou Process (nunca Prose antes do Learnings) | Resultado ou métricas que ela mediria |
 | 8 | Learnings | `[TODO-NICOLE]` | Marginalia | — |
 | 9 | Next case | — | Next case | — |
 
@@ -279,7 +283,7 @@ O exemplo do bot na Microcopy do canvas ("cancel my thing") é placeholder. Se a
 
 | Seção (Template B) | Lead | Bloco | Material / status |
 |---|---|---|---|
-| Cabeçalho | Título: `In-app help for an expense report flow` · Resumo: `Task-based help structured in DITA XML and reviewed in Git.` | CaseHero + ficha (ROLE · CONTEXT: course project · TIMELINE · TOOLS · RESULT) | Ferramentas: `[TODO-NICOLE: editor, DITA-OT?, GitHub?]` · período |
+| Cabeçalho | Título: `In-app help for an expense report flow` · Resumo: `Task-based help structured in DITA XML.` `[TODO-NICOLE: autoria]` · Kicker: `CASE 03 · SELF-INITIATED PROJECT` | CaseHero + tag `Self-initiated project` acima da ficha (ROLE · TIMELINE · TOOLS · RESULT) | Ferramentas: `[TODO-NICOLE: editor, DITA-OT?, GitHub?]` · período |
 | Challenge | `[PLACEHOLDER] Expense rules are strict, and people only read help when they're stuck.` | Prose | Por que este fluxo; a quem a ajuda serve `[TODO-NICOLE]` |
 | Audience & questions | `[PLACEHOLDER] Each topic answers one question a user actually asks.` | Callouts ou lista: "What is an expense report?" → concept · "How do I submit one?" → task · "How much can I spend?" → reference | Perguntas reais do público `[TODO-NICOLE]`. O mapeamento pergunta → tipo de tópico vem do material |
 | Information architecture | `One concept, one task, one reference, joined in one map.` (fato do material) | Process (Concept → Task → Reference) + nota de reúso (conref) | Confirmar se o mapa final cresce |
@@ -296,16 +300,16 @@ O exemplo do bot na Microcopy do canvas ("cancel my thing") é placeholder. Se a
 
 | Palavra-chave | Onde entra (sem forçar) |
 |---|---|
-| Nicole Karolyne Gomes | `<title>` de todas as páginas, H1 da About, JSON-LD `Person.name`, `alt` da foto |
-| Senior Content Designer | Eyebrow do hero, title da home e do CV, About, JSON-LD `jobTitle` |
+| Nicole Karolyne Gomes | `<title>` de todas as páginas, wordmark, JSON-LD `Person.name`, `alt` da foto |
+| Senior Content Designer | Eyebrow do hero, title da home e do CV, seção About da home, JSON-LD `jobTitle` |
 | UX Writer | Eyebrow do hero, title da home, subtítulo do CV |
-| Content Designer · UX Content Designer | Title da About, meta descriptions. "UX Content Designer" só no JSON-LD `knowsAbout`/`alternateName` do cargo, não na tela |
+| Content Designer · UX Content Designer | Meta descriptions. "UX Content Designer" só no JSON-LD `knowsAbout`/`alternateName` do cargo, não na tela |
 | voice and tone | H3 do How I work, título do case 1, description da home e do case 1 |
 | microcopy | H2 da Microcopy, description da home |
 | controlled vocabulary | Título do case 1, description da home |
 | DITA · Technical Writer · User Assistance | Case 3 (título da página, tags, description). **Não usar "Technical Writer" como cargo dela**: ela não tem esse cargo. "User Assistance" só no texto do case 3 (ex.: "help for user assistance teams"), se a Nicole aprovar |
 | Brazil | Subtítulo do hero, description da home |
-| Novo Hamburgo · Porto Alegre | About ("Based in Novo Hamburgo, in the Porto Alegre metro area"), subtítulo do CV, JSON-LD `address`. Não afirmar que ela mora ou trabalha em Porto Alegre |
+| Novo Hamburgo · Porto Alegre | Subtítulo do CV ("Novo Hamburgo, in the Porto Alegre metro area, Brazil" se couber), JSON-LD `address`. Não afirmar que ela mora ou trabalha em Porto Alegre |
 | PT (F5): Designer de Conteúdo, Redatora Técnica, tom de voz, vocabulário controlado, RS | Para o A6, na versão `/pt/`. "Redatora Técnica" segue a mesma regra de "Technical Writer" |
 
 ---
@@ -315,7 +319,7 @@ O exemplo do bot na Microcopy do canvas ("cancel my thing") é placeholder. Se a
 1. **Compass.uol e Santander.** O PLAN §3 (prova: "Santander (via Compass.uol)") e o DESIGN-BRIEF ("UX Writer na Compass.uol (atendimento Santander)") contradizem o CV. No CV, as funções da Compass são sobre os produtos digitais da Lojas Renner e o Guia de Redação. As do Santander estão na SX Negócios (Grupo Santander), como Dialogue Designer. O card 02 do v1, que o PLAN §2 lista como erro, bate com o CV. **Decisão provisória:** prova sem "via" (`Lojas Renner · Santander · …`, como no canvas) e About escrita conforme o CV, com `[TODO-NICOLE]`.
 2. **Cargo.** CV: "Content Designer Pleno, jul/2024–presente". LinkedIn: "Content Designer". PLAN: Senior Content Designer desde ~set/2026. **Segui o PLAN**; falta a data exata.
 3. **Pós PUCRS.** CV: 2023–2025. LinkedIn: out/2022–out/2023. **Site sem anos** até a confirmação.
-4. **Graduação.** O canvas diz "BA Letters–English"; o LinkedIn diz "Licentiate degree". Usei "Licentiate in Letters (English)".
+4. **Graduação.** O canvas diz "BA Letters–English"; o LinkedIn diz "Licentiate degree". Usei "Teaching degree in English and Literature (Licenciatura)" (CRITIQUE M2).
 5. **Textos do canvas sem fonte:** "I lead content design", "years writing for banking chatbots" (no CV: 5 meses de Dialogue Designer com roteiros de telefone), "tested with real customers before rollout", "published as docs-as-code", ferramentas Jira/Markdown/WalkMe, tempos de leitura e os leads do case 1. Todos foram reescritos ou marcados.
 6. **Case 3: autoria.** Os commits do `central-ajuda-despesas` estão no nome do Jeff. O curso ("DITA do zero") tem como projeto final "uma central de ajuda publicada para o portfólio".
 7. **DitaBlock vs. arquivo real:** o canvas omite o conref e o `<info>` (seção 6.3).
@@ -329,7 +333,7 @@ O exemplo do bot na Microcopy do canvas ("cancel my thing") é placeholder. Se a
 
 **P0: bloqueiam a home e a F3 (case Renner)**
 1. (§11 Geral · cargo) Qual é seu cargo hoje e desde quando? "Senior Content Designer" está certo? É empregada direta da Renner desde jul/2024?
-2. (§11 Geral · cargo) Na Compass.uol (2022–2024), você trabalhava para a Renner ou para o Santander? E a SX Negócios era o Santander? (Define a linha de prova do hero e a About.)
+2. (§11 Geral · cargo) Na Compass.uol (2022–2024), você trabalhava para a Renner ou para o Santander? E a SX Negócios era o Santander? (Define a linha de prova do hero e a página CV.)
 3. (§11 Case 1) Qual projeto específico da Renner vamos contar? Um só.
 4. (§11 Case 1) Qual era o problema no início e como ele foi percebido (ticket, dado, reclamação, auditoria)?
 5. (§11 Case 1) Como foram os testes de compreensão: formato, quantas pessoas, o que perguntaram, o que descobriram? Foram com clientes reais? Foram antes do lançamento?
@@ -337,12 +341,12 @@ O exemplo do bot na Microcopy do canvas ("cancel my thing") é placeholder. Se a
 7. (§11 Case 1) Qual resultado pode ser publicado: um número autorizado, um feedback por escrito ou a adoção (quantos squads/tribos usam o glossário)? Se nada puder sair, que métricas você acompanharia?
 8. (§11 Case 1) Quais telas podem aparecer (só públicas)? E quais trechos do Manual de Tom e Voz e do Glossário?
 9. (§11 Case 1) Ficha do case: com quem você trabalhou (time), em que período, com quais ferramentas (Figma? Jira?)?
-10. (§11 Geral) Hero A ("Clarity is a design decision.") ou B ("I write the words that make complex products feel simple.")?
+10. (§12 · CRITIQUE I2) Antes da F6, você atualiza a headline do LinkedIn e o CV EN para "Senior Content Designer & UX Writer"? O site, o LinkedIn e o CV precisam dizer a mesma coisa.
 
 **P1: necessárias na F2/F3**
 11. (§11 Microcopy) Quais 4 a 6 microcopies você quer mostrar, fora dos cases? Para cada um: texto antes, texto depois, tipo de tela, 1 frase de por quê, e se é trabalho real público ou exercício.
 12. (§11 Geral) Foto: retrato com boa luz e fundo neutro (P&B funciona melhor).
-13. (§5 About) As 3 frases da About (seção 2.5) e o texto da página About (seção 3) estão certos? Tudo bem mencionar o apoio à inclusão na escola?
+13. (§5 About) As 3 frases da About (seção 2.5) estão certas? E, no CV, tudo bem mencionar o apoio à inclusão na escola?
 14. (§5 About) Ferramentas: você usa Jira, Markdown e WalkMe? Falta alguma?
 15. (§5 How I work) Você usa IA no trabalho? Como? (Define o 5º bloco.)
 16. (§11 Geral) CV final em inglês, em PDF com texto real. E os anos certos da pós na PUCRS.

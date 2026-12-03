@@ -7,7 +7,10 @@
 > - **Case:** hero nas 12 colunas; depois, rótulo nas col. 1–3 e tudo a partir da col. 4. Seções a 96 + fio + 56.
 > - **Movimento:** spec completa em `docs/MOTION.md`. O HTML servido já é o estado final; reduced motion e sem JS mostram a página pronta.
 > - **Contraste:** tudo passa AA, menos 2 casos que este documento corrige: (1) os painéis bordô do `CaseDark` foram desenhados em #E29AA8 com texto off-white (2,13:1) e voltam para #6B0F24, como dizem os tokens e a nota m2; (2) o foco bordô dentro de faixa preta no tema claro (1,61:1) vira #E29AA8.
+> - **Decisões do Jeff (03/12):** Hero B é o final (Hero A fora do escopo); case com CV + Email + ◐ no cabeçalho e linha de contato no Next case (C4); barra de progresso no escuro em #E29AA8 (`--color-progress`); sem página `/about/` (About só na Home, `#about`).
 > - **Pendências para o Jeff:** §11.
+
+> **Regra de texto (C1, vale acima de tudo):** o canvas é a fonte da verdade **só de layout e de valores visuais** (colunas, tamanhos, espaços, cores, estados). **Todo texto do site vem de `docs/CONTENT.md`.** O texto das telas é placeholder e parte dele não tem fonte (ex.: "I lead content design at Lojas Renner…", "tested with real customers before rollout", "published as docs-as-code", lista de TOOLS). **Nunca copiar texto do canvas para o build**, nem os exemplos citados neste DESIGN.md: eles só mostram a forma. Texto sem fonte no CONTENT = `[TODO-NICOLE]`.
 
 Índice: 1 Princípios · 2 Tokens · 3 Tipografia e fontes · 4 Grid e ritmo · 5 Padrões globais · 6 Componentes · 7 Blocos 01–17 · 8 O que o canvas não desenhou · 9 Contraste · 10 Divergências · 11 Em aberto
 
@@ -78,9 +81,8 @@ Nada fora dos 11 passos. Formato: tamanho / peso / line-height / letter-spacing.
 
 | Elemento | ≥ 1280 | 1024–1279 | Tablet 768–1023 | Mobile < 768 |
 |---|---|---|---|---|
-| H1 Hero A | 168 / 600 / .92 / −.045em | **120** / .98 / −.04em | 88 / .95 / −.045em | 64 / .95 / −.04em |
-| H1 Hero B | 88 / 600 / .96 / −.04em | = | 64 / 1 / −.035em | 44 / 1 / −.035em |
-| Grifo do hero (espessura / offset) | 10px / 18px (B: 8 / 14) | 7 / 13 (B: 8 / 14) | 7 / 12 (B: 5 / 9) | 5 / 9 (B: 4 / 7) |
+| H1 do hero (Hero B) | 88 / 600 / .96 / −.04em, máx. 1200px | = | 64 / 1 / −.035em | 44 / 1 / −.035em |
+| Grifo do hero (espessura / offset) | 8px / 14px | 8 / 14 | 5 / 9 | 4 / 7 |
 | "Let's talk." | 168 / 600 / .9 / −.045em | 120 | 120 / .9 | 64 / .95 / −.04em |
 | E-mail do contato | 64 / 400 / — / −.02em | 44 | 44 | 22 |
 | H1 do case (≤ 2 linhas) | 120 / 600 / .98 / −.04em | **88** | 64 / 1 / −.035em | 44 / 1 / −.035em |
@@ -125,12 +127,12 @@ Mínimos (HANDOFF): texto ≥ 14px, mono ≥ 12px. O rótulo "[PLACEHOLDER]" de 
 | Mobile < 768 | `--margin-mobile` (20) | 1 coluna | Toque ≥ `--touch-min` |
 | Tablet 768–1023 | `--margin-tablet` (40) | Sem grid de 12: cada componente tem layout próprio (abaixo) | Rótulo de seção acima do lead; texto corrido até 640px |
 | 1024–1279 | `--margin-tablet` (40) | 12 col, gutter 24 | Igual ao desktop, com display 1 passo abaixo (§3.2). Texto corrido do case vai até a **col. 10** (span 7) para não ficar com menos de ~55 caracteres |
-| ≥ 1280 | `--margin-desktop` (80) | 12 col, gutter 24 | Igual ao canvas de 1440. Em 1440, col. 4 começa em x = 406. Atenção: em 1280 o conteúdo tem 1120px, menos que em 1279 (1199px), por causa das margens do PLAN. Não é erro, mas é por isso que o hero de 168px precisa ser conferido em 1280 |
+| ≥ 1280 | `--margin-desktop` (80) | 12 col, gutter 24 | Igual ao canvas de 1440. Em 1440, col. 4 começa em x = 406. Atenção: em 1280 o conteúdo tem 1120px, menos que em 1279 (1199px), por causa das margens do PLAN. Não é erro, mas é por isso que o "Let's talk." de 168px precisa ser conferido em 1280 |
 | > 1440 | 80, e o conteúdo para em 1280 centralizado | = | Só os **fundos** de Insight, Inverted, Showcase, abertura do case, Next case e Contato vão de ponta a ponta. O conteúdo dentro deles continua no container. O fio do cabeçalho também vai de ponta a ponta |
 
 Media queries mobile-first: base = mobile; `min-width: 768px`; `min-width: 1024px`; `min-width: 1280px`.
 
-**Critério de aceite (A8):** nenhum título estoura nem cria rolagem horizontal em 390, 834, 1024, 1280, 1440 e 1920. Em especial "design decision." a 120px em 1024 e a 168px em 1280. Sem as fontes não dá para medir aqui; se estourar, o elemento desce mais 1 passo da escala e o A3 registra.
+**Critério de aceite (A8):** nenhum título estoura nem cria rolagem horizontal em 390, 834, 1024, 1280, 1440 e 1920. Em especial "Let's talk." a 120px em 1024 e a 168px em 1280, e o H1 do hero (88px) sem palavra cortada. Sem as fontes não dá para medir aqui; se estourar, o elemento desce mais 1 passo da escala e o A3 registra.
 
 ### 4.2 Grid editorial do case (depois do hero)
 
@@ -170,8 +172,7 @@ A biblioteca de blocos (`CaseBlocks*.dc.html`) usa 120 entre fichas e 120 no Ins
 | Seção | ≥ 1024 | Tablet | Mobile |
 |---|---|---|---|
 | Cabeçalho | `--header-h` (72), sticky | `--header-h-sm` (64) | 64 |
-| Hero A | padding 120 / 140 | 88 / 104 | 56 / 72 |
-| Hero B | padding-top 104 | 88 | 56 |
+| Hero (B) | padding 104 / 140 (embaixo: o canvas corta o frame; vale o 140 da Home) | 88 / 104 | 56 / 72 |
 | Selected work | 0 em cima, 160 embaixo | 104 embaixo | 72 embaixo |
 | Microcopy, How I work, About | `--space-home-section` (140) | `--space-home-section-tablet` (104) | `--space-home-section-mobile` (64; Microcopy 64 / 72) |
 | Contato | 160 / 120 | 120 / 88 | 80 / 56 |
@@ -190,7 +191,7 @@ Microcopy e About começam com fio de 1px no topo (Microcopy também embaixo).
 ### 5.2 Foco
 - Global: `:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset); }`. Nunca `outline: none` sem substituto.
 - Sobre bordô (Contato, Insight, linha em hover por dentro): `--focus-color: var(--focus-on-accent)`.
-- Painel que é um link inteiro (Next case): `outline-offset: var(--focus-offset-inset)` (−8px, por dentro).
+- Painel que é um link inteiro: `outline-offset: var(--focus-offset-inset)` (−8px, por dentro). Hoje nenhum painel usa (o Next case deixou de ser link inteiro, §6.15); o token fica para o caso.
 - Dentro de faixa escura (abertura, Inverted, Showcase, XML): `--focus-color: var(--color-accent-on-band)`. **Correção A2:** o bordô sobre a faixa preta dá 1,61:1 (§9).
 - `WorkRow` com foco: mesmo visual do hover + contorno `--focus-color` com offset 3px, por fora do bloco bordô.
 
@@ -233,19 +234,23 @@ Fundo `--color-accent` + `background-image: var(--grain); background-size: var(-
 
 Formato de cada ficha: **Para quê · Canvas · Anatomia · Layout por largura · Estados · Claro/escuro · A11y · Sem JS.**
 
-### 6.1 `SiteHeader` (Home, About, CV, 404) — não está no §8, está no canvas
+### 6.1 `SiteHeader` (Home, CV, 404) — não está no §8, está no canvas
 - **Canvas:** `Main`, `HeroB`, `Dark`, `HomeTablet`, `Mobile`.
 - **Anatomia:** `<header>` com fio inferior; `<nav aria-label="Main">`: nome (link para a Home, Bricolage 600 19) à esquerda; à direita Work · About · CV (Manrope 16, sem sublinhado) + `ThemeToggle`.
 - **Layout:** desktop altura 72, gap 40, **sticky** no topo com fundo `--color-bg`. Tablet altura 64, gap 28. Mobile altura 64: nome + botão "Menu" (ver `MobileMenu`).
-- **Links:** Work → `/#work`, About → `/about/`, CV → `/cv/` (PLAN §5). Sempre com `import.meta.env.BASE_URL`. Link da página atual: `aria-current="page"` + sublinhado 1px.
+- **Links:** Work → `${BASE_URL}#work`, About → `${BASE_URL}#about` (âncora da seção About da Home; **não existe página `/about/`**, decisão do Jeff), CV → `${BASE_URL}cv/`. Sempre montados com `import.meta.env.BASE_URL` (funciona no staging `/portfolio/` e vindo de qualquer página). Só o CV recebe `aria-current="page"` (+ sublinhado 1px) na página `/cv/`; âncoras não usam `aria-current`.
 - **Estados:** hover `--color-accent-text`; foco global.
 - **Sem JS:** links visíveis em todas as larguras (§8.1).
 
 ### 6.2 `CaseHeader` — não está no §8, está no canvas
 - **Canvas:** `CasePage`, `CaseTablet`, `CaseMobile`, `CaseDark`.
-- **Anatomia:** "← Work" (mono 14, link para `/#work`, altura de toque 44 desktop / 48 tablet-mobile) à esquerda; nome (Bricolage 600, 19 desktop / 16 tablet-mobile, texto simples) à direita. Fio inferior.
-- **Layout:** altura 64 desktop, `--header-h-case-sm` (56) tablet/mobile. **Não é sticky** (no canvas é `position: relative`); quem fica fixa é a `ReadingProgress`.
-- **Sem `ThemeToggle` e sem nav** (como no canvas). O tema escolhido na Home vale aqui (`localStorage`). Ver §11.
+- **Anatomia (C4, decisão do Jeff, segue o PLAN §1 e §5):** `<header>` com `<nav aria-label="Case">`: à esquerda "← Work" (mono 14, link para `${BASE_URL}#work`); no meio o nome (Bricolage 600, 19 desktop / 16 tablet, texto simples); à direita **CV** (→ `${BASE_URL}cv/`) e **Email** (`mailto:`), mono 14, + `ThemeToggle`. Fio inferior.
+- **Layout:** altura 64 desktop, `--header-h-case-sm` (56) tablet/mobile. **Não é sticky** (como no canvas); quem fica fixa é a `ReadingProgress`. Grupo da direita com gap 24 (tablet 20, mobile 16). Alturas de toque: links 44 desktop / 48 tablet-mobile; ◐ 44 / 48 (§5.3).
+  - ≥ 1024 e tablet: "← Work" | nome (centralizado no espaço livre) | CV · Email · ◐.
+  - Mobile < 768: **sem o nome** (não cabe): "← Work" | CV · Email · ◐. Nada vai para menu: o case não tem `MobileMenu`.
+- **Estados:** hover `--color-accent-text`; foco global (§5.2). Links sem sublinhado, como o "← Work" do canvas.
+- **Escuro:** só tokens. **Sem JS:** ◐ `hidden` (§8.6); CV e Email continuam.
+- **A11y:** "Email" leva `aria-label` com o endereço ("Email Nicole: …", texto do A1) para quem navega por lista de links. Textos vêm do `CONTENT.md` (C1).
 
 ### 6.3 `SkipLink` — não desenhado
 - "Skip to content" → `#main`. Primeiro elemento focável da página.
@@ -254,12 +259,12 @@ Formato de cada ficha: **Para quê · Canvas · Anatomia · Layout por largura �
 ### 6.4 `ThemeToggle` — §8.6.
 
 ### 6.5 `Hero` (Home)
-- **Canvas:** `Main` (A), `HeroB` (B), `Dark`, `HomeTablet`, `Mobile`. Hero A/B ainda não escolhido: prop `variant="a" | "b"` (DECISOES).
-- **Anatomia:** kicker mono 14 `--ls-label` muted ("SENIOR CONTENT DESIGNER · UX WRITER"; no mobile 12 / `--ls-micro`, em 2 linhas) · H1 com 1 `<span class="line">` por linha do canvas e o trecho-chave em `<em>` (sem itálico: `font-style: normal`) com grifo `text-decoration: underline` `--color-accent-text` (no claro é o mesmo #6B0F24; no escuro, #E29AA8 como em `Dark.dc.html`; espessura/offset em §3.2) · subtítulo (19/1.55, máx. 600) · prova (mono 14 muted: "Lojas Renner · Santander · PUCRS · English C1") · botões.
-- **Layout ≥ 1024:** kicker `margin-bottom` 48 (B: 40); H1; grid de 12 com `margin-top` 88 (B: 72): subtítulo + prova nas col. 1–6; botões nas col. 8–12, alinhados embaixo e à direita, gap 12, quebram linha. **Tablet:** tudo em coluna; subtítulo `margin-top` 56; prova 20; botões 40, em linha com quebra. **Mobile:** subtítulo 16px, `margin-top` 32; prova 12px; botões em coluna (§5.3).
+- **Canvas:** **`HeroB`** (o hero final, decisão do Jeff). `Dark`, `HomeTablet` e `Mobile` mostram o Hero A: deles valem só cores do escuro, layout de tablet/mobile e botões. Hero A está fora do escopo: **sem prop `variant`**, um componente só.
+- **Anatomia:** kicker mono 14 `--ls-label` muted ("SENIOR CONTENT DESIGNER · UX WRITER"; no mobile 12 / `--ls-micro`, em 2 linhas) · H1 (frase do `CONTENT.md`; no canvas, "I write the words that make complex products feel simple.", máx. 1200px, quebra natural) com o trecho-chave em `<em>` (sem itálico: `font-style: normal`) com grifo `text-decoration: underline` `--color-accent-text` (no claro é o mesmo #6B0F24; no escuro, #E29AA8 como em `Dark.dc.html`; espessura/offset em §3.2) · subtítulo (19/1.55, máx. 600) · prova (mono 14 muted: "Lojas Renner · Santander · PUCRS · English C1") · botões.
+- **Layout ≥ 1024:** kicker `margin-bottom` 40; H1; grid de 12 com `margin-top` 72: subtítulo + prova nas col. 1–6; botões nas col. 8–12, alinhados embaixo e à direita, gap 12, quebram linha. **Tablet:** tudo em coluna; subtítulo `margin-top` 56; prova 20; botões 40, em linha com quebra. **Mobile:** subtítulo 16px, `margin-top` 32; prova 12px; botões em coluna (§5.3).
 - **Escuro:** o `<em>` também muda a **cor do texto** para `--color-accent-text` (no claro o texto fica `--color-text` e só o grifo é bordô). Botão primário invertido.
-- **Movimento:** reveal por linha + grifo desenhado (MOTION #1–2).
-- **A11y:** 1 `h1` por página. As `<span class="line">` não mudam a leitura.
+- **Movimento:** reveal + grifo desenhado (MOTION #1–2).
+- **A11y:** 1 `h1` por página.
 
 ### 6.6 `WorkRow` (linha de case)
 - **Canvas:** `CaseRowStates` (3 estados), `Main`, `Dark` (linha 02 em hover), `HomeTablet`, `Mobile`. Lista aceita N linhas.
@@ -274,7 +279,7 @@ Formato de cada ficha: **Para quê · Canvas · Anatomia · Layout por largura �
   - *Ativo (clique):* igual ao hover; a View Transition leva o título (MOTION #8).
   - *Coming soon:* **não é link nem focável** (`<div>`, sem `aria-disabled`). Número e imagem com `--opacity-soon`; textos com contraste cheio; "Coming soon" no lugar de "Read case"; sem bloco de resultado (como no canvas). Sem hover.
 - **Escuro:** número `--color-accent-text`; hover com `--color-accent` (#6B0F24), como em `Dark.dc.html`.
-- **A11y:** `aria-labelledby` = id do título (o nome do link fica curto) e `aria-describedby` = resumo + resultado. `CaseThumb` dentro do link com `alt=""` (o título já descreve). `view-transition-name: case-<slug>` no H3.
+- **A11y:** `aria-labelledby` = id do título **+ id do selo** quando `selfInitiated: true` (ex.: `aria-labelledby="case-02-title case-02-badge"`, nome lido: "Conversation design… Self-initiated project"), e `aria-describedby` = resumo + resultado. O selo nunca fica fora do nome acessível. `CaseThumb` dentro do link com `alt=""` (o título já descreve). `view-transition-name: case-<slug>` no H3.
 - **Sem JS:** tudo CSS.
 
 ### 6.7 `CaseThumb` (imagem do case)
@@ -297,9 +302,9 @@ Formato de cada ficha: **Para quê · Canvas · Anatomia · Layout por largura �
 
 ### 6.10 `ReadingProgress`
 - **Canvas:** `CasePage` (2px bordô no topo; o canvas mostra 6% de exemplo), nota m5.
-- `position: fixed; top: 0; left: 0; width: 100%; height: var(--progress-h)`, fundo `--color-accent`, `transform-origin: left`, acima do cabeçalho. Só nas páginas de case.
+- `position: fixed; top: 0; left: 0; width: 100%; height: var(--progress-h)`, fundo `--color-progress`, `transform-origin: left`, acima do cabeçalho. Só nas páginas de case.
 - `aria-hidden="true"`. MOTION #10.
-- **Escuro:** #6B0F24 como desenhado (1,61:1 sobre o fundo; é decorativa, então não reprova AA). Ver §11.
+- **Escuro:** `--color-progress` = #E29AA8 (8,83:1), decisão do Jeff; no claro, #6B0F24. Diverge do `CaseDark` (que desenha #6B0F24).
 
 ### 6.11 `SectionLabel`
 - `<h2>` mono 14, peso 400, `--ls-label`, caixa alta, `--color-text-muted`. Texto "01 — CONTEXT" (número, espaço, travessão, espaço, nome).
@@ -328,16 +333,19 @@ Formato de cada ficha: **Para quê · Canvas · Anatomia · Layout por largura �
 - **Canvas:** `Main`, `HomeTablet`, `Mobile`, `StyleBoard`. Painel bordô (§5.7). 1 por página.
 - **Anatomia:** H2 "Let's talk." · e-mail grande (`mailto:`) · fileira: LinkedIn ↗, CV ↓, © à direita (`--color-on-accent-muted`).
 - **Layout:** padding 160 / 120 (tablet 120 40 88; mobile 80 20 56). E-mail `margin-top` 64 (48 / 32); fileira `margin-top` 56 (48 / 32), padding-top 24 (20 / 16), fio `--color-rule-on-accent`, mono 14, gap 40 (32 / 24). Links da fileira com altura 48 no tablet/mobile. No mobile o e-mail é `display: block` e não há © (como no canvas).
-- **Onde:** fim da Home, About, CV e 404. **Não** no case: o case termina no Next case (2 full-bleed bordô seguidos quebrariam a regra).
+- **Onde:** fim da Home, CV e 404. **Não** no case: o case termina no Next case (2 full-bleed bordô seguidos quebrariam a regra); o contato do case fica na linha de contato do Next case (§6.15).
 
 ### 6.15 `NextCase` — não está no §8, está no canvas
 - **Canvas:** `CasePage2`, `CaseTablet2`, `CaseMobile2`, `CaseDark2`.
-- O painel inteiro é um `<a>` bordô (§5.7). Rótulo "NEXT CASE →" mono 14 `--ls-label` nas col. 1–3 (baseline); título nas col. 4–12 com o número em `<span>` a `--opacity-next-num`.
-- Padding 120 (96 40 tablet; 72 20 mobile). Tablet/mobile: rótulo acima (`margin-bottom` 16).
-- **Hover (A2):** a seta do rótulo avança `--arrow-shift` em `--dur-hover`. **Foco:** contorno por dentro (§5.2).
+- `<section>` bordô (§5.7) com 2 partes. **Mudou com o C4:** o painel não é mais um `<a>` inteiro, porque link dentro de link é inválido.
+  1. **Link do próximo case** (`<a>` em bloco, no grid de 12): rótulo "NEXT CASE →" mono 14 `--ls-label` nas col. 1–3 (baseline); título nas col. 4–12 com o número em `<span>` a `--opacity-next-num`. Tablet/mobile: rótulo acima (`margin-bottom` 16).
+  2. **Linha de contato** (C4, decisão do Jeff): igual à fileira do `ContactPanel` (§6.14), nas col. 4–12 (tablet/mobile: largura total). `<ul aria-label="Contact">` com Email (o endereço, `mailto:`), LinkedIn ↗ e CV (→ `${BASE_URL}cv/`). Mono 14, `--color-on-accent`, sublinhado 1px; fio em cima `--color-rule-on-accent`. `margin-top` 56 / padding-top 24 / gap 40 (tablet 48 / 20 / 32; mobile 32 / 16 / 24, itens empilham se não couberem). Altura de toque 48 no tablet/mobile.
+- Padding 120 (96 40 tablet; 72 20 mobile).
+- **Hover (A2):** a seta do rótulo avança `--arrow-shift` em `--dur-hover`; links da linha de contato: sem sublinhado no hover. **Foco:** `--focus-on-accent` com offset 3px em todos os links do painel (o offset −8px só valia para o painel-link inteiro).
 - Ordem: o próximo case publicado na lista da Home; o último volta para o primeiro. Se só houver 1 case publicado, o painel leva para `/#work` com texto do A1 `[PLACEHOLDER]`.
 - **Escuro:** fundo `--color-accent` (#6B0F24). **Diverge do `CaseDark2`** (§10).
 - Sem `view-transition-name` (só o `WorkRow` tem).
+- **Selo (C3):** se o próximo case tiver `selfInitiated: true`, `Tag` "Self-initiated project" na variante sobre bordô (§5.4: borda `--color-rule-on-accent`, texto `--color-on-accent`) logo acima do título, nas col. 4–12 (tablet/mobile: entre o rótulo e o título), `margin-bottom` 12. Fica dentro do `<a>`, então entra no nome do link. Ver §6.19.
 
 ### 6.16 `TranslationCaption`
 - **Canvas:** legendas de `CasePage` (abertura, Showcase), `FullImage`, `BeforeAfter`, `Split`.
@@ -346,6 +354,19 @@ Formato de cada ficha: **Para quê · Canvas · Anatomia · Layout por largura �
 - Dentro de faixa: cores via §5.6.
 
 ### 6.17 `Tabs` — §8.9. `MobileMenu` — §8.1.
+
+### 6.19 Selo "Self-initiated project" (C3)
+- **Fonte:** flag no frontmatter do case, `selfInitiated: true` (default `false`). Nada é escrito à mão por página; todos os lugares leem a flag. PLAN §6: nunca apresentar estudo como trabalho real.
+- **Onde aparece (todos obrigatórios quando a flag é `true`):**
+
+| Lugar | Forma | Estilo | A11y |
+|---|---|---|---|
+| `WorkRow` (Home) | `Tag` acima do título (canvas) | §5.4 padrão; no hover, variante sobre bordô | `id` no selo, incluído no `aria-labelledby` do link (§6.6) |
+| `CaseHero` | Kicker "CASE 0N · SELF-INITIATED PROJECT" + `Tag` acima da `MetaBar` | Kicker: mono 14 muted; `Tag`: §5.4 padrão | Texto real, lido na ordem; sem `aria-hidden` |
+| `NextCase` | `Tag` acima do título | §5.4 variante sobre bordô | Dentro do `<a>`: entra no nome do link |
+| Meta description e imagem OG | Texto "Self-initiated project" | OG: `Tag` em mono 24 abaixo do kicker | A5 implementa (§6.18) |
+
+- **Sem JS:** tudo estático. **Claro/escuro:** só tokens. Texto do selo vem do `CONTENT.md` (C1).
 
 ### 6.18 `Seo` — dono A5, sem parte visual
 A única parte visual é a imagem OG 1200×630 gerada no build (PLAN §7). Proposta A2: fundo `--color-bg`; kicker mono 24 muted "NICOLE KAROLYNE · SENIOR CONTENT DESIGNER" no alto à esquerda (margem 80); título da página em Bricolage 600 88 / .98 / −.04em (até 3 linhas); fio de 1px `--color-text` e domínio em mono 24 no rodapé; nenhum bordô além de um grifo de 8px na palavra-chave, se houver. Fontes self-hosted no gerador.
@@ -368,6 +389,7 @@ Todos os blocos: claro/escuro só por tokens (§5.6 dentro de faixa). Sem JS: tu
 - **≥ 1024:** 12 col a partir da col. 1. Padding-top 112. Kicker em 1–12; H1 em 1–10 (`margin-top` 32; 120px se couber em 2 linhas, senão 88 — no canvas, o título do case 01 está em 88 com quebra manual); resumo em 1–7 (`margin-top` 40); ficha em 1–12 (`margin-top` 72). Faixa de abertura `margin-top` 96, padding 120 0, telas centralizadas (gap 48; celulares de 260/320/260px, 9:19.5, raio 20), legenda nas col. 4–11, `margin-top` 40.
 - **Tablet:** padding-top 80; kicker `margin-bottom` 16; H1 64; resumo `margin-top` 24; faixa `margin-top` 64, padding 80 0, celulares 200/250/200 (gap 32), legenda com margem 40.
 - **Mobile:** padding-top 56; H1 44; faixa `margin-top` 48, padding 56 0, 2 celulares (140/170, gap 16), legenda com margem 20.
+- **Selo (C3):** com `selfInitiated: true`, o kicker vira "CASE 03 · SELF-INITIATED PROJECT" (mesmo estilo mono 14 muted) **e** a `MetaBar` mostra o `Tag` "Self-initiated project" (§5.4, estilo padrão) logo acima do fio, `margin-bottom` 16, alinhado à col. 1. O kicker é texto lido normalmente (sem `aria-hidden`). Ver §6.19.
 - **A11y:** imagem de abertura com `alt` (é a 1ª dobra do case: `loading="eager"`, `fetchpriority="high"` se for o LCP). `view-transition-name: case-<slug>` no H1.
 
 ### 01 Prose
@@ -482,27 +504,27 @@ Tudo aqui usa só peças e tokens que já existem. Textos são do A1 (`[PLACEHOL
 - **Sem JS:** o botão "Menu" fica `hidden` e os links Work · About · CV aparecem em linha no cabeçalho (mono 14, gap 16, altura 48). O script tira o `hidden` e esconde os links.
 
 ### 8.2 1024–1279
-Ver §4.1 e §3.2: margem 40, 12 colunas, display 1 passo abaixo (hero 120, "Let's talk." 120, título do case 88), texto corrido do case até a col. 10, demais regras iguais ao desktop. O `WorkRow` mantém o layout de 12 colunas.
+Ver §4.1 e §3.2: margem 40, 12 colunas, display 1 passo abaixo ("Let's talk." 120, título do case 88; o hero já é 88 e fica), texto corrido do case até a col. 10, demais regras iguais ao desktop. O `WorkRow` mantém o layout de 12 colunas.
 
 ### 8.2b Hero B no tablet e no mobile
-Só o desktop foi desenhado (`HeroB`, 1440). Tablet 64 / 1 / −.035em e mobile 44 / 1 / −.035em, grifo 5/9 e 4/7, e o resto igual ao Hero A da mesma largura (§3.2, §6.5). Definido pelo A2.
+Só o desktop foi desenhado (`HeroB`, 1440). Tablet 64 / 1 / −.035em e mobile 44 / 1 / −.035em, grifo 5/9 e 4/7; paddings, subtítulo, prova e botões seguem `HomeTablet` e `Mobile` (§3.2, §6.5). Definido pelo A2.
 
 ### 8.3 Acima de 1440
 Ver §4.1: conteúdo para em 1280, centralizado. Fundos full-bleed esticam; texto e imagens internos continuam no container (Showcase A continua nas col. 2–11 do container). O fio do cabeçalho e a barra de progresso vão de ponta a ponta.
 
 ### 8.4 Página 404
 - Microcopy de portfólio: a página é uma amostra do trabalho dela (PLAN §4.2).
-- `SiteHeader` → seção com o ritmo do hero da Home (padding 120 / 140; tablet 88 / 104; mobile 56 / 72):
+- `SiteHeader` → seção com o ritmo do hero da Home (padding 104 / 140; tablet 88 / 104; mobile 56 / 72):
   - kicker mono 14: "404 — PAGE NOT FOUND" `[PLACEHOLDER]`;
   - H1 120 (1024–1279: 88; tablet 88; mobile 64): "This page isn't here." `[PLACEHOLDER]`;
   - cartão `Rewrite` nas col. 1–7 (no tablet/mobile, largura total), `margin-top` 56: BEFORE `<s>404 Not Found</s>` / AFTER `<mark>` com a frase do A1 / "Why:" de 1 linha. A animação roda 1 vez;
   - botões (`margin-top` 40): primário "See selected work →" para `/#work`; secundário "Email" (`mailto:`, sem seta, convenção §5.1). Textos `[PLACEHOLDER]`.
 - `ContactPanel` no fim. `<title>` e `noindex` como qualquer página de staging (A5).
 
-### 8.5 About e CV (rotas do PLAN §5, sem tela)
-- **`/about/`:** `SiteHeader` → H1 88 (tablet 64, mobile 44) com o ritmo do hero do case (padding-top 112) → bloco About da Home (§6.13) com o texto longo → How I work (§6.13) → `ContactPanel`.
+### 8.5 CV (rota do PLAN §5, sem tela)
+- **Sem página `/about/`** (decisão do Jeff): o About existe só como seção da Home (`Main.dc.html`, §6.13), alvo da âncora `#about`.
 - **`/cv/`:** `SiteHeader` → H1 88 "CV" + botão primário "Download PDF ↓" → seções no grid editorial do case: rótulo mono (`<h2>` EXPERIENCE, EDUCATION, LANGUAGES, TOOLS) nas col. 1–3; itens nas col. 4–11: cargo H3 22, empresa e datas em mono 14 muted, texto 16 / 1.55. Fio + 56 entre seções → `ContactPanel`.
-- São propostas: o Jeff confirma (§11).
+- O layout do CV é proposta do A2: o Jeff confirma (§11).
 
 ### 8.6 `ThemeToggle` (◐)
 - **Visual (canvas):** botão ícone (§5.3) com "◐" no tema claro e "◑" no escuro, 19px. `aria-label` "Switch to dark theme" / "Switch to light theme" (troca a cada clique).
@@ -510,7 +532,7 @@ Ver §4.1: conteúdo para em 1280, centralizado. Fundos full-bleed esticam; text
 - **Sem flash:** script inline bloqueante no `<head>`, antes do CSS, aplica `data-theme` no `<html>` (MOTION §2.6). `<meta name="color-scheme" content="light dark">` e `color-scheme` no `:root` para barras de rolagem e campos.
 - **Troca:** cross-fade 200ms das cores, nada se move (MOTION #11).
 - **Sem JS:** botão `hidden`; site no claro.
-- **Onde:** `SiteHeader` (desktop/tablet), menu mobile (§8.1). Não no `CaseHeader` (§6.2).
+- **Onde:** `SiteHeader` (desktop/tablet), menu mobile (§8.1) e `CaseHeader` em todas as larguras (§6.2).
 
 ### 8.7 Foco — §5.2.
 
@@ -587,7 +609,7 @@ Calculado com a fórmula de luminância relativa do WCAG (`docs/handoff/A2.md` m
   1. *Foco bordô dentro de faixa preta, tema claro (1,61:1).* Correção já na regra §5.6: dentro da faixa, `--focus-color` = `--color-accent-on-band` (8,83:1).
   2. *Painel com fundo #E29AA8 e texto off-white, `CaseDark` (2,13:1).* Correção: fundo `--color-accent` (#6B0F24, 11,68:1). Divergência registrada (§10).
   3. *#6B0F24 como texto no escuro (1,61:1).* Não acontece se a regra §1.4 for seguida; está na tabela como lembrete para o A8.
-- **Decorativos** (`aria-hidden`): a barra de progresso no escuro (1,61:1, como desenhada) e os pontos de Process/Timeline e o fio da Marginalia, se ficassem em #6B0F24 no escuro. Para esses dois últimos, que não foram desenhados no escuro, o A2 define `--color-accent-text` (8,83:1).
+- **Decorativos** (`aria-hidden`): a barra de progresso no escuro ficaria com 1,61:1 em #6B0F24; por decisão do Jeff ela usa #E29AA8 (8,83:1, `--color-progress`). Também os pontos de Process/Timeline e o fio da Marginalia, se ficassem em #6B0F24 no escuro. Para esses dois últimos, que não foram desenhados no escuro, o A2 define `--color-accent-text` (8,83:1).
 - **Fios de 12% / 14%** (borda de botão secundário, aba inativa, cartão): 1,30:1 e 1,43:1. Não reprovam: pelo WCAG 1.4.11, a borda não é necessária para identificar o controle, porque o rótulo de texto identifica (e o foco tem ≥ 3:1).
 
 ## 10. Divergências do canvas
@@ -596,15 +618,17 @@ Calculado com a fórmula de luminância relativa do WCAG (`docs/handoff/A2.md` m
 |---|---|---|---|
 | D1 | `CaseDark` e `CaseDark2`: Insight e Next case com fundo #E29AA8 e texto #FAFAF7 | Fundo `--color-accent` (#6B0F24), igual ao claro | Acessibilidade: 2,13:1 reprova AA. O próprio canvas se contradiz: nota m2 ("o painel e o hover seguem #6B0F24"), `Dark.dc.html` (linha em hover #6B0F24) e `tokens.css` (`--color-accent` não muda no escuro). Pedido: corrigir o `CaseDark` no canvas |
 | D2 | Foco bordô herdado dentro das faixas pretas no tema claro | Foco #E29AA8 dentro da faixa (§5.6) | Acessibilidade: 1,61:1. Nenhuma tela mostra foco dentro de faixa; vale como regra nova |
+| D3 | `CaseDark`: barra de progresso #6B0F24 | #E29AA8 (`--color-progress`) | Decisão do Jeff (visibilidade) |
+| D4 | `CasePage*`: cabeçalho só com "← Work" e nome; Next case como link inteiro, sem contato | CV + Email + ◐ no `CaseHeader`; linha de contato no Next case | Decisão do Jeff (C4): PLAN §1 "contato e CV sempre visíveis" |
+| D5 | Hero A (`Main`, `Dark`, `HomeTablet`, `Mobile`) | Hero B em todas as larguras | Decisão do Jeff |
 | — | Normalizações de §2.2 | Tokens mais próximos | Diferenças mínimas, sem efeito visual perceptível |
 
-Interpretações: subida das seções por faixa de rolagem em vez de 300ms (MOTION #3); Insight linha a linha condicionado (MOTION #5). A barra de progresso mantida com reduced motion diverge do PLAN §4 e está em §11.
+Interpretações: subida das seções por faixa de rolagem em vez de 300ms (MOTION #3); Insight linha a linha condicionado (MOTION #5). A barra de progresso mantida com reduced motion diverge do PLAN §4 e está em §11.3.
 
 ## 11. Em aberto (para o Jeff)
 
-1. **Barra de progresso no escuro** em #6B0F24 quase some sobre o preto (1,61:1). Mantida como desenhada. Trocar para #E29AA8 (8,83:1)?
-2. **Case sem `ThemeToggle`, sem nav e sem contato** (só "← Work" e Next case), como no canvas. O PLAN §5 pede `Work · About · CV · tema` fixos e "contato e CV sempre visíveis". Manter o canvas ou pôr o ◐ e o CV no `CaseHeader`?
-3. **Filtro da Microcopy:** com 4–6 trabalhos no total, as 5 abas ficam com 1 cartão cada. Sugestão: só mostrar abas quando houver ≥ 2 temas com ≥ 2 cartões; senão, uma grade sem abas.
-4. **About e CV** (§8.5) não têm tela: confirmar as propostas ou desenhar no canvas.
-5. **Hero A/B** continua aberto (DECISOES); os dois estão especificados.
-6. **Barra de progresso com reduced motion:** o PLAN §4 diz que tudo desliga; o A2 manteve a barra (ela só acompanha a rolagem do próprio usuário, não se move sozinha). Confirmar ou desligar (MOTION #10).
+Resolvidos pelo Jeff em 03/12: barra de progresso no escuro (#E29AA8), CV/contato/◐ no case, Hero B, sem `/about/`.
+
+1. **Filtro da Microcopy:** com 4–6 trabalhos no total, as 5 abas ficam com 1 cartão cada. Sugestão: só mostrar abas quando houver ≥ 2 temas com ≥ 2 cartões; senão, uma grade sem abas.
+2. **CV** (§8.5) não tem tela: confirmar a proposta ou desenhar no canvas.
+3. **Barra de progresso com reduced motion:** o PLAN §4 diz que tudo desliga; o A2 manteve a barra (ela só acompanha a rolagem do próprio usuário, não se move sozinha). Confirmar ou desligar (MOTION #10).

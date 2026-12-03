@@ -161,7 +161,7 @@ Fonte: pesquisa do Jeff (`Portfolio_Nicole_Benchmarking_SAP.pdf`). Análise feit
 - **Microcopy in context ≠ cases:** são trabalhos menores e avulsos da Nicole, que não aparecem em nenhum case (ver seção 5).
 
 **Ainda em aberto**
-1. Hero A ou B (Jeff + Nicole).
+1. ~~Hero A ou B~~ → **B** (03/12, ver DECISOES.md).
 2. Cases 2 e 3 como projetos pessoais ou não; pode haver mais de 3 cases.
 3. Case 3 vai mesmo ser o projeto DITA (Central de Ajuda: Relatório de Despesas)? Define se o `DitaSample` é construído.
 
@@ -209,7 +209,6 @@ Lacunas encontradas na revisão de 03/12/2026. Valem junto com o canvas e o `HAN
 /work/renner-voice-system/
 /work/chatbot-conversation-design/
 /work/dita-help-documentation/
-/about/
 /cv/                   página HTML do CV + botão PDF
 /404
 /pt/…                  espelho PT-BR das mesmas rotas
@@ -225,7 +224,7 @@ Lacunas encontradas na revisão de 03/12/2026. Valem junto com o canvas e o `HAN
 6. **Contact (painel bordô):** e-mail grande, LinkedIn, CV.
 
 ### Navegação
-Fixa e mínima: `Work · About · CV · tema` (+ `EN/PT` quando a versão PT existir). Skip-link. No case: barra de progresso e "Next case" no fim. Sem menu de seções.
+Fixa e mínima: `Work · About (âncora #about da home) · CV · tema` (+ `EN/PT` quando a versão PT existir). Skip-link. No case: barra de progresso e "Next case" no fim. Sem menu de seções.
 
 ## 6. Esqueleto dos cases
 
@@ -273,7 +272,7 @@ Cases de estudo levam o selo **"Self-initiated project"**. Nunca apresentar estu
 - `<title>` ≤ 60: `Nicole Karolyne Gomes — Senior Content Designer & UX Writer`. Description ≤ 155, única por página.
 - 1 `h1` por página, headings em ordem, texto real em HTML (nada de texto em imagem).
 - `hreflang` en / pt-BR / x-default em todas as páginas. `lang` correto, inclusive nos trechos em PT dentro das páginas EN.
-- JSON-LD: `Person` + `ProfilePage` (home/about), `CreativeWork` + `BreadcrumbList` (cases). `sameAs` → LinkedIn.
+- JSON-LD: `Person` + `ProfilePage` (home), `CreativeWork` + `BreadcrumbList` (cases). `sameAs` → LinkedIn.
 - `sitemap-index.xml` (@astrojs/sitemap), `robots.txt` liberado no lançamento, remover todos os `noindex`.
 - OG image 1200×630 **por página** (gerada no build), alt em todas as imagens, nomes de arquivo descritivos.
 - CV em página HTML indexável + PDF com texto real.
@@ -290,7 +289,7 @@ Cases de estudo levam o selo **"Self-initiated project"**. Nunca apresentar estu
   /components/                    Hero, WorkRow, CaseThumb, Rewrite, MetaBar, ReadingProgress, SectionLabel, Mock*, Tabs, MobileMenu, ContactPanel, TranslationCaption, Seo
   /components/blocks/             CaseHero, Prose, Insight, FullImage, ImageText, Gallery, Inverted, BeforeAfter, Stats, Quote, Showcase, Process, Timeline, Callouts, Split, Marginalia, DitaSample (condicional)
   /layouts/                       Base.astro, Case.astro
-  /pages/                         index, about, cv, work/[slug], pt/…
+  /pages/                         index, cv, work/[slug], 404, pt/…
   /styles/tokens.css              única fonte de tokens (vem do handoff do Claude Design)
 /public                           fontes, favicon, cv.pdf
 /docs                             PLAN.md, DESIGN.md, CONTENT.md, design/ (telas, HANDOFF.md, DECISOES.md), handoff/
