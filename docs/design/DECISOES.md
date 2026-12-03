@@ -30,4 +30,4 @@ _Nenhuma ainda. A2 registra aqui (motivo + pedido de ajuste no canvas)._
 ## Histórico de export
 | Data | Versão do canvas | Observação |
 |---|---|---|
-| 03/12/2026 | `1796326769-b1ba` | Primeiro export, baixado do artifact |
+| 03/12/2026 | `1796326769-b1ba` | Primeiro export: `design-export-2026-12-03.zip`, conferido arquivo a arquivo contra o canvas (idêntico) |

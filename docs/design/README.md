@@ -1,10 +1,13 @@
-# docs/design — export do canvas
+# docs/design — export do canvas aprovado
 
-Cópia fiel dos arquivos do canvas aprovado (Claude Design), versão `1796326769-b1ba`, baixada em 03/12/2026 direto do artifact `1f5a4217-a792-40f0-8cf6-143d1e4f08ab` (o zip `design-export-2026-12-03.zip` não estava disponível; o conteúdo é o mesmo da pasta `project/` do canvas).
+Fonte da verdade visual: canvas no claude.ai
+https://claude.ai/artifact/4sYthEV3Wfr6t2v5CFSPLW (slug 1f5a4217-a792-40f0-8cf6-143d1e4f08ab)
 
-- `HANDOFF.md`: inventário, regras, decisões.
-- `tokens.css`: fonte única de valores. Cópia de trabalho em `src/styles/tokens.css` (dono: A2).
-- `canvas/`: 23 telas `.dc.html` + `canvas.json`.
-- `DECISOES.md`: decisões e mudanças no canvas.
+Este pasta é uma cópia (snapshot de 03/12/2026). Mudou o canvas → exportar de novo e registrar em DECISOES.md.
 
-Mudou o canvas → baixar de novo para cá e registrar em `DECISOES.md`.
+- HANDOFF.md — comece por aqui: inventário de telas, tokens, regras, decisões.
+- tokens.css — fonte única de valores. Copiar para src/styles/tokens.css.
+- canvas/ — o código de cada tela (.dc.html) e o índice do canvas (canvas.json: páginas, posição e título de cada tela).
+  Os .dc.html são HTML com marcação de componente do Claude Design: leia como referência de layout,
+  estilos inline e estrutura. Não são para rodar no site.
+- DECISOES.md — criar a partir da seção "Decisões tomadas" do HANDOFF.md.

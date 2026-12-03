@@ -24,7 +24,7 @@
 - `estudos/` ainda não copiado para `public/estudos` (F2).
 
 ## Bloqueios
-1. ~~Export do canvas~~ resolvido 03/12: baixado direto do artifact (zip não estava no Downloads; conteúdo idêntico, hashes conferidos).
+1. ~~Export do canvas~~ resolvido 03/12: `design-export-2026-12-03.zip` descompactado em `docs/design/`, idêntico ao canvas versão `1796326769-b1ba`.
 2. **Material da Nicole** (§11): foto, cargo/data, CV EN, hero A/B, cases 2–3 pessoais?, case 3 = DITA?, domínio.
 
 ## Próximo
