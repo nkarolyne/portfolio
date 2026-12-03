@@ -30,3 +30,42 @@
   --color-band: #16161A; --color-placeholder: #1E1E22; --color-mark: rgba(226,154,168,.16);
   --focus-color: #E29AA8;
 }
+
+/* ── A2 · tokens adicionados em 03/12/2026 ──────────────────────────────
+   Só adições: nenhum valor aprovado acima mudou. Cada valor vem das telas
+   do canvas (docs/design/canvas/) ou das notas m1–m6 do canvas.json.
+   Registro: docs/design/DECISOES.md › "Tokens adicionados" e docs/handoff/A2.md. */
+:root {
+  /* color · sobre bordô (Contato, Insight, Next case, linha em hover) */
+  --color-on-accent-muted: rgba(250,250,247,.85); --color-rule-on-accent: rgba(250,250,247,.3);
+  /* color · faixa escura (Inverted, Showcase, abertura, XML do DITA) = "ilha escura" nos 2 temas */
+  --color-on-band: #F4F2EE; --color-on-band-muted: #B9B5AE; --color-accent-on-band: #E29AA8;
+  --color-mark-on-band: rgba(226,154,168,.16); --color-rule-on-band: rgba(255,255,255,.14);
+  /* color · fio tracejado dos blocos sem imagem */
+  --color-rule-strong: rgba(11,11,12,.3);
+  /* textura do painel bordô (canvas: pontos 7%, não SVG noise) */
+  --grain: radial-gradient(rgba(250,250,247,.07) 1px, transparent 1px); --grain-size: 3px 3px;
+  --opacity-soon: .6; --opacity-next-num: .75;
+  /* type · line-height e letter-spacing por passo (exceções por elemento: DESIGN.md §3) */
+  --lh-168: .92; --ls-168: -.045em; --lh-120: .98; --ls-120: -.04em;
+  --lh-88: .98; --ls-88: -.04em; --lh-64: 1; --ls-64: -.035em;
+  --lh-44: 1.15; --ls-44: -.02em; --ls-30: -.01em; --lh-22: 1.2;
+  --lh-secondary: 1.55; --lh-caption: 1.45;
+  --ls-label: .12em; --ls-micro: .1em;
+  --fw-regular: 400; --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700;
+  /* space · ritmo de seção = antes do fio + fio + depois do fio */
+  --space-after-rule: 56px; --space-after-rule-sm: 40px;
+  --space-home-section: 140px; --space-home-section-tablet: 104px; --space-home-section-mobile: 64px;
+  --space-band: 140px; --space-band-tablet: 96px; --space-band-mobile: 72px;
+  --row-bleed: 32px;
+  --header-h: 72px; --header-h-sm: 64px; --header-h-case-sm: 56px; --progress-h: 2px;
+  --focus-offset-inset: -8px;
+  /* motion · notas m1–m6 do canvas + PLAN §4.5 */
+  --rise: 16px; --stagger: 80ms; --arrow-shift: 8px;
+  --dur-zoom: 400ms; --dur-theme: 200ms; --dur-menu: 200ms;
+  --dur-strike: 300ms; --dur-type-char: 40ms; --dur-type-max: 1200ms;
+  --ease-out: cubic-bezier(.2,.7,.2,1); /* proposta A2: o canvas não define easing */
+}
+[data-theme="dark"] {
+  --color-rule-strong: rgba(255,255,255,.3);
+}
