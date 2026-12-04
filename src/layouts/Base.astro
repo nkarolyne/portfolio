@@ -1,0 +1,38 @@
+---
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import '../styles/global.css';
+import bricolage from '../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2?url';
+import Seo from '../components/Seo.astro';
+import Nav from '../components/Nav.astro';
+import { url } from '../lib/url';
+import en from '../i18n/en.json';
+
+interface Props { title: string; description: string; current?: 'cv'; schema?: object[] }
+const { title, description, current, schema } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo title={title} description={description} schema={schema} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preload" href={bricolage} as="font" type="font/woff2" crossorigin />
+    <!-- Sem flash: aplica o tema antes do CSS pintar (DESIGN §8.6). Sem JS: fica no claro. -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, t;
+        try { t = localStorage.theme; } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t; d.classList.add('js');
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{en.skip}</a>
+    <Nav current={current} />
+    <main id="main"><slot /></main>
+  </body>
+</html>

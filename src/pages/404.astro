@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactPanel from '../components/ContactPanel.astro';
+import en from '../i18n/en.json';
+import { url } from '../lib/url';
+const n = en.notFound;
+---
+<Base
+  title="Page not found — Nicole Karolyne Gomes"
+  description="The page you tried to open doesn't exist. See Nicole Karolyne Gomes's content design work instead."
+>
+  <section class="nf container">
+    <p class="label kicker">{n.kicker}</p>
+    <p class="before"><span class="micro lbl">BEFORE</span> <s>{n.before}</s></p>
+    <h1>{n.h1Pre}<em>{n.h1Mark}</em></h1>
+    <p class="text">{n.text}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={url('') + '#work'}>{n.seeWork}</a>
+      <a class="btn" href={url('')}>{n.home}</a>
+    </div>
+  </section>
+  <ContactPanel />
+</Base>
+<style>
+  .nf { padding-block: var(--space-after-rule) var(--space-band-mobile); }
+  .kicker { font-size: var(--fs-12); letter-spacing: var(--ls-micro); }
+  .before { margin-top: 32px; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
+  .lbl { margin-right: 8px; }
+  h1 { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-64); line-height: var(--lh-64); letter-spacing: var(--ls-64); }
+  em { text-decoration: underline; text-decoration-color: var(--color-accent-text); text-decoration-thickness: 4px; text-underline-offset: 7px; }
+  [data-theme="dark"] em { color: var(--color-accent-text); }
+  .text { margin-top: 24px; max-width: 600px; font-size: var(--fs-16); line-height: var(--lh-text); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  @media (min-width: 768px) {
+    .nf { padding-block: var(--space-section-tablet) var(--space-home-section-tablet); }
+    .kicker { font-size: var(--fs-14); letter-spacing: var(--ls-label); }
+    h1 { font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); }
+    em { text-decoration-thickness: 5px; text-underline-offset: 9px; }
+  }
+  @media (min-width: 1280px) {
+    .nf { padding-block: var(--space-home-section-tablet) var(--space-home-section); }
+    h1 { font-size: var(--fs-120); line-height: var(--lh-120); letter-spacing: var(--ls-120); }
+    em { text-decoration-thickness: 8px; text-underline-offset: 14px; }
+  }
+</style>

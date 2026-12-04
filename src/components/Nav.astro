@@ -1,0 +1,49 @@
+---
+import { url } from '../lib/url';
+import en from '../i18n/en.json';
+import ThemeToggle from './ThemeToggle.astro';
+import MobileMenu from './MobileMenu.astro';
+interface Props { current?: 'cv' }
+const { current } = Astro.props;
+const links = [
+  { text: en.nav.work, href: url('') + '#work' },
+  { text: en.nav.about, href: url('') + '#about' },
+  { text: en.nav.cv, href: url('cv/'), current: current === 'cv' },
+];
+---
+<header class="site-header">
+  <nav class="container bar" aria-label={en.nav.label}>
+    <a class="name" href={url('')}>{en.nav.home}</a>
+    <div class="right">
+      <ul class="links">
+        {links.map((l) => (
+          <li><a class="nav-link" href={l.href} aria-current={l.current ? 'page' : undefined}>{l.text}</a></li>
+        ))}
+      </ul>
+      <ThemeToggle />
+      <button type="button" class="btn menu-btn" hidden aria-expanded="false" aria-controls="site-menu">{en.menu.open}</button>
+    </div>
+  </nav>
+  <MobileMenu links={links} />
+</header>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 5; background: var(--color-bg); border-bottom: var(--rule) solid var(--color-rule); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h-sm); }
+  .menu-btn { font-family: var(--font-mono); font-size: var(--fs-14); }
+  .name { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-19); letter-spacing: -.01em; }
+  .right { display: flex; align-items: center; gap: 16px; }
+  .links { display: flex; align-items: center; gap: 16px; font-family: var(--font-mono); font-size: var(--fs-14); }
+  .links a { display: inline-flex; align-items: center; height: 48px; }
+  .nav-link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 6px; }
+  @media (hover: hover) { .nav-link:hover { color: var(--color-accent-text); } }
+  /* < 768: com JS os links e o ◐ vão para o menu; sem JS os links ficam em linha (DESIGN §8.1) */
+  @media (max-width: 767px) {
+    :global(.js) .links, .right > :global([data-theme-toggle]) { display: none !important; }
+  }
+  @media (min-width: 768px) {
+    .right { gap: 28px; }
+    .links { gap: 28px; font-family: var(--font-text); font-size: var(--fs-16); }
+    .menu-btn { display: none !important; }
+  }
+  @media (min-width: 1024px) { .bar { height: var(--header-h); } .right { gap: 40px; } .links { gap: 40px; } }
+</style>

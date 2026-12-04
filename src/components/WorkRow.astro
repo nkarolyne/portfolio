@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import en from '../i18n/en.json';
+import { url } from '../lib/url';
+import CaseThumb from './CaseThumb.astro';
+interface Props { entry: CollectionEntry<'work'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const soon = d.status === 'soon';
+const n = d.number;
+const ids = { title: `row-${n}-title`, badge: `row-${n}-badge`, sum: `row-${n}-sum`, res: `row-${n}-res` };
+const min = d.readingMinutes ?? '[00]'; // [00] = marcador de número sem valor (calculado no build quando houver corpo)
+const Tag = soon ? 'div' : 'a';
+const linkProps = soon ? {} : {
+  href: url(`work/${entry.id}/`),
+  'aria-labelledby': d.selfInitiated ? `${ids.title} ${ids.badge}` : ids.title,
+  'aria-describedby': d.result ? `${ids.sum} ${ids.res}` : ids.sum,
+};
+---
+<Tag class:list={['row', { soon }]} {...linkProps}>
+  <div class="main">
+    <span class="num" aria-hidden="true">{n}</span>
+    <div class="body">
+      {d.selfInitiated && <span class="tag" id={ids.badge}>{en.work.badge}</span>}
+      <h3 id={ids.title}>{d.title}</h3>
+      {d.summary && <p class="sum" id={ids.sum}>{d.summary.pre}<b>{d.summary.bold}</b>{d.summary.post}</p>}
+      {!soon && d.result && (
+        <div class="result" id={ids.res}><span class="big">{d.result}</span><span class="cap">{d.resultCaption}</span></div>
+      )}
+      <div class="foot">
+        <span class="tags">{d.tags.join(' · ')}</span>
+        <span class="cta">{soon ? en.work.soon : <>{en.work.read} · {min} {en.work.min} <span class="arr" aria-hidden="true">→</span></>}</span>
+      </div>
+    </div>
+  </div>
+  <div class="thumb-wrap"><CaseThumb decorative what={`16:10 cover for case ${n}`} /></div>
+</Tag>
+<style>
+  .row {
+    --fg: var(--color-text); --fg-muted: var(--color-text-muted); --fg-num: var(--color-accent-text); --fg-rule: var(--color-rule); --fg-tag: var(--color-text-muted);
+    position: relative; isolation: isolate; display: flex; flex-direction: column; padding: 28px 0; border-bottom: var(--rule) solid var(--color-rule); color: var(--fg);
+  }
+  .row::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--row-bleed)); z-index: -1; background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
+  @media (prefers-reduced-motion: no-preference) {
+    .row::before { transition: transform var(--dur-hover) var(--ease-out); }
+    .row, .num, .tag, .foot, .arr { transition: color var(--dur-hover) var(--ease-out), border-color var(--dur-hover) var(--ease-out), transform var(--dur-hover) var(--ease-out); }
+  }
+  /* mobile: capa → número → selo → título → resultado → resumo → CTA (sem linha de tags, sem hover) */
+  .main { display: contents; }
+  .body { display: flex; flex-direction: column; }
+  .thumb-wrap { order: -1; }
+  .num { order: 0; margin-top: 20px; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-44); line-height: var(--lh-64); letter-spacing: var(--ls-88); color: var(--fg-num); }
+  .tag { order: 1; align-self: flex-start; margin-bottom: 12px; border-color: var(--fg-rule); color: var(--fg-tag); }
+  h3 { order: 2; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: 1.15; letter-spacing: -.01em; }
+  .result { order: 3; display: flex; flex-direction: column; margin-top: 12px; }
+  .big { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-30); line-height: 1; letter-spacing: var(--ls-64); }
+  .cap { font-size: var(--fs-14); color: var(--fg-muted); }
+  .sum { order: 4; margin-top: 8px; color: var(--fg-muted); max-width: 560px; }
+  .sum b { color: var(--fg); font-weight: var(--fw-bold); }
+  .foot { order: 5; display: flex; justify-content: space-between; align-items: center; min-height: 48px; margin-top: 8px; font-family: var(--font-mono); font-size: var(--fs-12); }
+  .tags { display: none; }
+  .cta { font-size: var(--fs-14); color: var(--fg); white-space: nowrap; }
+  .arr { display: inline-block; }
+  .soon .num, .soon .thumb-wrap { opacity: var(--opacity-soon); }
+  .soon .tag { border-color: var(--color-rule); color: var(--color-text); }
+
+  /* hover / foco: bloco bordô entra pela esquerda e vaza --row-bleed. Padding não muda. */
+  @media (hover: hover) { .row:is(a):hover { --fg: var(--color-on-accent); --fg-muted: var(--color-on-accent-muted); --fg-num: var(--color-on-accent); --fg-rule: var(--color-rule-on-accent); --fg-tag: var(--color-on-accent); } .row:is(a):hover::before { transform: scaleX(1); } .row:is(a):hover :global(.inner) { transform: scale(var(--zoom-hover)); } .row:is(a):hover .arr { transform: translateX(var(--arrow-shift)); } }
+  .row:is(a):focus-visible { --fg: var(--color-on-accent); --fg-muted: var(--color-on-accent-muted); --fg-num: var(--color-on-accent); --fg-rule: var(--color-rule-on-accent); --fg-tag: var(--color-on-accent); outline: none; }
+  .row:is(a):focus-visible::before { transform: scaleX(1); outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset); }
+  .row:is(a):focus-visible :global(.inner) { transform: scale(var(--zoom-hover)); }
+  .row:is(a):focus-visible .arr { transform: translateX(var(--arrow-shift)); }
+
+  @media (min-width: 768px) {
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: center; padding: 40px 0; }
+    .main { display: block; grid-column: 1; grid-row: 1; }
+    .body { display: block; }
+    .thumb-wrap { order: 0; grid-column: 2; grid-row: 1; }
+    .num { display: block; margin: 0 0 12px; }
+    .tag { display: inline-block; margin-bottom: 12px; }
+    .sum { margin-top: 12px; }
+    .result { flex-direction: row; align-items: baseline; gap: 12px; margin-top: 20px; }
+    .big { font-size: var(--fs-44); letter-spacing: -.03em; }
+    h3 { font-size: var(--fs-30); line-height: 1.15; letter-spacing: -.02em; }
+    .tags { display: block; color: var(--fg-muted); }
+    .foot { margin-top: 20px; padding-top: 12px; border-top: var(--rule) solid var(--fg-rule); min-height: 0; gap: 16px; }
+  }
+  @media (min-width: 1024px) {
+    .row { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); padding: 48px 0; }
+    .main { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; grid-column: 1 / span 8; }
+    .num { font-size: var(--fs-64); line-height: .9; margin: 0; }
+    .thumb-wrap { grid-column: 9 / span 4; }
+    .foot { padding-top: 16px; margin-top: 24px; }
+    .result { margin-top: 24px; }
+    h3 { line-height: 1.1; }
+  }
+</style>

@@ -1,0 +1,41 @@
+---
+import en from '../i18n/en.json';
+const h = en.how;
+---
+<section class="how container" aria-labelledby="how-h2">
+  <div class="grid">
+    <h2 id="how-h2">{h.h2}</h2>
+    <ol>
+      {h.items.map((it, i) => (
+        <li>
+          <span class="n">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{it.t}</h3>
+          <p>{it.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .how { padding-block: var(--space-home-section-mobile); }
+  .grid { display: block; }
+  h2 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-30); line-height: var(--lh-64); letter-spacing: -.02em; margin-bottom: 32px; }
+  li { border-top: var(--rule) solid var(--color-rule); padding: 20px 0; }
+  .n { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-accent-text); }
+  h3 { margin-block: 8px; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); letter-spacing: -.01em; }
+  p { font-size: var(--fs-16); color: var(--color-text-muted); }
+  @media (min-width: 768px) {
+    .how { padding-block: var(--space-home-section-tablet); }
+    h2 { font-size: var(--fs-64); letter-spacing: -.03em; }
+    ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+    li { padding: 24px 0 28px; }
+    .n { font-size: var(--fs-14); }
+  }
+  @media (min-width: 1024px) {
+    .how { padding-block: var(--space-home-section); }
+    .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+    h2 { grid-column: 1 / span 4; margin: 0; }
+    ol { grid-column: 5 / span 8; column-gap: 48px; }
+    li { padding: 28px 0 36px; }
+  }
+</style>

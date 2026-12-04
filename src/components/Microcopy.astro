@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import en from '../i18n/en.json';
+const m = en.microcopy;
+type Cat = keyof typeof m.categories;
+const items = (await getCollection('microcopy')).sort((a, b) => a.id.localeCompare(b.id));
+const order = Object.keys(m.categories) as Cat[];
+// Abas só para temas que têm item. DESIGN §11.1: só mostra abas com >= 2 temas de >= 2 cartões; senão uma grade única.
+const groups = order.map((c) => ({ id: c, label: m.categories[c], items: items.filter((i) => i.data.category === c) })).filter((g) => g.items.length);
+const tabbed = groups.filter((g) => g.items.length >= 2).length >= 2;
+const view = tabbed ? groups : [{ id: 'all', label: '', items }];
+---
+<section class="mc" data-mc data-tabbed={tabbed ? '' : undefined} aria-labelledby="mc-h2">
+  <div class="container">
+    <div class="head">
+      <div>
+        <p class="label">{m.eyebrow}</p>
+        <h2 id="mc-h2">{m.h2}</h2>
+      </div>
+      {tabbed && (
+        <div class="tablist" role="tablist" aria-label={m.tabsLabel} data-tablist>
+          {view.map((g, i) => <button type="button" class="tab" role="tab" id={`mc-tab-${g.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{g.label}</button>)}
+        </div>
+      )}
+    </div>
+    {view.map((g, i) => (
+      <div class="group" data-group data-active={i === 0 ? '' : undefined}>
+        {tabbed && <h3 class="gname">{g.label}</h3>}
+        <div class="cards" role="region" tabindex="0" aria-label={m.regionLabel} data-cards>
+          {g.items.map((it) => {
+            const d = it.data; const pt = d.lang === 'pt-BR' ? 'pt-BR' : undefined;
+            return (
+              <div class="card">
+                <div class={`mock k-${d.mock.kind}`} role="img" aria-label={`${m.mockLabel}: ${d.surface}`}>
+                  {d.mock.kind === 'field' && <><span class="ml">{d.mock.label}</span><span class="input">{d.mock.text}</span><span class="ml">{d.surface}</span></>}
+                  {d.mock.kind === 'toast' && <span class="toast"><span>{d.mock.text}</span><span class="act">{d.mock.label}</span></span>}
+                  {d.mock.kind === 'chat' && <><span class="bubble user">{d.mock.text}</span><span class="bubble bot">{d.mock.label}</span></>}
+                </div>
+                <div class="txt">
+                  {d.source === 'exercise' && <span class="tag">{m.exercise}</span>}
+                  <p class="before"><span class="micro lbl">{m.before}</span><s lang={pt}>{d.before}</s>{d.beforeEn && <span class="en">{d.beforeEn}</span>}</p>
+                  <p class="after"><span class="micro lbl">{m.after}</span><mark lang={pt}>{d.after}</mark>{d.afterEn && <span class="en">{d.afterEn}</span>}</p>
+                  <p class="why"><b>{m.why}</b> {d.why}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        <p class="count" data-count data-total={g.items.length}>{g.items.length} {m.noJs}</p>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .mc { border-block: var(--rule) solid var(--color-rule); padding-block: var(--space-home-section-mobile) var(--space-band-mobile); }
+  .head { display: block; }
+  h2 { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-30); line-height: var(--lh-64); letter-spacing: -.02em; }
+  .tablist { display: none; gap: 8px; margin: 20px calc(-1 * var(--m)) 0; padding-inline: var(--m); overflow-x: auto; font-family: var(--font-mono); font-size: var(--fs-12); }
+  :global(.js) .tablist { display: flex; }
+  .tab { flex: none; height: 48px; padding: 0 14px; border: var(--rule) solid var(--color-rule); border-radius: var(--radius-tag); background: transparent; color: var(--color-text); font: inherit; }
+  .tab[aria-selected="true"] { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+  @media (hover: hover) { .tab:hover:not([aria-selected="true"]) { border-color: var(--color-text); } }
+  :global(.js) [data-tabbed] .gname { display: none; }
+  :global(.js) [data-tabbed] .group:not([data-active]) { display: none; }
+  .gname { margin-top: 40px; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); }
+
+  .cards { display: flex; gap: 12px; margin: 24px calc(-1 * var(--m)) 0; padding-inline: var(--m); scroll-padding-inline: var(--m); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  .card { flex: 0 0 330px; scroll-snap-align: start; display: flex; flex-direction: column; border: var(--rule) solid var(--color-rule); border-radius: var(--radius); }
+  .mock { display: flex; flex-direction: column; justify-content: center; gap: 8px; height: 150px; padding: 24px; border-bottom: var(--rule) solid var(--color-rule); font-size: var(--fs-14); }
+  .ml { color: var(--color-text-muted); }
+  .input { display: flex; align-items: center; height: 48px; padding: 0 12px; border: 1.5px solid var(--color-text); border-radius: var(--radius); font-family: var(--font-mono); }
+  .toast { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; background: var(--color-text); color: var(--color-bg); border-radius: var(--radius); }
+  .act { text-decoration: underline; }
+  .k-toast { justify-content: flex-end; }
+  .k-chat { gap: 10px; }
+  .bubble { padding: 10px 14px; border-radius: var(--radius); }
+  .bubble.user { align-self: flex-end; background: var(--color-text); color: var(--color-bg); }
+  .bubble.bot { align-self: flex-start; border: var(--rule) solid var(--color-rule); }
+  .txt { flex-grow: 1; padding: 20px 24px 24px; font-family: var(--font-mono); font-size: var(--fs-14); line-height: var(--lh-text); }
+  .txt .tag { margin-bottom: 12px; }
+  .before { color: var(--color-text-muted); }
+  .after { margin-top: 16px; }
+  .lbl { display: block; }
+  .after .lbl { color: var(--color-text-muted); }
+  .en { display: block; margin-top: 4px; font-family: var(--font-text); font-size: var(--fs-14); line-height: var(--lh-caption); color: var(--color-text-muted); }
+  .why { margin-top: 20px; font-family: var(--font-text); font-size: var(--fs-14); color: var(--color-text-muted); }
+  .why b { color: var(--color-text); }
+  .count { margin-top: 16px; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
+
+  @media (min-width: 768px) {
+    .mc { padding-block: var(--space-home-section-tablet); }
+    h2 { font-size: var(--fs-64); letter-spacing: -.03em; }
+    .tablist { margin-top: 28px; gap: 6px; font-size: var(--fs-14); }
+    .tab { padding: 0 16px; }
+    .cards { gap: 20px; margin-top: 32px; }
+    .card { flex-basis: 340px; }
+    .mock { height: 160px; }
+    .txt { padding: 24px; }
+  }
+  @media (min-width: 1024px) {
+    .mc { padding-block: var(--space-home-section); }
+    .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+    .tablist { margin: 0; padding: 0; overflow: visible; gap: 4px; }
+    .tab { height: 44px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 48px 0 0; padding: 0; overflow: visible; }
+    .card { flex: initial; }
+    .mock { height: 200px; padding: 32px; }
+    .input { height: 44px; }
+    .txt { padding: 28px 32px 32px; }
+    .count { display: none; }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mc]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const groups = [...root.querySelectorAll<HTMLElement>('[data-group]')];
+
+    const counter = (g: HTMLElement) => {
+      const cards = g.querySelector<HTMLElement>('[data-cards]')!, count = g.querySelector<HTMLElement>('[data-count]')!;
+      const items = [...cards.children] as HTMLElement[], total = items.length;
+      const update = () => {
+        const over = cards.scrollWidth > cards.clientWidth + 1;
+        cards.tabIndex = over ? 0 : -1; // só é parada de teclado quando rola
+        const step = items[1] ? items[1].offsetLeft - items[0].offsetLeft : 1;
+        const atEnd = cards.scrollLeft + cards.clientWidth >= cards.scrollWidth - 1;
+        const n = atEnd ? total : Math.min(total, Math.round(cards.scrollLeft / step) + 1);
+        count.textContent = `${n} / ${total}`; // sem "swipe": nada depende de gesto
+      };
+      cards.addEventListener('scroll', update, { passive: true });
+      new ResizeObserver(update).observe(cards);
+      update();
+    };
+    groups.forEach(counter);
+
+    if (!tabs.length) return;
+    groups.forEach((g, i) => { g.setAttribute('role', 'tabpanel'); g.setAttribute('aria-labelledby', tabs[i].id); });
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; });
+      groups.forEach((g, j) => (i === j ? g.setAttribute('data-active', '') : g.removeAttribute('data-active')));
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (n >= 0) { e.preventDefault(); select(n, true); }
+      });
+    });
+  });
+</script>

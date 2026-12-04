@@ -1,19 +1,20 @@
 ---
-// Placeholder da F0. A home real entra na F2.
-const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import WorkList from '../components/WorkList.astro';
+import Microcopy from '../components/Microcopy.astro';
+import HowIWork from '../components/HowIWork.astro';
+import About from '../components/About.astro';
+import ContactPanel from '../components/ContactPanel.astro';
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {!indexable && <meta name="robots" content="noindex, nofollow" />}
-    <title>Nicole Karolyne Gomes — Senior Content Designer & UX Writer</title>
-  </head>
-  <body>
-    <main>
-      <h1>Nicole Karolyne Gomes</h1>
-      <p>Portfolio in progress.</p>
-    </main>
-  </body>
-</html>
+<Base
+  title="Nicole Karolyne Gomes — Senior Content Designer & UX Writer"
+  description="Senior Content Designer & UX Writer in Brazil: voice and tone systems, controlled vocabulary, microcopy and DITA help, in English and Portuguese."
+>
+  <Hero />
+  <WorkList />
+  <Microcopy />
+  <HowIWork />
+  <About />
+  <ContactPanel />
+</Base>

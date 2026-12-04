@@ -1,0 +1,43 @@
+---
+// A5: head SEO. Staging = noindex em tudo, sem canonical/og:url. F6 liga PUBLIC_INDEXABLE=true.
+interface Props { title: string; description: string; schema?: object[] }
+const { title, description, schema = [] } = Astro.props;
+const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
+const is404 = /\/404\/?$/.test(Astro.url.pathname); // 404 sem canonical/og:url
+const canonical = indexable && !is404 ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const isHome = Astro.url.pathname.replace(/\/$/, '') === base;
+
+// Só fatos do CONTENT.md. Campo sem valor confirmado fica fora (nunca marcador, nunca chute).
+const person = {
+  '@type': 'Person',
+  name: 'Nicole Karolyne Gomes',
+  jobTitle: 'Senior Content Designer', // CONTENT §7; data de promoção ainda [TODO-NICOLE] (fora daqui)
+  description: 'Senior Content Designer & UX Writer — product content, voice & tone systems, and technical documentation. Based in Brazil, working in English and Portuguese.',
+  email: 'nkarolyneg@gmail.com',
+  sameAs: ['https://www.linkedin.com/in/nicole-karolyne-gomes/'], // URL do v1, confirmação pendente
+  address: { '@type': 'PostalAddress', addressLocality: 'Novo Hamburgo', addressRegion: 'RS', addressCountry: 'BR' },
+  ...(canonical && { url: canonical }),
+};
+const ld = [
+  ...(isHome ? [{ '@context': 'https://schema.org', '@type': 'ProfilePage', name: title, ...(canonical && { url: canonical }), mainEntity: person }] : []),
+  ...schema, // F3: CreativeWork + BreadcrumbList dos cases entram aqui
+];
+// F6: @astrojs/sitemap entra em astro.config.mjs (integrations), só com PUBLIC_INDEXABLE=true.
+// PT: hreflang en / pt-BR / x-default quando /pt/ existir.
+// og:image: omitido de propósito (OG por página = tarefa futura, sem imagem inventada).
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+{!indexable && <meta name="robots" content="noindex, nofollow" />}
+{canonical && <link rel="canonical" href={canonical} />}
+<meta property="og:type" content={isHome ? 'profile' : 'website'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:site_name" content="Nicole Karolyne Gomes" />
+{canonical && <meta property="og:url" content={canonical} />}
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}

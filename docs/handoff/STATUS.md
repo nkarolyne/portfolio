@@ -1,6 +1,8 @@
 # STATUS — Portfólio Nicole (v2)
 
-> **TL;DR (03/12/2026):** F0 técnica pronta (staging com noindex: https://nkarolyne.github.io/portfolio/). **F1 entregue:** `CONTENT.md` (A1), `DESIGN.md` v2 + `MOTION.md` (A2), crítica A9 com 4 críticos **todos resolvidos**. Hero B escolhido. **Aguardando gate F1: OK Jeff + Nicole.** Gate F0 ainda pendente: material da Nicole (§11).
+> **TL;DR (03/12/2026):** **F2 no ar (staging, placeholder):** home EN + /cv/ + 404, Lighthouse 100/100/100 (SEO 60 por causa do noindex proposital; 100 no build indexável local). Casos 404 até F3.
+>
+> Anterior: F0 técnica pronta (staging com noindex: https://nkarolyne.github.io/portfolio/). **F1 entregue:** `CONTENT.md` (A1), `DESIGN.md` v2 + `MOTION.md` (A2), crítica A9 com 4 críticos **todos resolvidos**. Hero B escolhido. **Gate F1: OK do Jeff (03/12); Nicole pendente. F2 iniciada por decisão do Jeff com conteúdo placeholder** (`[TODO-NICOLE]` visível, alimentado depois). Gate F0 ainda pendente: material da Nicole (§11).
 
 ## F0 Intake
 
@@ -46,3 +48,20 @@
 **Perguntas críticas para a Nicole (CONTENT §9):** cargo e data; Compass.uol × Santander; projeto do case 1; testes de compreensão; o que pode ser mostrado.
 
 **Próximo:** gate F1 (OK Jeff + Nicole) → F2 (A3 ∥ A7, A5): Astro, home EN completa.
+
+## F2 Fundação (início 03/12/2026)
+
+- Decisão Jeff: construir com placeholder e alimentar depois. Nicole ainda não aprovou a F1.
+- `estudos/` **não** copiado para `public/`: é material privado e o repo é público (desvio do §8; pergunta aberta ao Jeff).
+- A7 quase sem trabalho na F2 (fontes via npm, favicon do v1): feito pelo orquestrador/A3.
+
+| Entrega | Dono | Status |
+|---|---|---|
+| Base layout, home EN (Hero B, Work, Microcopy, How I work, About, Contact), /cv/, 404, collections `work` + `microcopy`, fontes self-hosted, favicon N | A3 | Pronto (`handoff/A3.md`) |
+| `Seo.astro`: title/description, noindex, canonical/og:url só se indexável, OG básico, JSON-LD ProfilePage+Person (sem marcadores) | A5 | Pronto (`handoff/A5.md`) |
+
+**Gate F2 (conferido pelo O):** build e `astro check` sem erro · noindex em 3/3 páginas · links com `/portfolio/` · zero fonte externa · sem sitemap · Lighthouse home e cv, mobile e desktop: Perf 100, A11y 100, BP 100, SEO 60 (só `is-crawlable`, esperado) / 100 no build `PUBLIC_INDEXABLE=true` local (nunca publicado) · visual 375 e 1440, claro e escuro ok.
+
+**Pendências F2 → Nicole/Jeff:** jobTitle "Senior" no JSON-LD (CV diz Pleno) · URL do LinkedIn a confirmar · `cv.pdf` não existe (botão com marcador) · escopos do CV só em PT no CONTENT (A1 precisa EN) · case 3 aparece como link até Nicole confirmar · `estudos/` fora do repo público.
+**Pedidos de token para A2:** escala de espaçamento, padding hero/contato, sublinhado (espessura/offset), `--lh-88` .98 vs .96, métricas de fallback das fontes (CLS).
+**Rotas de case** (`/work/...`) dão 404 até a F3.

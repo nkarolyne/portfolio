@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import en from '../i18n/en.json';
+import WorkRow from './WorkRow.astro';
+const entries = (await getCollection('work')).sort((a, b) => a.data.number.localeCompare(b.data.number));
+const published = entries.filter((e) => e.data.status === 'published').length; // contador só conta publicados
+---
+<section id="work" class="container work" aria-labelledby="work-h2">
+  <div class="head">
+    <h2 id="work-h2">{en.work.h2}</h2>
+    <span class="count">{String(published).padStart(2, '0')} {en.work.count}</span>
+  </div>
+  <ul>{entries.map((e) => <li><WorkRow entry={e} /></li>)}</ul>
+</section>
+<style>
+  .work { padding-bottom: var(--space-band-mobile); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: var(--rule) solid var(--color-text); }
+  h2 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-30); line-height: var(--lh-64); letter-spacing: -.02em; }
+  .count { display: none; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
+  @media (min-width: 768px) {
+    .work { padding-bottom: var(--space-home-section-tablet); }
+    .head { padding-bottom: 16px; }
+    h2 { font-size: var(--fs-64); letter-spacing: -.03em; }
+    .count { display: block; }
+  }
+  @media (min-width: 1024px) { .work { padding-bottom: var(--space-section); } .head { padding-bottom: 20px; } }
+</style>

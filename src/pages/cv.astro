@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactPanel from '../components/ContactPanel.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import en from '../i18n/en.json';
+import { url } from '../lib/url';
+
+// Fatos do CV: docs/CONTENT.md §4. Bullets e datas sem fonte = marcador (o CV final em inglês ainda não chegou).
+const bullets = '[TODO-NICOLE: 2–4 bullets from the English CV]';
+const experience = [
+  { title: 'Senior Content Designer', org: 'Lojas Renner', dates: '[TODO-NICOLE: desde quando]', note: bullets },
+  { title: 'Content Designer', org: 'Lojas Renner', dates: 'Since Jul 2024', note: bullets },
+  { title: 'UX Writer', org: 'Compass.uol', dates: '2022–2024', note: bullets },
+  { title: 'Dialogue Designer', org: 'SX Negócios, Grupo Santander', dates: '2022', note: bullets },
+  { title: 'English teacher', dates: 'Until 2022', note: '[TODO-NICOLE: incluir ou não]' },
+  { title: 'School inclusion support', dates: '2016–2018', note: '[TODO-NICOLE: ok mencionar?]' },
+];
+const education = [
+  { title: 'Postgrad, User Experience Design and Beyond', org: 'PUCRS' },
+  { title: 'Postgrad, Bilingual Education and Cognition', org: 'IENH' },
+  { title: 'Teaching degree in English and Literature (Licenciatura)', org: 'ULBRA' },
+];
+const courses = [
+  { pt: 'Design de Conteúdo Avançado', en: 'Advanced content design', meta: 'Mergo, 2024' },
+  { pt: 'Design de Conteúdo Inclusivo', en: 'Inclusive content design', meta: 'Mergo, 2022' },
+  { pt: 'Design de Conversas para Assistentes Virtuais', en: 'Conversation design for virtual assistants', meta: 'Collis, 2022' },
+  { pt: 'Texto Fácil', en: 'Easy-to-read writing', meta: 'UFRGS, 2021' },
+  { pt: 'Arquitetura de Informação', en: 'Information architecture', meta: 'Udemy, 2021' },
+  { en: 'DITA', meta: '[TODO-NICOLE: nome oficial do curso]' },
+];
+---
+<Base
+  current="cv"
+  title="CV — Nicole Karolyne Gomes, Senior Content Designer"
+  description="CV of Nicole Karolyne Gomes, Senior Content Designer & UX Writer: Lojas Renner, Santander, PUCRS UX postgrad, English C1. PDF download."
+>
+  <section class="top container">
+    <h1>CV</h1>
+    <p class="sub">Senior Content Designer &amp; UX Writer · Novo Hamburgo, RS, Brazil</p>
+    <a class="btn btn-primary" href={url('cv.pdf')} download>{en.cv.download}</a>
+    <p class="todo">{en.cv.pdfTodo}</p>
+  </section>
+
+  <div class="container sections">
+    <section class="sec grid">
+      <SectionLabel>EXPERIENCE</SectionLabel>
+      <ul class="items">
+        {experience.map((e) => (
+          <li>
+            <h3>{e.title}</h3>
+            <p class="meta">{[e.org, e.dates].filter(Boolean).join(' · ')}</p>
+            <p class="note">{e.note}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="sec grid">
+      <SectionLabel>EDUCATION</SectionLabel>
+      <ul class="items">
+        {education.map((e) => <li><h3>{e.title}</h3><p class="meta">{e.org}</p></li>)}
+      </ul>
+    </section>
+    <section class="sec grid">
+      <SectionLabel>LANGUAGES</SectionLabel>
+      <p class="items plain">{en.about.languages.join(' · ')}</p>
+    </section>
+    <section class="sec grid">
+      <SectionLabel>COURSES</SectionLabel>
+      <ul class="items">
+        {courses.map((c) => (
+          <li>
+            <h3>{c.pt ? <><span lang="pt-BR">{c.pt}</span> <span class="en">({c.en})</span></> : c.en}</h3>
+            <p class="meta">{c.meta}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="sec grid last">
+      <SectionLabel>TOOLS</SectionLabel>
+      <p class="items plain">{en.about.tools}</p>
+    </section>
+  </div>
+  <ContactPanel />
+</Base>
+<style>
+  .top { padding-block: var(--space-after-rule) var(--space-section-mobile); }
+  h1 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-44); line-height: var(--lh-64); letter-spacing: var(--ls-64); }
+  .sub { margin-block: 24px 32px; font-size: var(--fs-19); line-height: var(--lh-secondary); color: var(--color-text-muted); }
+  .todo { margin-top: 16px; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
+  .sections { padding-bottom: var(--space-section-mobile); }
+  .sec { display: block; padding-block: var(--space-section-mobile) 0; border-top: var(--rule) solid var(--color-rule); margin-top: var(--space-section-mobile); }
+  .sec:first-child { margin-top: 0; }
+  .items { margin-top: 16px; }
+  .items li + li { margin-top: 32px; }
+  h3 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); }
+  .en { font-family: var(--font-text); font-weight: var(--fw-regular); font-size: var(--fs-16); color: var(--color-text-muted); }
+  .meta { margin-top: 4px; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
+  .note { margin-top: 8px; font-size: var(--fs-16); line-height: var(--lh-secondary); }
+  .plain { font-size: var(--fs-16); line-height: var(--lh-secondary); }
+  @media (min-width: 768px) {
+    .top { padding-block: var(--space-section-tablet); }
+    h1 { font-size: var(--fs-64); }
+    .sub { margin-bottom: 40px; }
+    .sec { padding-top: var(--space-after-rule-sm); margin-top: var(--space-section-tablet); }
+    .items li + li { margin-top: 40px; }
+  }
+  @media (min-width: 1024px) {
+    .top { padding-block: 112px var(--space-section-tablet); }
+    h1 { font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); }
+    .sec { display: grid; padding-top: var(--space-after-rule); margin-top: var(--space-block-block); }
+    .sec :global(h2) { grid-column: 1 / span 3; align-self: baseline; }
+    .items { grid-column: 4 / span 7; margin-top: 0; }
+    .sections { padding-bottom: var(--space-section); }
+  }
+</style>

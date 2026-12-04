@@ -1,0 +1,56 @@
+---
+import en from '../i18n/en.json';
+import { url } from '../lib/url';
+const c = en.contact;
+---
+<section class="hero container">
+  <p class="label kicker">{en.hero.eyebrow}</p>
+  <h1>{en.hero.before}<em>{en.hero.mark}</em></h1>
+  <div class="grid below">
+    <div class="copy">
+      <p class="sub">{en.hero.sub}</p>
+      <p class="proof">{en.hero.proof}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="#work">{en.hero.cta}</a>
+      <a class="btn" href={url('cv/')}>{c.cvText}</a>
+      <a class="btn" href={c.linkedin}>{c.linkedinText}</a>
+      <a class="btn" href={`mailto:${c.email}`} aria-label={c.emailLabel}>{c.emailShort}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .hero { --pt: var(--space-after-rule); --pb: var(--space-band-mobile); padding-block: var(--pt) var(--pb); }
+  .kicker { font-size: var(--fs-12); letter-spacing: var(--ls-micro); margin-bottom: 24px; }
+  h1 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-44); line-height: var(--lh-64); letter-spacing: var(--ls-64); max-width: 1200px; }
+  em { text-decoration: underline; text-decoration-color: var(--color-accent-text); text-decoration-thickness: 4px; text-underline-offset: 7px; }
+  [data-theme="dark"] em { color: var(--color-accent-text); }
+  .below { display: block; margin-top: 32px; }
+  .sub { font-size: var(--fs-16); line-height: var(--lh-text); max-width: 600px; }
+  .proof { margin-top: 20px; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
+  .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 32px; }
+  .actions .btn-primary { grid-column: 1 / -1; }
+  .actions .btn { padding-inline: 8px; }
+  @media (min-width: 768px) {
+    .hero { --pt: var(--space-section-tablet); --pb: var(--space-home-section-tablet); }
+    .kicker { font-size: var(--fs-14); letter-spacing: var(--ls-label); margin-bottom: 24px; }
+    h1 { font-size: var(--fs-64); }
+    em { text-decoration-thickness: 5px; text-underline-offset: 9px; }
+    .below { margin-top: 56px; }
+    .sub { font-size: var(--fs-19); line-height: var(--lh-secondary); }
+    .proof { font-size: var(--fs-14); margin-top: 20px; }
+    .actions { display: flex; flex-wrap: wrap; margin-top: 40px; gap: 12px; }
+    .actions .btn { padding-inline: 20px; }
+    .actions .btn-primary { padding-inline: 24px; }
+  }
+  @media (min-width: 1024px) {
+    .hero { --pt: var(--space-home-section-tablet); --pb: var(--space-home-section); }
+    .kicker { margin-bottom: 40px; }
+    h1 { font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); }
+    em { text-decoration-thickness: 8px; text-underline-offset: 14px; }
+    .below { display: grid; margin-top: 72px; }
+    .copy { grid-column: 1 / span 6; }
+    .proof { margin-top: 24px; }
+    .actions { grid-column: 8 / span 5; align-items: flex-end; justify-content: flex-end; margin-top: 0; }
+  }
+</style>

@@ -1,0 +1,74 @@
+{
+  "skip": "Skip to content",
+  "nav": { "label": "Main", "home": "Nicole Karolyne", "work": "Work", "about": "About", "cv": "CV" },
+  "theme": { "toDark": "Switch to dark theme", "toLight": "Switch to light theme", "menuDark": "Dark theme", "menuLight": "Light theme" },
+  "menu": { "open": "Menu", "close": "Close" },
+  "contact": {
+    "email": "nkarolyneg@gmail.com",
+    "emailLabel": "Email Nicole",
+    "emailShort": "Email",
+    "linkedin": "https://www.linkedin.com/in/nicole-karolyne-gomes/",
+    "linkedinTodo": "[TODO-NICOLE: confirmar a URL do LinkedIn]",
+    "linkedinText": "LinkedIn ↗",
+    "cvText": "CV →"
+  },
+  "hero": {
+    "eyebrow": "SENIOR CONTENT DESIGNER · UX WRITER",
+    "before": "I write the words that make complex products ",
+    "mark": "feel simple.",
+    "sub": "Product content, voice & tone systems, and technical documentation. Based in Brazil, working in English and Portuguese.",
+    "proof": "Lojas Renner · Santander · PUCRS · English C1",
+    "cta": "See work ↓"
+  },
+  "work": { "h2": "Selected work", "count": "CASES", "read": "Read case", "soon": "Coming soon", "min": "min", "badge": "Self-initiated project", "readUnit": "min →" },
+  "microcopy": {
+    "eyebrow": "BEFORE / AFTER",
+    "h2": "Microcopy in context",
+    "tabsLabel": "Topics",
+    "regionLabel": "Microcopy examples",
+    "noJs": "examples",
+    "before": "BEFORE",
+    "after": "AFTER",
+    "why": "Why:",
+    "exercise": "Exercise",
+    "mockLabel": "Example",
+    "categories": {
+      "errors": "Errors",
+      "empty-states": "Empty states",
+      "onboarding": "Onboarding",
+      "confirmations": "Confirmations",
+      "bot-messages": "Bot messages"
+    }
+  },
+  "how": {
+    "h2": "How I work",
+    "items": [
+      { "t": "Voice & tone systems", "d": "Principles and examples that let any team write like one product." },
+      { "t": "Terminology & glossaries", "d": "One name per thing, agreed once and used everywhere." },
+      { "t": "Accessibility & plain language", "d": "Short sentences, clear labels and text that screen readers can follow." },
+      { "t": "Localization-ready writing", "d": "Strings that hold up in both English and Portuguese." },
+      { "t": "Responsible AI use", "d": "AI can draft. I decide what ships, and I check every claim. [TODO-NICOLE: confirmar se e como ela usa IA no trabalho]" }
+    ]
+  },
+  "about": {
+    "label": "ABOUT",
+    "portraitPlaceholder": "[PLACEHOLDER: B&W portrait of Nicole, 4:5]",
+    "portraitAlt": "[PLACEHOLDER] Portrait of Nicole Karolyne Gomes.",
+    "text": "I trained as an English teacher, then moved into content design. Today I'm a Senior Content Designer at Lojas Renner, where I build the voice and tone guides, glossaries and controlled vocabularies that product teams share. I care most about the moments when something goes wrong.",
+    "todo": "[TODO-NICOLE: revisar as 3 frases; confirmar o cargo]",
+    "education": ["Teaching degree in English and Literature (Licenciatura), ULBRA", "Postgrad in UX Design, PUCRS"],
+    "languages": ["Portuguese (native)", "English (C1)", "Spanish (A2)"],
+    "tools": "Figma · Git · DITA/XML · [TODO-NICOLE: confirmar Jira, Markdown, WalkMe]"
+  },
+  "panel": { "h2": "Let's talk.", "rowLabel": "Contact", "copy": "Nicole Karolyne Gomes" },
+  "cv": { "download": "Download CV (PDF) ↓", "pdfTodo": "[TODO-NICOLE: CV final em inglês → public/cv.pdf]" },
+  "notFound": {
+    "kicker": "ERROR 404",
+    "before": "404 Not Found",
+    "h1Pre": "This page ",
+    "h1Mark": "doesn't exist.",
+    "text": "The link may be old, or the address has a typo.",
+    "seeWork": "See work →",
+    "home": "Go to the home page"
+  }
+}
