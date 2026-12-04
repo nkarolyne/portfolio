@@ -1,6 +1,8 @@
 ---
 import en from '../i18n/en.json';
 import { url } from '../lib/url';
+interface Props { hideCv?: boolean } // /cv/ não linka para si mesma (F3)
+const { hideCv = false } = Astro.props;
 const c = en.contact;
 const year = new Date().getFullYear(); // © gerado no build (CONTENT §2.7)
 ---
@@ -11,34 +13,34 @@ const year = new Date().getFullYear(); // © gerado no build (CONTENT §2.7)
     <div class="row">
       <ul aria-label={en.panel.rowLabel}>
         <li><a href={c.linkedin}>{c.linkedinText}</a></li>
-        <li><a href={url('cv/')}>{c.cvText}</a></li>
+        {!hideCv && <li><a href={url('cv/')}>{c.cvText}</a></li>}
       </ul>
       <p class="copy">© {year} {en.panel.copy}</p>
     </div>
   </div>
 </section>
 <style>
-  .in { padding-block: 80px 56px; }
-  h2 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-64); line-height: .95; letter-spacing: -.04em; }
-  .mail { display: block; margin-top: 32px; font-family: var(--font-display); font-size: var(--fs-22); letter-spacing: -.02em; color: var(--color-on-accent); text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 6px; overflow-wrap: anywhere; }
-  .row { display: flex; align-items: center; margin-top: 32px; padding-top: 16px; border-top: var(--rule) solid var(--color-rule-on-accent); font-family: var(--font-mono); font-size: var(--fs-14); }
-  ul { display: flex; gap: 24px; }
-  li a { display: inline-flex; align-items: center; min-height: 48px; color: var(--color-on-accent); }
+  .in { padding-block: var(--space-contact-top-mobile) var(--space-contact-bottom-mobile); }
+  h2 { font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-64); line-height: var(--lh-tight); letter-spacing: var(--ls-88); }
+  .mail { display: block; margin-top: var(--space-32); font-family: var(--ff-display); font-size: var(--fs-22); letter-spacing: var(--ls-44); color: var(--color-on-accent); text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: var(--ul-offset-md); overflow-wrap: anywhere; }
+  .row { display: flex; align-items: center; margin-top: var(--space-32); padding-top: var(--space-16); border-top: var(--rule) solid var(--color-rule-on-accent); font-family: var(--ff-mono); font-size: var(--fs-14); }
+  ul { display: flex; gap: var(--space-24); }
+  li a { display: inline-flex; align-items: center; min-height: var(--touch-min); color: var(--color-on-accent); }
   .copy { display: none; margin-left: auto; color: var(--color-on-accent-muted); }
   @media (hover: hover) { .mail:hover { text-decoration: none; } }
   @media (min-width: 768px) {
-    .in { padding-block: 120px 88px; }
-    h2 { font-size: var(--fs-120); line-height: .9; }
-    .mail { display: inline-block; margin-top: 48px; font-size: var(--fs-44); text-underline-offset: 10px; }
-    .row { margin-top: 48px; padding-top: 20px; }
-    ul { gap: 32px; }
+    .in { padding-block: var(--space-contact-top-tablet) var(--space-contact-bottom-tablet); }
+    h2 { font-size: var(--fs-120); line-height: var(--lh-tight); }
+    .mail { display: inline-block; margin-top: var(--space-48); font-size: var(--fs-44); text-underline-offset: var(--ul-offset-mail-md); }
+    .row { margin-top: var(--space-48); padding-top: var(--space-20); }
+    ul { gap: var(--space-32); }
     .copy { display: block; }
   }
   @media (min-width: 1280px) {
-    .in { padding-block: 160px 120px; }
+    .in { padding-block: var(--space-contact-top) var(--space-contact-bottom); }
     h2 { font-size: var(--fs-168); line-height: var(--lh-168); letter-spacing: var(--ls-168); }
-    .mail { margin-top: 64px; font-size: var(--fs-64); text-underline-offset: 12px; }
-    .row { margin-top: 56px; padding-top: 24px; }
-    ul { gap: 40px; }
+    .mail { margin-top: var(--space-64); font-size: var(--fs-64); text-underline-offset: var(--ul-offset-mail-lg); }
+    .row { margin-top: var(--space-56); padding-top: var(--space-24); }
+    ul { gap: var(--space-40); }
   }
 </style>

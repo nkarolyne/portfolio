@@ -6,7 +6,7 @@ import type { Screen } from '../../lib/types';
 interface Props { screens: Screen[]; label: string; caption?: string; en?: string }
 const { screens, label, caption, en } = Astro.props;
 ---
-<section class="band show" data-block="showcase-b" aria-label={label}>
+<section class="band show" data-block="showcase-b">
   <div class="container" data-reveal>
     <ScreenRow items={screens} variant="phones" label={label} />
     {(caption || en) && <div class="cp"><TranslationCaption caption={caption} en={en} /></div>}
@@ -14,7 +14,7 @@ const { screens, label, caption, en } = Astro.props;
 </section>
 <style>
   .show { margin-top: var(--bleed-gap); padding-block: var(--show-pad); }
-  .cp { margin-top: 20px; }
-  @media (min-width: 768px) { .cp { margin-top: 32px; } }
-  @media (min-width: 1024px) { .cp { margin-top: 40px; padding-left: calc((100% + var(--gutter)) / 12 * 3); max-width: calc((100% + var(--gutter)) / 12 * 11 ); } }
+  .cp { margin-top: var(--space-20); }
+  @media (min-width: 768px) { .cp { margin-top: var(--space-32); } }
+  @media (min-width: 1024px) { .cp { margin-top: var(--space-40); padding-left: calc((100% + var(--gutter)) / 12 * 3); max-width: calc((100% + var(--gutter)) / 12 * 11 ); } }
 </style>

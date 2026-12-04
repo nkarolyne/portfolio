@@ -80,32 +80,32 @@ const courses = [
       <p class="items plain">{en.about.tools}</p>
     </section>
   </div>
-  <ContactPanel />
+  <ContactPanel hideCv />
 </Base>
 <style>
   .top { padding-block: var(--space-after-rule) var(--space-section-mobile); }
-  h1 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-44); line-height: var(--lh-64); letter-spacing: var(--ls-64); }
-  .sub { margin-block: 24px 32px; font-size: var(--fs-19); line-height: var(--lh-secondary); color: var(--color-text-muted); }
-  .todo { margin-top: 16px; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
+  h1 { font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-44); line-height: var(--lh-64); letter-spacing: var(--ls-64); }
+  .sub { margin-block: var(--space-24) var(--space-32); font-size: var(--fs-19); line-height: var(--lh-secondary); color: var(--color-text-muted); }
+  .todo { margin-top: var(--space-16); font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
   .sections { padding-bottom: var(--space-section-mobile); }
   .sec { display: block; padding-block: var(--space-section-mobile) 0; border-top: var(--rule) solid var(--color-rule); margin-top: var(--space-section-mobile); }
   .sec:first-child { margin-top: 0; }
-  .items { margin-top: 16px; }
-  .items li + li { margin-top: 32px; }
-  h3 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); }
-  .en { font-family: var(--font-text); font-weight: var(--fw-regular); font-size: var(--fs-16); color: var(--color-text-muted); }
-  .meta { margin-top: 4px; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
-  .note { margin-top: 8px; font-size: var(--fs-16); line-height: var(--lh-secondary); }
+  .items { margin-top: var(--space-16); }
+  .items li + li { margin-top: var(--space-32); }
+  h3 { font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); }
+  .en { font-family: var(--ff-text); font-weight: var(--fw-regular); font-size: var(--fs-16); color: var(--color-text-muted); }
+  .meta { margin-top: var(--space-4); font-family: var(--ff-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
+  .note { margin-top: var(--space-8); font-size: var(--fs-16); line-height: var(--lh-secondary); }
   .plain { font-size: var(--fs-16); line-height: var(--lh-secondary); }
   @media (min-width: 768px) {
     .top { padding-block: var(--space-section-tablet); }
     h1 { font-size: var(--fs-64); }
-    .sub { margin-bottom: 40px; }
+    .sub { margin-bottom: var(--space-40); }
     .sec { padding-top: var(--space-after-rule-sm); margin-top: var(--space-section-tablet); }
-    .items li + li { margin-top: 40px; }
+    .items li + li { margin-top: var(--space-40); }
   }
   @media (min-width: 1024px) {
-    .top { padding-block: 112px var(--space-section-tablet); }
+    .top { padding-block: var(--space-case-top) var(--space-section-tablet); }
     h1 { font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); }
     .sec { display: grid; padding-top: var(--space-after-rule); margin-top: var(--space-block-block); }
     .sec :global(h2) { grid-column: 1 / span 3; align-self: baseline; }

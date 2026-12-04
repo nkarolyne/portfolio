@@ -2,11 +2,11 @@
 import en from '../i18n/en.json';
 const a = en.about;
 ---
-<section id="about" class="about">
+<section id="about" class="about" aria-labelledby="about-title">
   <div class="container wrap">
     <div class="portrait ph" role="img" aria-label={a.portraitAlt}>{a.portraitPlaceholder}</div>
     <div class="text">
-      <h2 class="label">{a.label}</h2>
+      <h2 class="label" id="about-title">{a.label}</h2>
       <p class="lead">{a.text}</p>
       <p class="todo">{a.todo}</p>
     </div>
@@ -21,29 +21,29 @@ const a = en.about;
   .about { border-top: var(--rule) solid var(--color-rule); }
   .wrap { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: var(--space-home-section-mobile); }
   .portrait { width: 240px; aspect-ratio: 4 / 5; }
-  .text { margin-top: 32px; }
-  .label { display: none; }
-  .lead { font-family: var(--font-display); font-size: var(--fs-22); line-height: var(--lh-lead); letter-spacing: -.015em; max-width: 640px; }
-  .todo { margin-top: 16px; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
-  .facts { margin-top: 24px; color: var(--color-text-muted); }
-  .facts div { margin-top: 8px; }
+  .text { margin-top: var(--space-32); }
+  .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .lead { font-family: var(--ff-display); font-size: var(--fs-22); line-height: var(--lh-lead); letter-spacing: var(--ls-30); max-width: var(--text-col-md); }
+  .todo { margin-top: var(--space-16); font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
+  .facts { margin-top: var(--space-24); color: var(--color-text-muted); }
+  .facts div { margin-top: var(--space-8); }
   dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   dd span { display: block; }
   @media (min-width: 768px) {
-    .wrap { grid-template-columns: 260px minmax(0, 1fr); column-gap: 40px; padding-block: var(--space-home-section-tablet); }
+    .wrap { grid-template-columns: 260px minmax(0, 1fr); column-gap: var(--space-40); padding-block: var(--space-home-section-tablet); }
     .portrait { width: auto; grid-column: 1; grid-row: 1; }
     .text { margin-top: 0; grid-column: 2; grid-row: 1; }
-    .label { display: block; margin-bottom: 16px; }
-    .lead { font-size: var(--fs-30); line-height: 1.25; }
-    .facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; color: var(--color-text); }
-    .facts div { margin-top: 0; border-top: var(--rule) solid var(--color-rule); padding-top: 16px; }
-    dt { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: .08em; color: var(--color-text-muted); }
-    dd { margin-top: 8px; font-size: var(--fs-16); }
+    .label { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin-bottom: var(--space-16); }
+    .lead { font-size: var(--fs-30); line-height: var(--lh-lead); }
+    .facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); margin-top: var(--space-48); color: var(--color-text); }
+    .facts div { margin-top: 0; border-top: var(--rule) solid var(--color-rule); padding-top: var(--space-16); }
+    dt { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-family: var(--ff-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); }
+    dd { margin-top: var(--space-8); font-size: var(--fs-16); }
   }
   @media (min-width: 1024px) {
     .wrap { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); padding-block: var(--space-home-section); }
     .portrait { grid-column: 1 / span 4; grid-row: 1 / span 2; align-self: start; }
     .text { grid-column: 6 / span 7; }
-    .facts { grid-column: 6 / span 7; gap: 32px; margin-top: 56px; align-self: start; }
+    .facts { grid-column: 6 / span 7; gap: var(--space-32); margin-top: var(--space-56); align-self: start; }
   }
 </style>

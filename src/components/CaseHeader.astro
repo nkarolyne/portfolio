@@ -2,7 +2,7 @@
 import { url } from '../lib/url';
 import en from '../i18n/en.json';
 import ThemeToggle from './ThemeToggle.astro';
-// DESIGN §6.2 (C4): ← Work · nome · CV · Email · ◐. Não é sticky; sem MobileMenu. Mobile: sem o nome.
+// DESIGN §6.2 (C4): ← Work · nome · CV · Email · ◐. Não é sticky; sem MobileMenu. Mobile: nome também (F3-I4), alvos de 44px sem gap extra.
 const c = en.contact;
 ---
 <header class="ch">
@@ -18,16 +18,16 @@ const c = en.contact;
 </header>
 <style>
   .ch { border-bottom: var(--rule) solid var(--color-rule); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--header-h-case-sm); }
-  .mono { display: inline-flex; align-items: center; height: 48px; font-family: var(--font-mono); font-size: var(--fs-14); }
-  .name { display: none; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: 16px; }
-  .right { display: flex; align-items: center; gap: 16px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); height: var(--header-h-case-sm); }
+  .mono { display: inline-flex; align-items: center; justify-content: center; min-width: var(--touch-compact); height: var(--touch-min); font-family: var(--ff-mono); font-size: var(--fs-14); }
+  .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-16); }
+  .right { display: flex; align-items: center; flex: none; }
   @media (hover: hover) { .mono:hover { color: var(--color-accent-text); } }
-  @media (min-width: 768px) { .name { display: block; } .right { gap: 20px; } }
+  @media (min-width: 768px) { .right { gap: var(--space-20); } }
   @media (min-width: 1024px) {
-    .bar { height: 64px; }
-    .name { font-size: var(--fs-19); letter-spacing: -.01em; }
-    .right { gap: 24px; }
-    .mono { height: 44px; }
+    .bar { height: var(--header-h-sm); }
+    .name { font-size: var(--fs-19); letter-spacing: var(--ls-30); }
+    .right { gap: var(--space-24); }
+    .mono { height: var(--touch-compact); }
   }
 </style>

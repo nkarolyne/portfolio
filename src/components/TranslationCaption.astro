@@ -13,8 +13,8 @@ const { caption, en: tr } = Astro.props;
   )}
 </div>
 <style>
-  .cap { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
-  .en { margin-top: 8px; font-size: var(--fs-14); line-height: var(--lh-caption); color: var(--color-text-muted); }
+  .cap { font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
+  .en { margin-top: var(--space-8); font-size: var(--fs-14); line-height: var(--lh-caption); color: var(--color-text-muted); }
   .cap:first-child:last-child, .en:first-child { margin-top: 0; }
-  .lbl { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); margin-right: 8px; }
+  .lbl { font-family: var(--ff-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); margin-right: var(--space-8); }
 </style>

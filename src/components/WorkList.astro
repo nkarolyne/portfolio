@@ -14,14 +14,14 @@ const published = entries.filter((e) => e.data.status === 'published').length; /
 </section>
 <style>
   .work { padding-bottom: var(--space-band-mobile); }
-  .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: var(--rule) solid var(--color-text); }
-  h2 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-30); line-height: var(--lh-64); letter-spacing: -.02em; }
-  .count { display: none; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: var(--space-12); border-bottom: var(--rule) solid var(--color-text); }
+  h2 { font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-30); line-height: var(--lh-64); letter-spacing: var(--ls-44); }
+  .count { display: none; font-family: var(--ff-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
   @media (min-width: 768px) {
     .work { padding-bottom: var(--space-home-section-tablet); }
-    .head { padding-bottom: 16px; }
-    h2 { font-size: var(--fs-64); letter-spacing: -.03em; }
+    .head { padding-bottom: var(--space-16); }
+    h2 { font-size: var(--fs-64); letter-spacing: var(--ls-h2); }
     .count { display: block; }
   }
-  @media (min-width: 1024px) { .work { padding-bottom: var(--space-section); } .head { padding-bottom: 20px; } }
+  @media (min-width: 1024px) { .work { padding-bottom: var(--space-section); } .head { padding-bottom: var(--space-20); } }
 </style>

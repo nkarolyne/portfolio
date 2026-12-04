@@ -14,12 +14,12 @@ const rows = [[m.role, role], [m.team, team], [m.timeline, timeline], [m.tools, 
   </dl>
 </div>
 <style>
-  .mb { margin-top: 40px; }
-  .tag { margin-bottom: 16px; }
-  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border-top: var(--rule) solid var(--color-text); padding-top: 16px; }
-  dt { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); }
-  dd { margin-top: 4px; font-size: var(--fs-16); overflow-wrap: anywhere; }
+  .mb { margin-top: var(--space-40); }
+  .tag { margin-bottom: var(--space-16); }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-20); border-top: var(--rule) solid var(--color-text); padding-top: var(--space-16); }
+  dt { font-family: var(--ff-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); }
+  dd { margin-top: var(--space-4); font-size: var(--fs-16); overflow-wrap: anywhere; }
   .res { font-weight: var(--fw-bold); }
   @media (min-width: 768px) { dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) { .mb { margin-top: 72px; } dl { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding-top: 20px; } dd { margin-top: 6px; } }
+  @media (min-width: 1024px) { .mb { margin-top: var(--space-72); } dl { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-24); padding-top: var(--space-20); } dd { margin-top: var(--space-8); } }
 </style>

@@ -7,7 +7,7 @@ interface Props { src?: ImageMetadata | string; alt: string; strings?: string[];
 const { src, alt, strings, caption, en } = Astro.props;
 const text = !src && strings?.length;
 ---
-<section class="band show" data-block="showcase-a" aria-label={alt}>
+<section class="band show" data-block="showcase-a">
   <div class="container">
     <figure class="g" data-reveal>
       <div class="shot">
@@ -23,12 +23,12 @@ const text = !src && strings?.length;
 </section>
 <style>
   .show { margin-top: var(--bleed-gap); padding-block: var(--show-pad); }
-  figcaption { margin-top: 20px; }
-  .strings { display: grid; gap: 16px; padding: 24px; border-radius: 2px; background: var(--color-placeholder); font-family: var(--font-mono); font-size: var(--fs-16); line-height: 1.5; overflow-wrap: anywhere; }
-  @media (min-width: 768px) { .strings { padding: 40px; font-size: var(--fs-22); } }
+  figcaption { margin-top: var(--space-20); }
+  .strings { display: grid; gap: var(--space-16); padding: var(--space-24); border-radius: var(--radius-tag); background: var(--color-placeholder); font-family: var(--ff-mono); font-size: var(--fs-16); line-height: var(--lh-mono); overflow-wrap: anywhere; }
+  @media (min-width: 768px) { .strings { padding: var(--space-40); font-size: var(--fs-22); } }
   @media (min-width: 1024px) {
     .g { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
     .shot { grid-column: 2 / span 10; }
-    figcaption { grid-column: 4 / span 8; margin-top: 24px; }
+    figcaption { grid-column: 4 / span 8; margin-top: var(--space-24); }
   }
 </style>

@@ -28,6 +28,8 @@
 18. **C1:** canvas manda só em layout e valores visuais; todo texto do site vem de `docs/CONTENT.md`.
 19. **Barra de progresso com reduced motion:** continua visível e acompanhando a rolagem (Jeff, 04/12). Fecha DESIGN §11.3.
 20. **Cases 2 e 3 e estrutura do case 1 em espera:** nada de F4 até a Nicole trazer o conteúdo. Ordem e seções do case 1 podem mudar para caber o material dela (Jeff, 04/12).
+21. **Conteúdo manda nos cases:** a Nicole escreve o case num doc próprio (.docx + pasta de imagens originais, fora do repo). O site se adapta ao texto dela: repetir seções, mudar ordem, criar variações de bloco (A2, registradas aqui). Roteiro do CONTENT §6 é só ponto de partida. Edição de texto só leve e com OK dela (Jeff, 04/12).
+22. **Nome no cabeçalho do case no mobile:** aparece (com reticências se não couber), para o nome da Nicole estar em toda tela (A9 F3-I4). Substitui o "sem nome no mobile" do canvas `CaseMobile` (04/12).
 
 ## Em aberto
 - Cases 2 e 3: projetos pessoais ou não.
@@ -69,3 +71,12 @@ Detalhes em `docs/DESIGN.md` §8. Textos são do A1 (`[PLACEHOLDER]`).
 - **C1 · Texto:** o canvas é a fonte da verdade só de layout e valores visuais. Todo texto do site vem de `docs/CONTENT.md`. Texto do canvas é placeholder (parte sem fonte) e nunca é copiado para o build. Regra no topo do `docs/DESIGN.md`.
 - **C3 · Selo "Self-initiated project":** controlado por `selfInitiated: true` no frontmatter. Aparece no `WorkRow` (dentro do nome acessível do link), no `CaseHero` (kicker + `Tag` acima da ficha), no `NextCase` (dentro do link) e na meta description/OG. Spec em `docs/DESIGN.md` §6.19.
 - C4 (CV/contato no case) aguarda decisão do Jeff; não mexido.
+
+## Polish — valores que mudam em relação ao canvas (A2, 04/12/2026)
+Só adições em `src/styles/tokens.css`; nada aprovado mudou. Diferenças visuais pequenas, todas por consolidar valores soltos num token:
+| # | Canvas | Vale | Motivo |
+|---|---|---|---|
+| P1 | `HeroB`: H1 88px com line-height .96 | `--lh-88` (.98) | `HANDOFF.md`, `StyleBoard` e o token aprovado dizem .98; evita token de uso único (≈ 2px por linha) |
+| P2 | Hero tablet padding-top 88 (DESIGN §4.4); A3 tinha usado 80 | 88 (`--space-hero-top-tablet`) | O código estava 8px abaixo do canvas |
+| P3 | Contato mobile 64px com .95; Insight tablet/mobile 1.06; About 1.25; WorkRow h3 ≥ 1024 1.1 | `--lh-tight` .9; `--lh-insight` 1.04; `--lh-lead` 1.3; `--lh-snug` 1.15 | Snap ao token mais próximo (≤ .05) |
+| P4 | Valores de 6, 10, 14, 36px e borda de 1,5px em Microcopy/Timeline/HowIWork | 8, 12, 16, 40px e 2px | Escala `--space-*`; lista em `DESIGN.md` §2.3 |

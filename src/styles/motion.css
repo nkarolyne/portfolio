@@ -2,13 +2,6 @@
    O estado inicial só existe no `from` do @keyframes (fill both) dentro de `no-preference` (+ @supports).
    Sem JS ou com reduce: tudo pronto, nada se move. Só transform/opacity/translate (CLS ~0). */
 
-/* Aliases locais até o A2 criar os tokens (ver docs/handoff/A4.md › Pedidos de token). */
-:root {
-  --dur-h1: 300ms; --dur-underline: 200ms; --delay-underline: 300ms; /* hero: 300 + 200 = 500ms < 600ms */
-  --dur-vt: 300ms;                                                   /* View Transition (proposta A2) */
-  --range-rise: 160px; --range-stagger: 40px;                        /* faixa de rolagem da subida e do stagger */
-}
-
 @media (prefers-reduced-motion: no-preference) {
   /* #8 View Transition home <-> case. Navegador sem suporte: navegação normal. */
   @view-transition { navigation: auto; }
@@ -17,7 +10,7 @@
   :root.vt-theme::view-transition-group(*), :root.vt-theme::view-transition-old(*), :root.vt-theme::view-transition-new(*) { animation-duration: var(--dur-theme); }
 
   /* #9 Rewrite: o JS só arma blocos fora da tela. Risco = linha de 1px (--rule) a meia altura, 0 -> 100%. */
-  s[data-armed] { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 var(--rule); }
+  s[data-armed] { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 var(--strike-y) / 0 var(--rule); }
   s[data-armed][data-on] { background-size: 100% var(--rule); transition: background-size var(--dur-strike) linear; }
   [data-rewrite-after] > [aria-hidden] > :last-child { visibility: hidden; } /* ainda não digitado: ocupa espaço, não aparece */
   [data-rewrite-after][data-typing] { background-color: transparent; }

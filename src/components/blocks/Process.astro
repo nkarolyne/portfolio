@@ -17,19 +17,19 @@ const { steps } = Astro.props;
 </ol>
 <style>
   .proc { display: grid; }
-  li { position: relative; padding: 0 0 28px 28px; border-left: var(--rule) solid var(--color-text); }
+  li { position: relative; padding: 0 0 var(--space-28) var(--space-28); border-left: var(--rule) solid var(--color-text); }
   li:last-child { border-left-color: transparent; }
-  .dot { position: absolute; left: -5px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-text); }
+  .dot { position: absolute; left: -5px; top: 4px; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--color-accent-text); }
   .arr { display: none; }
-  .step { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-label); color: var(--color-accent-text); }
-  h3 { margin: 8px 0; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); }
+  .step { font-family: var(--ff-mono); font-size: var(--fs-12); letter-spacing: var(--ls-label); color: var(--color-accent-text); }
+  h3 { margin: var(--space-8) 0; font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); }
   .t { font-size: var(--fs-16); line-height: var(--lh-secondary); color: var(--color-text-muted); }
   @media (min-width: 768px) {
-    .proc { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; }
-    li { padding: 20px 0 0; border-left: 0; border-top: var(--rule) solid var(--color-text); }
+    .proc { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-40); }
+    li { padding: var(--space-20) 0 0; border-left: 0; border-top: var(--rule) solid var(--color-text); }
     li:last-child { border-top-color: var(--color-text); }
     .dot { display: none; }
-    .arr { display: block; position: absolute; right: -4px; top: -13px; width: 16px; text-align: center; font-size: var(--fs-16); line-height: 1; background: var(--color-bg); color: var(--color-text); }
+    .arr { display: block; position: absolute; right: -4px; top: -13px; width: 16px; text-align: center; font-size: var(--fs-16); line-height: var(--lh-solid); background: var(--color-bg); color: var(--color-text); }
     li:nth-child(3n) .arr, li:last-child .arr { display: none; }
   }
 </style>

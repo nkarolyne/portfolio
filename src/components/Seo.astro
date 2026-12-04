@@ -55,7 +55,8 @@ const ld = [
 ];
 // F6: @astrojs/sitemap entra em astro.config.mjs (integrations), só com PUBLIC_INDEXABLE=true.
 // PT: hreflang en / pt-BR / x-default quando /pt/ existir.
-// og:image: omitido de propósito (OG por página = tarefa futura, sem imagem inventada).
+// og:image: 1 imagem padrão para todas as páginas (public/og/default.png). OG por página = tarefa futura.
+const ogImage = new URL(`${base}/og/default.png`, Astro.site).href;
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
@@ -67,7 +68,11 @@ const ld = [
 <meta property="og:locale" content="en_US" />
 <meta property="og:site_name" content="Nicole Karolyne Gomes" />
 {canonical && <meta property="og:url" content={canonical} />}
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Nicole Karolyne Gomes, Senior Content Designer &amp; UX Writer" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}

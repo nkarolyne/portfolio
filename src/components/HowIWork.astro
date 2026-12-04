@@ -19,23 +19,23 @@ const h = en.how;
 <style>
   .how { padding-block: var(--space-home-section-mobile); }
   .grid { display: block; }
-  h2 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-30); line-height: var(--lh-64); letter-spacing: -.02em; margin-bottom: 32px; }
-  li { border-top: var(--rule) solid var(--color-rule); padding: 20px 0; }
-  .n { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-accent-text); }
-  h3 { margin-block: 8px; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); letter-spacing: -.01em; }
+  h2 { font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-30); line-height: var(--lh-64); letter-spacing: var(--ls-44); margin-bottom: var(--space-32); }
+  li { border-top: var(--rule) solid var(--color-rule); padding: var(--space-20) 0; }
+  .n { font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--color-accent-text); }
+  h3 { margin-block: var(--space-8); font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); letter-spacing: var(--ls-30); }
   p { font-size: var(--fs-16); color: var(--color-text-muted); }
   @media (min-width: 768px) {
     .how { padding-block: var(--space-home-section-tablet); }
-    h2 { font-size: var(--fs-64); letter-spacing: -.03em; }
-    ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-    li { padding: 24px 0 28px; }
+    h2 { font-size: var(--fs-64); letter-spacing: var(--ls-h2); }
+    ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-32); }
+    li { padding: var(--space-24) 0 var(--space-28); }
     .n { font-size: var(--fs-14); }
   }
   @media (min-width: 1024px) {
     .how { padding-block: var(--space-home-section); }
     .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
     h2 { grid-column: 1 / span 4; margin: 0; }
-    ol { grid-column: 5 / span 8; column-gap: 48px; }
-    li { padding: 28px 0 36px; }
+    ol { grid-column: 5 / span 8; column-gap: var(--space-48); }
+    li { padding: var(--space-28) 0 var(--space-40); }
   }
 </style>

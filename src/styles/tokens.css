@@ -73,3 +73,53 @@
 /* ── A2 · decisão do Jeff (03/12/2026): barra de progresso de leitura ── */
 :root { --color-progress: #6B0F24; }
 [data-theme="dark"] { --color-progress: #E29AA8; }
+
+/* ── A2 · Polish (04/12/2026): escala de espaço, ritmo de página, sublinhado, celulares, motion, fontes ──
+   Só adições. Valores da escala e dos paddings = o que o canvas/DESIGN.md já mandavam e o código usava em px literal.
+   Mapa literal → token: docs/DESIGN.md §2.3. Fallbacks de fonte: src/styles/fallbacks.css. */
+:root {
+  /* space · escala (nome = valor em px). Só os valores que o código usa de verdade. */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px; --space-24: 24px;
+  --space-28: 28px; --space-32: 32px; --space-40: 40px; --space-48: 48px; --space-56: 56px; --space-64: 64px;
+  --space-72: 72px; --space-80: 80px; --space-96: 96px; --space-112: 112px; --space-120: 120px; --space-160: 160px;
+  /* space · hero da Home (DESIGN §4.4: 104/140, 88/104, 56/72) */
+  --space-hero-top: 104px; --space-hero-top-tablet: 88px; --space-hero-top-mobile: 56px;
+  --space-hero-bottom: 140px; --space-hero-bottom-tablet: 104px; --space-hero-bottom-mobile: 72px;
+  /* space · Contato (DESIGN §4.4: 160/120, 120/88, 80/56) */
+  --space-contact-top: 160px; --space-contact-top-tablet: 120px; --space-contact-top-mobile: 80px;
+  --space-contact-bottom: 120px; --space-contact-bottom-tablet: 88px; --space-contact-bottom-mobile: 56px;
+  /* space · hero do case: padding-top 112/80/56; faixa de abertura margin-top 96/64/48 e padding-block 120/80/56 */
+  --space-case-top: 112px; --space-case-top-tablet: 80px; --space-case-top-mobile: 56px;
+  --space-open-gap: 96px; --space-open-gap-tablet: 64px; --space-open-gap-mobile: 48px;
+  --space-open-pad: 120px; --space-open-pad-tablet: 80px; --space-open-pad-mobile: 56px;
+  /* space · Showcase e Next case */
+  --space-showcase: 160px; --space-showcase-tablet: 96px; --space-showcase-mobile: 56px;
+  --space-next: 120px; --space-next-tablet: 96px; --space-next-mobile: 72px;
+  /* layout · larguras de texto e celulares */
+  --text-col-md: 640px; --max-sub: 600px; --max-h1: 1200px;
+  --phone-open-a: 260px; --phone-open-b: 320px;                 /* abertura do case ≥ 1024 (celular 1 e 3 = a, 2 = b) */
+  --phone-open-a-tablet: 200px; --phone-open-b-tablet: 250px;
+  --phone-open-a-mobile: 140px; --phone-open-b-mobile: 170px;
+  --phone-row: 220px; --phone-row-lg: 280px;                    /* ScreenRow: carrossel e tablet / ≥ 1024 */
+  --btn-h: 48px; --btn-h-lg: 52px; --touch-compact: 44px;       /* botão mobile / tablet+; alvo reduzido ≥ 768 (WCAG 2.2 AA: 24 mín.) */
+  --rule-thick: 2px; --dot: 9px;
+  /* type · line-height e letter-spacing que faltavam */
+  --lh-solid: 1; --lh-tight: .9; --lh-snug: 1.15; --lh-insight: 1.04; --lh-mono: 1.5;
+  --ls-h2: -.03em;
+  /* type · fallback com métrica ajustada (fallbacks.css). Use estes nos componentes; --font-* aprovados ficam como estão. */
+  --ff-display: "Bricolage Grotesque", "Bricolage Grotesque Fallback", sans-serif;
+  --ff-text: "Manrope", "Manrope Fallback", sans-serif;
+  --ff-mono: "JetBrains Mono", "JetBrains Mono Fallback", monospace;
+  /* sublinhado · links (3px), nav / Next case / e-mail mobile (6px), e-mail tablet (10px) e desktop (12px) */
+  --ul-offset: 3px; --ul-offset-md: 6px; --ul-offset-mail-md: 10px; --ul-offset-mail-lg: 12px;
+  /* sublinhado · grifo do hero e do 404: espessura / offset por largura (mobile, tablet, ≥ 1024). Menu mobile "atual" usa o do tablet. */
+  --ul-hero-th: 4px; --ul-hero-off: 7px;
+  --ul-hero-th-md: 5px; --ul-hero-off-md: 9px;
+  --ul-hero-th-lg: 8px; --ul-hero-off-lg: 14px;
+  /* motion · saíram de motion.css (A4) */
+  --dur-h1: 300ms; --dur-underline: 200ms; --delay-underline: 300ms; /* hero: 300 + 200 = 500ms < --dur-reveal */
+  --dur-vt: 300ms;                                                   /* View Transition home <-> case */
+  --range-rise: 160px; --range-stagger: 40px;                        /* faixa de rolagem da subida e do stagger (40px ≈ 80ms da nota m5) */
+  --strike-y: 55%;                                                   /* risco do Rewrite: altura na linha */
+  --descent-display: .27em;                                          /* descent da Bricolage; recalcular se trocar a fonte */
+}

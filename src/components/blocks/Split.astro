@@ -29,14 +29,14 @@ const shots = !textOnly;
   <figcaption class="what"><p class="lbl">{en.case.changed}</p><slot /></figcaption>
 </figure>
 <style>
-  .sp { display: grid; gap: 12px; }
+  .sp { display: grid; gap: var(--space-12); }
   .b, .a { width: 62%; }
-  .arr { font-size: var(--fs-22); line-height: 1; margin: 12px 0; }
-  .cap { margin-top: 0; font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); overflow-wrap: anywhere; }
-  .what { margin-top: 8px; font-size: var(--fs-16); line-height: var(--lh-secondary); }
-  .lbl { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); margin-bottom: 8px; }
+  .arr { font-size: var(--fs-22); line-height: var(--lh-solid); margin: var(--space-12) 0; }
+  .cap { margin-top: 0; font-family: var(--ff-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); overflow-wrap: anywhere; }
+  .what { margin-top: var(--space-8); font-size: var(--fs-16); line-height: var(--lh-secondary); }
+  .lbl { font-family: var(--ff-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); margin-bottom: var(--space-8); }
   @media (min-width: 768px) {
-    .sp { grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 12px; align-items: end; }
+    .sp { grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--space-12); align-items: end; }
     .b, .a { width: auto; }
     .b { grid-column: 1 / span 3; grid-row: 1; }
     .arr { grid-column: 4; grid-row: 1; text-align: center; font-size: var(--fs-30); margin: 0 0 40%; }
@@ -46,6 +46,6 @@ const shots = !textOnly;
     .what { grid-column: 8 / span 2; grid-row: 1; margin-top: 0; }
     .text .cb { grid-column: 1 / span 4; grid-row: 1; }
     .text .ca { grid-column: 5 / span 5; grid-row: 1; }
-    .text .what { grid-column: 1 / -1; grid-row: 2; margin-top: 12px; }
+    .text .what { grid-column: 1 / -1; grid-row: 2; margin-top: var(--space-12); }
   }
 </style>

@@ -15,18 +15,18 @@
   --bleed-gap: var(--space-section-mobile); /* conteúdo -> faixa full-bleed */
   --after-rule: var(--space-after-rule-sm); /* depois do fio */
   --band-pad: var(--space-band-mobile);     /* Insight, Inverted */
-  --show-pad: 56px;                         /* Showcase */
-  --blk: 40px;                              /* bloco -> bloco */
-  --txt-blk: 40px;                          /* texto -> bloco */
+  --show-pad: var(--space-showcase-mobile);                         /* Showcase */
+  --blk: var(--space-40);                            /* bloco -> bloco */
+  --txt-blk: var(--space-40);                          /* texto -> bloco */
 }
 @media (min-width: 768px) {
-  :root { --sec-gap: var(--space-section-tablet); --bleed-gap: var(--space-section-tablet); --band-pad: var(--space-band-tablet); --show-pad: 96px; --blk: 56px; }
+  :root { --sec-gap: var(--space-section-tablet); --bleed-gap: var(--space-section-tablet); --band-pad: var(--space-band-tablet); --show-pad: var(--space-showcase-tablet); --blk: var(--space-56); }
 }
 @media (min-width: 1024px) {
-  :root { --sec-gap: var(--space-block-block); --bleed-gap: var(--space-section); --after-rule: var(--space-after-rule); --band-pad: var(--space-band); --show-pad: 160px; --blk: var(--space-block-block); --txt-blk: var(--space-text-block); }
+  :root { --sec-gap: var(--space-block-block); --bleed-gap: var(--space-section); --after-rule: var(--space-after-rule); --band-pad: var(--space-band); --show-pad: var(--space-showcase); --blk: var(--space-block-block); --txt-blk: var(--space-text-block); }
 }
 
 
 /* link dentro do texto do case (DESIGN §5.1): MDX renderiza <a> sem escopo de componente */
-.case p a, .case blockquote a { text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 3px; }
+.case p a, .case blockquote a { text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: var(--ul-offset); }
 @media (hover: hover) { .case p a:hover, .case blockquote a:hover { color: var(--color-accent-text); } }

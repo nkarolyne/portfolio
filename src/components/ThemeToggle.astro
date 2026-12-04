@@ -11,7 +11,7 @@ const { label = false } = Astro.props;
 <style>
   .half { transition: none; }
   :global([data-theme="dark"]) .half { transform: scaleX(-1); }
-  .toggle-label { width: auto; padding: 0 16px; }
+  .toggle-label { width: auto; padding: 0 var(--space-16); }
 </style>
 <script>
   const root = document.documentElement;

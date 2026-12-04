@@ -11,11 +11,11 @@ const { items, source = '[TODO-NICOLE: source]' } = Astro.props;
   <p class="src">{en.case.source} {source}</p>
 </div>
 <style>
-  .row { display: grid; gap: 24px; }
-  .s { border-top: 2px solid var(--color-text); padding-top: 16px; }
-  .v { display: block; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-64); line-height: var(--lh-64); letter-spacing: var(--ls-64); overflow-wrap: anywhere; }
-  .l { display: block; margin-top: 8px; font-size: var(--fs-16); color: var(--color-text-muted); }
-  .src { margin-top: 12px; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
-  @media (min-width: 768px) { .row { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .src { margin-top: 16px; } }
+  .row { display: grid; gap: var(--space-24); }
+  .s { border-top: var(--rule-thick) solid var(--color-text); padding-top: var(--space-16); }
+  .v { display: block; font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-64); line-height: var(--lh-64); letter-spacing: var(--ls-64); overflow-wrap: anywhere; }
+  .l { display: block; margin-top: var(--space-8); font-size: var(--fs-16); color: var(--color-text-muted); }
+  .src { margin-top: var(--space-12); font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
+  @media (min-width: 768px) { .row { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .src { margin-top: var(--space-16); } }
   @media (min-width: 1024px) { .v { font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); } }
 </style>

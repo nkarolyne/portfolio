@@ -29,21 +29,21 @@ const links = [
 <style>
   .site-header { position: sticky; top: 0; z-index: 5; background: var(--color-bg); border-bottom: var(--rule) solid var(--color-rule); }
   .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header-h-sm); }
-  .menu-btn { font-family: var(--font-mono); font-size: var(--fs-14); }
-  .name { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-19); letter-spacing: -.01em; }
-  .right { display: flex; align-items: center; gap: 16px; }
-  .links { display: flex; align-items: center; gap: 16px; font-family: var(--font-mono); font-size: var(--fs-14); }
-  .links a { display: inline-flex; align-items: center; height: 48px; }
-  .nav-link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 6px; }
+  .menu-btn { font-family: var(--ff-mono); font-size: var(--fs-14); }
+  .name { font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-19); letter-spacing: var(--ls-30); }
+  .right { display: flex; align-items: center; gap: var(--space-16); }
+  .links { display: flex; align-items: center; gap: var(--space-16); font-family: var(--ff-mono); font-size: var(--fs-14); }
+  .links a { display: inline-flex; align-items: center; height: var(--touch-min); }
+  .nav-link[aria-current="page"] { text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: var(--ul-offset-md); }
   @media (hover: hover) { .nav-link:hover { color: var(--color-accent-text); } }
   /* < 768: com JS os links e o ◐ vão para o menu; sem JS os links ficam em linha (DESIGN §8.1) */
   @media (max-width: 767px) {
     :global(.js) .links, .right > :global([data-theme-toggle]) { display: none !important; }
   }
   @media (min-width: 768px) {
-    .right { gap: 28px; }
-    .links { gap: 28px; font-family: var(--font-text); font-size: var(--fs-16); }
+    .right { gap: var(--space-28); }
+    .links { gap: var(--space-28); font-family: var(--ff-text); font-size: var(--fs-16); }
     .menu-btn { display: none !important; }
   }
-  @media (min-width: 1024px) { .bar { height: var(--header-h); } .right { gap: 40px; } .links { gap: 40px; } }
+  @media (min-width: 1024px) { .bar { height: var(--header-h); } .right { gap: var(--space-40); } .links { gap: var(--space-40); } }
 </style>

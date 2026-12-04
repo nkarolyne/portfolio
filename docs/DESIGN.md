@@ -42,6 +42,12 @@
 | Tipo | `--lh-168/120/88/64/44/22`, `--ls-168/120/88/64/44/30`, `--lh-secondary`, `--lh-caption`, `--ls-label`, `--ls-micro`, `--fw-*` | Varredura de todas as telas + prancha de estilo |
 | Espaço | `--space-after-rule(-sm)`, `--space-home-section(-tablet/-mobile)`, `--space-band(-tablet/-mobile)`, `--row-bleed`, `--header-h`, `--header-h-sm`, `--header-h-case-sm`, `--progress-h`, `--focus-offset-inset` | Medidas das telas |
 | Motion | `--rise`, `--stagger`, `--arrow-shift`, `--dur-zoom`, `--dur-theme`, `--dur-menu`, `--dur-strike`, `--dur-type-char`, `--dur-type-max`, `--ease-out` | Notas m1–m6 e PLAN §4.5. `--ease-out` é proposta do A2 (o canvas não define easing) |
+| Polish: escala de espaço | `--space-4 … --space-160` (nome = px: 4 8 12 16 20 24 28 32 40 48 56 64 72 80 96 112 120 160) | Valores realmente usados nos componentes; qualquer outro valor snapa (§2.3) |
+| Polish: ritmo de página | `--space-hero-top/-bottom(-tablet/-mobile)`, `--space-contact-top/-bottom(…)`, `--space-case-top(…)`, `--space-open-gap/-pad(…)`, `--space-showcase(…)`, `--space-next(…)` | §4.3, §4.4, §6.14, §6.15, §7 (CaseHero, Showcase) |
+| Polish: larguras | `--text-col-md` (640), `--max-sub` (600), `--max-h1` (1200), `--phone-open-a/-b(-tablet/-mobile)`, `--phone-row(-lg)`, `--btn-h`, `--btn-h-lg`, `--touch-compact`, `--rule-thick`, `--dot` | Telas do CaseHero, ScreenRow, botões |
+| Polish: tipo | `--lh-solid` (1), `--lh-tight` (.9), `--lh-snug` (1.15), `--lh-insight` (1.04), `--lh-mono` (1.5), `--ls-h2` (−.03em), `--ff-display/-text/-mono` | Varredura de line-height; `--ff-*` = `--font-*` + fallback de métrica (`src/styles/fallbacks.css`) |
+| Polish: sublinhado | `--ul-offset` (3), `--ul-offset-md` (6), `--ul-offset-mail-md` (10), `--ul-offset-mail-lg` (12), `--ul-hero-th/off` (4/7), `-md` (5/9), `-lg` (8/14) | §3.2, §5.1 |
+| Polish: motion | `--dur-h1`, `--dur-underline`, `--delay-underline`, `--dur-vt`, `--range-rise`, `--range-stagger`, `--strike-y`, `--descent-display` | Aliases locais do A4 (`motion.css`) viram oficiais |
 
 ### 2.2 Normalizações (valor da tela trocado pelo token mais próximo)
 
@@ -56,8 +62,93 @@ Diferenças pequenas que não mudam o desenho e evitam tokens de uso único. Tod
 | Fundo do `CaseThumb` escuro `#16161A` | `--color-placeholder` (#1E1E22 no escuro) | Só aparece enquanto não há imagem |
 | H2 64px da Home sem `line-height` (herdava 1.6) | `--lh-64` (1) | Selected work, Microcopy |
 | Nota g1 diz rótulo mono 13px | 14px (`--fs-14`) | As telas usam 14; a escala não tem 13 |
+| H1 do hero 88px com line-height .96 (`HeroB`) | `--lh-88` (.98) | `HANDOFF.md`, `StyleBoard` e o token aprovado dizem .98 para o passo 88; .96 era exceção de um só frame (≈ 2px por linha). DESIGN §3.2 corrigido (Polish, 04/12/2026) |
 
 Cores dos mocks de `CaseThumb` (#D6D3CC) e do overlay de grid (`rgba(107,15,36,.07/.25)`) são arte de placeholder ou ferramenta de revisão: não viram token.
+
+### 2.3 Mapa literal → token (Polish, 04/12/2026)
+
+Aplicar em `src/components`, `src/layouts`, `src/pages` (404, cv) e `src/styles`. **Não** tokenizar: valores de `@media` (CSS não aceita `var()` ali; 767/768/1024/1280 ficam), `border-radius: 20px` do celular (`Pic.astro:24`), tamanhos locais de layout (portrait 240/260, coluna 300 e 96 do WorkRow, cards 330/340, altura dos mocks 150/160/200, celular 170 do `Pic`), geometria de ponto/seta (`left/top -5/4/5/7/-13` em Timeline, Process, Callouts) e `1px` do `.sr-only`.
+
+**Regras gerais** (valem para `padding`, `margin`, `gap`, `top/left`, `column-gap`, `row-gap`, `min-height` de espaçamento): `Npx` na escala → `var(--space-N)` (4 8 12 16 20 24 28 32 40 48 56 64 72 80 96 112 120 160). `48px` de alvo de toque (`height/min-height` de botão, link, aba) → `var(--touch-min)`; `44px` equivalente ≥ 768 → `var(--touch-compact)`. `2px` de raio → `var(--radius-tag)`. `font-family: var(--font-display|text|mono)` → `var(--ff-display|text|mono)` em todo lugar (inclui `global.css`). Tokens existentes por valor (`--space-after-rule` = 56 etc.) continuam; novos usos de 56/72/96/120/160 escolhem o token de ritmo da tabela abaixo quando o papel bate, senão `--space-N`.
+
+**Valores fora da escala (snap):**
+
+| Literal | Vira | Onde |
+|---|---|---|
+| 6px (espaço) | `--space-8` | `Microcopy:98` (gap da tablist), `MetaBar:24` (dd), `Timeline:19` (h3) |
+| 10px | `--space-12` | `Microcopy:80` (gap k-chat), `:81` (padding do bubble) |
+| 14px | `--space-16` | `Microcopy:60` (padding da aba), `:77` (toast) |
+| 36px | `--space-40` | `HowIWork:39` |
+| 1.5px (borda) | `--rule-thick` (2px) | `Microcopy:76` |
+| 2px (borda de cima) | `--rule-thick` | `Stats:15` |
+| 9px (ponto) | `--dot` | `Timeline:17,27`, `Process:22` |
+| 560px (max-width) | `--max-sub` (600) | `WorkRow:59` |
+| 600px | `--max-sub` | `Hero:38`, `404:32` |
+| 1200px | `--max-h1` | `Hero:25` |
+| 640px (max-width do texto) | `--text-col-md` | `About:26`, `CaseHero:47`, `Marginalia:21`, `Section:37` |
+| `.95` | `--lh-tight` (.9) | `ContactPanel:22` (mobile 64px; 3px a menos por linha) |
+| `1.06` | `--lh-insight` (1.04) | `Insight:20` (tablet e mobile) |
+| `1.1` | `--lh-snug` (1.15) | `WorkRow:96` |
+| `1.25` | `--lh-lead` (1.3) | `About:37` |
+| `-.015em`, `.08em` | `--ls-30` (-.01em), `--ls-micro` (.1em) | `About:26`, `About:40`, `Timeline:18` |
+
+**Line-height e letter-spacing (valor exato):**
+
+| Literal | Token | Onde |
+|---|---|---|
+| `line-height: 1` | `--lh-solid` | `WorkRow:57`, `MobileMenu:34`, `Split:34`, `Process:32`, `CaseHero:46` |
+| `line-height: .9` | `--lh-tight` | `WorkRow:92`, `ContactPanel:31` |
+| `line-height: 1.15` | `--lh-snug` | `WorkRow:55,85`, `Quote:14`, `ImageText:18`, `CaseHero:54` |
+| `line-height: 1.04` | `--lh-insight` | `Insight:25` |
+| `line-height: 1.5` | `--lh-mono` | `Pic:27`, `BeforeAfter:33`, `ShowcaseA:27`, `Callouts:21`, `Marginalia:20`, `ScreenRow:56` |
+| `-.01em` | `--ls-30` | `WorkRow:55`, `MobileMenu:30`, `HowIWork:25`, `Nav:33`, `CaseHeader:29` |
+| `-.02em` | `--ls-44` | `WorkRow:85`, `HowIWork:22`, `WorkList:18`, `ContactPanel:23`, `Microcopy:57` |
+| `-.03em` | `--ls-h2` | `WorkRow:84`, `HowIWork:29`, `WorkList:23`, `Microcopy:97`, `Insight:20` |
+| `-.035em` | `--ls-64` | `CaseHero:46` |
+| `-.04em` | `--ls-88` | `ContactPanel:22` |
+
+**Sublinhado:**
+
+| Literal | Token | Onde |
+|---|---|---|
+| `--th: 4px; --off: 7px` | `var(--ul-hero-th)` / `var(--ul-hero-off)` | `Hero:26`, `404:30` |
+| `5px / 9px` | `--ul-hero-th-md` / `--ul-hero-off-md` | `Hero:47`, `404:38`; `MobileMenu:35` (5px / 8px, snap 8 → 9) |
+| `8px / 14px` | `--ul-hero-th-lg` / `--ul-hero-off-lg` | `Hero:59`, `404:43` |
+| `text-underline-offset: 3px` | `--ul-offset` | `global.css:32`, `case.css:31` |
+| `6px` | `--ul-offset-md` | `Nav:37`, `NextCase:45`, `ContactPanel:23` (mobile) |
+| `10px` / `12px` | `--ul-offset-mail-md` / `--ul-offset-mail-lg` | `ContactPanel:32` / `:40` |
+
+**Ritmo de página:**
+
+| Literal / token atual | Token novo | Onde |
+|---|---|---|
+| `--pt: var(--space-after-rule)`, `--pb: var(--space-band-mobile)` | `--space-hero-top-mobile`, `--space-hero-bottom-mobile` | `Hero:23` |
+| `--pt: var(--space-section-tablet)` (80), `--pb: var(--space-home-section-tablet)` | `--space-hero-top-tablet` (**88**: DESIGN §4.4, +8px), `--space-hero-bottom-tablet` | `Hero:44`; igual em `404:35` |
+| `--pt: var(--space-home-section-tablet)`, `--pb: var(--space-home-section)` | `--space-hero-top` (104), `--space-hero-bottom` (140) | `Hero:56` |
+| `padding-block: 80px 56px` / `120px 88px` / `160px 120px` | `--space-contact-top-mobile` + `--space-contact-bottom-mobile` / `…-tablet` / base | `ContactPanel:21` / `:30` / `:38` |
+| `padding-top: 56px` / `80px` / `112px` | `--space-case-top-mobile` / `-tablet` / base | `CaseHero:44` / `:58` / `:70`; `cv:108` (112) → `--space-case-top` |
+| `.open` `margin 48 / padding-block 56`; `64 / 80`; `96 / 120` | `--space-open-gap-mobile` + `--space-open-pad-mobile`; `…-tablet`; base | `CaseHero:49` / `:61` / `:75` |
+| `--show-pad: 56px / 96px / 160px` | `--space-showcase-mobile` / `-tablet` / base | `case.css:18` / `:23` / `:26` |
+| `padding-block: 72px / 96px / 120px` | `--space-next-mobile` / `-tablet` / base | `NextCase:34` / `:53` / `:59` |
+| `--blk: 40px / 56px`, `--txt-blk: 40px` | `--space-40` / `--space-56`, `--space-40` | `case.css:19,20,23` |
+
+**Celulares e botões:**
+
+| Literal | Token | Onde |
+|---|---|---|
+| `flex: 0 0 140px` / `flex-basis: 170px` | `--phone-open-a-mobile` / `--phone-open-b-mobile` | `CaseHero:51` / `:52` |
+| `200px` / `250px` | `--phone-open-a-tablet` / `--phone-open-b-tablet` | `CaseHero:63` / `:64` |
+| `260px` / `320px` | `--phone-open-a` / `--phone-open-b` | `CaseHero:76` / `:77` |
+| `220px` / `280px` | `--phone-row` / `--phone-row-lg` | `ScreenRow:46,63` / `:68` |
+| `.btn` height 48 / 52 | `--btn-h` / `--btn-h-lg` | `global.css:35`, `:38` |
+| `.btn-primary` 52 | `--btn-h-lg` | `global.css:36` |
+| `.btn-icon` 48 / 44 | `--touch-min` / `--touch-compact` | `global.css:37`, `:38` |
+| `min-height: 96px` | `--space-96` | `MobileMenu:34` |
+
+**Motion** (em `motion.css`): apagar as 5 linhas de aliases locais (7–9; `--dur-h1`, `--dur-underline`, `--delay-underline`, `--dur-vt`, `--range-rise`, `--range-stagger` agora vêm de `tokens.css`, mesmos valores) e o comentário da linha 6. `55%` do risco (`motion.css:20`) → `var(--strike-y)`; `.27em` (`Hero:34`) → `var(--descent-display)`.
+
+**Fontes:** importar `src/styles/fallbacks.css` em `Base.astro` logo depois de `fonts.css`.
 
 ## 3. Tipografia e fontes
 
@@ -72,7 +163,7 @@ Cores dos mocks de `CaseThumb` (#D6D3CC) e do overlay de grid (`rgba(107,15,36,.
 - **Self-hosted**, woff2, `font-display: swap`. Subset latin com os acentos do PT (ã õ ç é ê á à í ó ô ú) e os sinais usados nas telas: “ ” ‘ ’ — – · … ← → ↓ ↗ ● ◐ ◑. Se a fonte não tiver o glifo (◐ ◑ ●), o A3 confere se o fallback do sistema fica aceitável; se não ficar, usa SVG inline no `ThemeToggle`.
 - Bricolage tem eixo `opsz` (o canvas carrega 12–96): preferir o arquivo variável (opsz + wght 400–600) se for menor que 2 estáticos. O A3 mede e escolhe.
 - `preload` só da Bricolage 600 (H1 do hero, provável LCP).
-- Fallback com métrica ajustada (`size-adjust`, `ascent-override`) para segurar CLS < 0,05.
+- Fallback com métrica ajustada (`size-adjust`, `ascent-override`) para segurar CLS < 0,05: `src/styles/fallbacks.css` (valores calculados das fontes do repo contra Arial / Courier New; estimativa para a Bricolage 600, ver comentário do arquivo). Componentes usam `--ff-display/-text/-mono` (pilha com o fallback), não `--font-*`.
 - Pesos fora da tabela não são carregados. `<b>` dentro de Bricolage (resultado no mobile) usa 600, não 700.
 
 ### 3.2 Escala → elemento, por largura
@@ -81,7 +172,7 @@ Nada fora dos 11 passos. Formato: tamanho / peso / line-height / letter-spacing.
 
 | Elemento | ≥ 1280 | 1024–1279 | Tablet 768–1023 | Mobile < 768 |
 |---|---|---|---|---|
-| H1 do hero (Hero B) | 88 / 600 / .96 / −.04em, máx. 1200px | = | 64 / 1 / −.035em | 44 / 1 / −.035em |
+| H1 do hero (Hero B) | 88 / 600 / .98 / −.04em, máx. 1200px | = | 64 / 1 / −.035em | 44 / 1 / −.035em |
 | Grifo do hero (espessura / offset) | 8px / 14px | 8 / 14 | 5 / 9 | 4 / 7 |
 | "Let's talk." | 168 / 600 / .9 / −.045em | 120 | 120 / .9 | 64 / .95 / −.04em |
 | E-mail do contato | 64 / 400 / — / −.02em | 44 | 44 | 22 |
@@ -247,7 +338,7 @@ Formato de cada ficha: **Para quê · Canvas · Anatomia · Layout por largura �
 - **Anatomia (C4, decisão do Jeff, segue o PLAN §1 e §5):** `<header>` com `<nav aria-label="Case">`: à esquerda "← Work" (mono 14, link para `${BASE_URL}#work`); no meio o nome (Bricolage 600, 19 desktop / 16 tablet, texto simples); à direita **CV** (→ `${BASE_URL}cv/`) e **Email** (`mailto:`), mono 14, + `ThemeToggle`. Fio inferior.
 - **Layout:** altura 64 desktop, `--header-h-case-sm` (56) tablet/mobile. **Não é sticky** (como no canvas); quem fica fixa é a `ReadingProgress`. Grupo da direita com gap 24 (tablet 20, mobile 16). Alturas de toque: links 44 desktop / 48 tablet-mobile; ◐ 44 / 48 (§5.3).
   - ≥ 1024 e tablet: "← Work" | nome (centralizado no espaço livre) | CV · Email · ◐.
-  - Mobile < 768: **sem o nome** (não cabe): "← Work" | CV · Email · ◐. Nada vai para menu: o case não tem `MobileMenu`.
+  - Mobile < 768: **com o nome** entre "← Work" e CV · Email · ◐, cortado com reticências se faltar espaço (≤ 320). Nada vai para menu: o case não tem `MobileMenu`. (Polish 04/12, CRITIQUE F3-I4; DECISOES §22.)
 - **Estados:** hover `--color-accent-text`; foco global (§5.2). Links sem sublinhado, como o "← Work" do canvas.
 - **Escuro:** só tokens. **Sem JS:** ◐ `hidden` (§8.6); CV e Email continuam.
 - **A11y:** "Email" leva `aria-label` com o endereço ("Email Nicole: …", texto do A1) para quem navega por lista de links. Textos vêm do `CONTENT.md` (C1).

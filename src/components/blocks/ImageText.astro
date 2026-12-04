@@ -13,11 +13,11 @@ const { src, alt, described, label, title, side = 'left' } = Astro.props;
   </div>
 </div>
 <style>
-  .txt { margin-top: 20px; }
-  .lbl { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); margin-bottom: 8px; }
-  h3 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: 1.15; margin-bottom: 12px; }
+  .txt { margin-top: var(--space-20); }
+  .lbl { font-family: var(--ff-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); margin-bottom: var(--space-8); }
+  h3 { font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-snug); margin-bottom: var(--space-12); }
   .t { font-size: var(--fs-16); line-height: var(--lh-secondary); color: var(--color-text-muted); }
-  .t :global(p + p) { margin-top: 12px; }
+  .t :global(p + p) { margin-top: var(--space-12); }
   @media (min-width: 1024px) {
     .it { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
     .txt { margin-top: 0; }

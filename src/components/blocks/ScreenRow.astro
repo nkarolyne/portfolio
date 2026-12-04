@@ -2,8 +2,9 @@
 import Pic from '../Pic.astro';
 import TranslationCaption from '../TranslationCaption.astro';
 import type { Screen } from '../../lib/types';
+import en from '../../i18n/en.json';
 // Fileira de telas de celular: base de Gallery (colunas iguais, 9:16) e ShowcaseB (celulares fixos, 9:19.5).
-// Mobile: carrossel nativo (scroll-snap) + contador "n / total" (só com JS). Sem imagem em nenhuma tela e com `string` em todas:
+// Mobile: carrossel nativo (scroll-snap) + contador "n / total" (sem JS: texto fixo "N examples", F3-M3). Sem imagem em nenhuma tela e com `string` em todas:
 // vira lista numerada de strings reais (DESIGN §7 "Sem imagem"): estado final legítimo, sem marcador.
 interface Props { items: Screen[]; variant: 'gallery' | 'phones'; label: string }
 const { items, variant, label } = Astro.props;
@@ -35,37 +36,36 @@ const nn = (i: number) => String(i + 1).padStart(2, '0');
       ))}
     </ul>
     </div>
-    <p class="count" data-count data-total={items.length} aria-hidden="true"></p>
+    <p class="count" data-count data-total={items.length} aria-hidden="true">{items.length} {en.microcopy.noJs}</p>
   </div>
 )}
 <style>
   .scroll { position: relative; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(var(--m) * -1); padding-right: var(--m); scrollbar-width: none; }
   .scroll::-webkit-scrollbar { display: none; }
-  .row { display: flex; gap: 12px; }
+  .row { display: flex; gap: var(--space-12); }
   @media (prefers-reduced-motion: no-preference) { .scroll { scroll-behavior: smooth; } }
-  li { flex: 0 0 220px; scroll-snap-align: start; }
-  figcaption { margin-top: 12px; }
-  .cap { display: block; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); margin-bottom: 8px; }
+  li { flex: 0 0 var(--phone-row); scroll-snap-align: start; }
+  figcaption { margin-top: var(--space-12); }
+  .cap { display: block; font-family: var(--ff-mono); font-size: var(--fs-12); color: var(--color-text-muted); margin-bottom: var(--space-8); }
   .cap:empty { display: none; }
-  .count { display: none; margin-top: 16px; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
-  :global(.js) .count { display: block; }
+  .count { margin-top: var(--space-16); font-family: var(--ff-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
   /* lista de strings */
-  .flow ol { display: grid; gap: 24px; }
-  .flow li { display: block; border-top: var(--rule) solid var(--color-rule); padding-top: 16px; }
-  .n { display: block; font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); margin-bottom: 8px; }
-  .str { display: block; font-family: var(--font-mono); font-size: var(--fs-16); line-height: 1.5; }
+  .flow ol { display: grid; gap: var(--space-24); }
+  .flow li { display: block; border-top: var(--rule) solid var(--color-rule); padding-top: var(--space-16); }
+  .n { display: block; font-family: var(--ff-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); margin-bottom: var(--space-8); }
+  .str { display: block; font-family: var(--ff-mono); font-size: var(--fs-16); line-height: var(--lh-mono); }
   @media (min-width: 768px) {
     .scroll { overflow: visible; margin-right: 0; padding-right: 0; }
-    .row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; }
+    .row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--space-16); }
     li { flex: initial; }
     .count { display: none !important; }
-    .phones .row { display: flex; justify-content: center; align-items: flex-start; gap: 32px; }
-    .phones li { flex: 0 0 220px; }
+    .phones .row { display: flex; justify-content: center; align-items: flex-start; gap: var(--space-32); }
+    .phones li { flex: 0 0 var(--phone-row); }
   }
   @media (min-width: 1024px) {
     .row { gap: var(--gutter); }
-    .phones .row { gap: 56px; }
-    .phones li { flex: 0 0 280px; }
+    .phones .row { gap: var(--space-56); }
+    .phones li { flex: 0 0 var(--phone-row-lg); }
   }
   @media (max-width: 767px) { .phones .row { justify-content: flex-start; } }
 </style>

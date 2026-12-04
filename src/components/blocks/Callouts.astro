@@ -16,10 +16,10 @@ const { src, alt, described, pins } = Astro.props;
 </div>
 <style>
   .shot { position: relative; }
-  .pin { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; display: grid; place-items: center; border-radius: 50%; background: var(--color-accent); color: var(--color-on-accent); font-family: var(--font-mono); font-size: var(--fs-14); }
-  .notes { margin-top: 20px; }
-  li { display: flex; gap: 12px; padding: 12px 0; border-top: var(--rule) solid var(--color-rule); font-size: var(--fs-16); line-height: 1.5; }
-  .num { min-width: 20px; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-accent-text); }
+  .pin { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; display: grid; place-items: center; border-radius: 50%; background: var(--color-accent); color: var(--color-on-accent); font-family: var(--ff-mono); font-size: var(--fs-14); }
+  .notes { margin-top: var(--space-20); }
+  li { display: flex; gap: var(--space-12); padding: var(--space-12) 0; border-top: var(--rule) solid var(--color-rule); font-size: var(--fs-16); line-height: var(--lh-mono); }
+  .num { min-width: 20px; font-family: var(--ff-mono); font-size: var(--fs-14); color: var(--color-accent-text); }
   @media (min-width: 1024px) {
     .co { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
     .shot { grid-column: 1 / span 6; }

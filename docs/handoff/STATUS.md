@@ -1,6 +1,8 @@
 # STATUS — Portfólio Nicole (v2)
 
-> **TL;DR (04/12/2026):** **F3 no ar (staging, placeholder):** case 1 Renner em `/work/renner-voice-system/` com os 13 pedidos para a Nicole visíveis na página; 16 animações (A4); JSON-LD dos cases (A5). A9: 0 crítico. **Gate F3 = OK Nicole** (conteúdo e sigilo). **Pausado (Jeff, 04/12):** F4 não começa; esperar conteúdo da Nicole. Ordem/seções do case 1 podem mudar.
+> **TL;DR (04/12/2026, polish):** tokens oficiais (A2) aplicados (A3), ajustes do A9, OG image padrão, QA A8: 0 crítico, 4 importantes corrigidos, 11 menores abertos (`QA.md`). Falta teste humano com VoiceOver/NVDA e Safari real.
+>
+> **F3:** **F3 no ar (staging, placeholder):** case 1 Renner em `/work/renner-voice-system/` com os 13 pedidos para a Nicole visíveis na página; 16 animações (A4); JSON-LD dos cases (A5). A9: 0 crítico. **Gate F3 = OK Nicole** (conteúdo e sigilo). **Pausado (Jeff, 04/12):** F4 não começa; esperar conteúdo da Nicole. Ordem/seções do case 1 podem mudar.
 >
 > Anterior (03/12): **F2 no ar (staging, placeholder):** home EN + /cv/ + 404, Lighthouse 100/100/100 (SEO 60 por causa do noindex proposital; 100 no build indexável local). Casos 404 até F3.
 >
@@ -88,3 +90,14 @@
 **Em aberto:** F3-I1 "checked with comprehension tests" nos metadados depende da Nicole confirmar · F3-I4 nome some no mobile do case · F3-I5 cv.pdf · F3-I6 resultado em 3 campos · token requests do A3/A4 para A2 · bug do minificador CSS com `animation-timeline` (ver A4.md, não "limpar").
 
 **Decisões Jeff 04/12:** barra de progresso fica visível com reduced motion (DECISOES §19). F4 em espera; estrutura do case 1 pode mudar com o material da Nicole (DECISOES §20).
+
+## Polish (04/12/2026) — sem depender da Nicole
+
+| Entrega | Dono | Status |
+|---|---|---|
+| Tokens oficiais (espaço, paddings, motion, sublinhado, fallbacks de fonte p/ CLS) | A2 | Pronto (DESIGN §2.1/§2.3, `fallbacks.css`) |
+| Literais → tokens, nome no case mobile, alvos ≥ 24px, OG `og/default.png`, sem auto-link no /cv/ | A3 | Pronto |
+| QA completo (axe, contraste, teclado, 3 engines, 8 larguras, reduced motion, sem JS, links, Lighthouse) | A8 | 0 crítico · 4 importante (corrigidos pelo O) · 11 menor |
+
+Decisões: DECISOES §21 (conteúdo manda nos cases), §22 (nome no cabeçalho do case no mobile). Bricolage fallback `size-adjust` 110% (O, recomendação do A3).
+**Formato do material da Nicole:** .docx (ou Google Doc baixado como .docx) + pasta `imagens/` com originais `fig-NN`, fora do repo (`Nicole Karolyne/material/case-1/`).

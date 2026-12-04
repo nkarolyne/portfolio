@@ -9,4 +9,4 @@ const { src, alt, described, caption, en } = Astro.props;
   <Pic src={src} alt={alt} described={described} ratio="16 / 9" />
   {(caption || en) && <figcaption><TranslationCaption caption={caption} en={en} /></figcaption>}
 </figure>
-<style>figcaption { margin-top: 12px; }</style>
+<style>figcaption { margin-top: var(--space-12); }</style>

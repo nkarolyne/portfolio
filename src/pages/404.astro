@@ -22,24 +22,24 @@ const n = en.notFound;
   <ContactPanel />
 </Base>
 <style>
-  .nf { padding-block: var(--space-after-rule) var(--space-band-mobile); }
+  .nf { padding-block: var(--space-hero-top-mobile) var(--space-hero-bottom-mobile); }
   .kicker { font-size: var(--fs-12); letter-spacing: var(--ls-micro); }
-  .before { margin-top: 32px; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
-  .lbl { margin-right: 8px; }
-  h1 { margin-top: 16px; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-64); line-height: var(--lh-64); letter-spacing: var(--ls-64); }
-  em { text-decoration: underline; text-decoration-color: var(--color-accent-text); text-decoration-thickness: 4px; text-underline-offset: 7px; }
+  .before { margin-top: var(--space-32); font-family: var(--ff-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
+  .lbl { margin-right: var(--space-8); }
+  h1 { margin-top: var(--space-16); font-family: var(--ff-display); font-weight: var(--fw-semibold); font-size: var(--fs-64); line-height: var(--lh-64); letter-spacing: var(--ls-64); }
+  em { text-decoration: underline; text-decoration-color: var(--color-accent-text); text-decoration-thickness: var(--ul-hero-th); text-underline-offset: var(--ul-hero-off); }
   [data-theme="dark"] em { color: var(--color-accent-text); }
-  .text { margin-top: 24px; max-width: 600px; font-size: var(--fs-16); line-height: var(--lh-text); }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .text { margin-top: var(--space-24); max-width: var(--max-sub); font-size: var(--fs-16); line-height: var(--lh-text); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-12); margin-top: var(--space-40); }
   @media (min-width: 768px) {
-    .nf { padding-block: var(--space-section-tablet) var(--space-home-section-tablet); }
+    .nf { padding-block: var(--space-hero-top-tablet) var(--space-hero-bottom-tablet); }
     .kicker { font-size: var(--fs-14); letter-spacing: var(--ls-label); }
     h1 { font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); }
-    em { text-decoration-thickness: 5px; text-underline-offset: 9px; }
+    em { text-decoration-thickness: var(--ul-hero-th-md); text-underline-offset: var(--ul-hero-off-md); }
   }
   @media (min-width: 1280px) {
-    .nf { padding-block: var(--space-home-section-tablet) var(--space-home-section); }
+    .nf { padding-block: var(--space-hero-top) var(--space-hero-bottom); }
     h1 { font-size: var(--fs-120); line-height: var(--lh-120); letter-spacing: var(--ls-120); }
-    em { text-decoration-thickness: 8px; text-underline-offset: 14px; }
+    em { text-decoration-thickness: var(--ul-hero-th-lg); text-underline-offset: var(--ul-hero-off-lg); }
   }
 </style>

@@ -8,7 +8,7 @@ const { what, decorative = false } = Astro.props;
   <div class="ph inner">[PLACEHOLDER: {what}]</div>
 </div>
 <style>
-  .thumb { aspect-ratio: 16 / 10; border-radius: 2px; overflow: clip; background: var(--color-placeholder); }
+  .thumb { aspect-ratio: 16 / 10; border-radius: var(--radius-tag); overflow: clip; background: var(--color-placeholder); }
   .inner { width: 100%; height: 100%; align-items: flex-end; border-radius: 0; }
   @media (prefers-reduced-motion: no-preference) { .inner { transition: transform var(--dur-zoom) var(--ease-out); } }
 </style>
