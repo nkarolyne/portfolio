@@ -26,6 +26,8 @@
 16. **Sem página /about/:** About fica só como seção da home. Nav "About" → `#about` da home. Página CV segue a proposta do A2 (DESIGN §8.5).
 17. **C2:** CI checa marcadores `[TODO…]`, `[PLACEHOLDER]`, `[00]` no `dist`: avisa no staging, falha com `PUBLIC_INDEXABLE=true`.
 18. **C1:** canvas manda só em layout e valores visuais; todo texto do site vem de `docs/CONTENT.md`.
+19. **Barra de progresso com reduced motion:** continua visível e acompanhando a rolagem (Jeff, 04/12). Fecha DESIGN §11.3.
+20. **Cases 2 e 3 e estrutura do case 1 em espera:** nada de F4 até a Nicole trazer o conteúdo. Ordem e seções do case 1 podem mudar para caber o material dela (Jeff, 04/12).
 
 ## Em aberto
 - Cases 2 e 3: projetos pessoais ou não.

@@ -1,6 +1,6 @@
 # STATUS — Portfólio Nicole (v2)
 
-> **TL;DR (04/12/2026):** **F3 no ar (staging, placeholder):** case 1 Renner em `/work/renner-voice-system/` com os 13 pedidos para a Nicole visíveis na página; 16 animações (A4); JSON-LD dos cases (A5). A9: 0 crítico. **Gate F3 = OK Nicole** (conteúdo e sigilo).
+> **TL;DR (04/12/2026):** **F3 no ar (staging, placeholder):** case 1 Renner em `/work/renner-voice-system/` com os 13 pedidos para a Nicole visíveis na página; 16 animações (A4); JSON-LD dos cases (A5). A9: 0 crítico. **Gate F3 = OK Nicole** (conteúdo e sigilo). **Pausado (Jeff, 04/12):** F4 não começa; esperar conteúdo da Nicole. Ordem/seções do case 1 podem mudar.
 >
 > Anterior (03/12): **F2 no ar (staging, placeholder):** home EN + /cv/ + 404, Lighthouse 100/100/100 (SEO 60 por causa do noindex proposital; 100 no build indexável local). Casos 404 até F3.
 >
@@ -85,4 +85,6 @@
 
 **Conferido pelo O:** build/check 0 erro · noindex 4/4 · paths `/portfolio/` · Lighthouse case mobile+desktop 100/100/100, SEO 60 só `is-crawlable`.
 **Corrigido pelo O após A9:** alts das imagens agora são `[TODO-NICOLE: …]` (F3-I2, CI pega) · case 3 → `status: soon` (some o link 404; Next case vira "Back to all work").
-**Em aberto:** F3-I1 "checked with comprehension tests" nos metadados depende da Nicole confirmar · F3-I4 nome some no mobile do case · F3-I5 cv.pdf · F3-I6 resultado em 3 campos · barra de progresso com reduced motion (DESIGN §11.3) · token requests do A3/A4 para A2 · bug do minificador CSS com `animation-timeline` (ver A4.md, não "limpar").
+**Em aberto:** F3-I1 "checked with comprehension tests" nos metadados depende da Nicole confirmar · F3-I4 nome some no mobile do case · F3-I5 cv.pdf · F3-I6 resultado em 3 campos · token requests do A3/A4 para A2 · bug do minificador CSS com `animation-timeline` (ver A4.md, não "limpar").
+
+**Decisões Jeff 04/12:** barra de progresso fica visível com reduced motion (DECISOES §19). F4 em espera; estrutura do case 1 pode mudar com o material da Nicole (DECISOES §20).
