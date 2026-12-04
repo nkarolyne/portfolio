@@ -212,7 +212,7 @@ Lacunas encontradas na revisão de 03/12/2026. Valem junto com o canvas e o `HAN
 /cv/                   página HTML do CV + botão PDF
 /404
 /pt/…                  espelho PT-BR das mesmas rotas
-/estudos/              área privada de estudo (mantém, noindex, fora do sitemap)
+(estudos/ fica no repo privado nkarolyne/estudos, fora deste repo e do site. Decisão Jeff 04/12)
 ```
 
 ### Home (ordem das seções)
@@ -297,7 +297,7 @@ Cases de estudo levam o selo **"Self-initiated project"**. Nunca apresentar estu
 ```
 - Astro 5+, zero framework de UI, TypeScript estrito, MDX, `astro:assets` (AVIF/WebP), `@astrojs/sitemap`, i18n nativo do Astro.
 - Deploy: GitHub Actions → Pages. Branch `main` protegida; cada agente trabalha em branch/worktree própria.
-- `/estudos` é copiado como está para `/public/estudos` (não mexer).
+- `/estudos` fica no repo **privado** `nkarolyne/estudos`, fora deste repo (público) e do site. Decisão Jeff 04/12.
 
 ### 8.1 Repositório e publicação (feito pelo Claude Code)
 

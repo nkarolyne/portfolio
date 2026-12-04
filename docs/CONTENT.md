@@ -67,7 +67,7 @@ Fontes usadas: `PLAN.md`, `docs/design/` (canvas, HANDOFF, DECISOES), CV (PDF), 
 - CTA principal: `See work ↓` (âncora para `#work`)
 - Links: `CV →` (página `/cv/`) · `LinkedIn ↗` · `Email` (mailto). "CV" sempre leva a `/cv/`; o PDF fica só no botão da página `/cv/` (CRITIQUE I10).
   - E-mail público: `nkarolyneg@gmail.com` (é o que aparece no canvas e no v1).
-  - LinkedIn: `https://www.linkedin.com/in/nicole-karolyne-gomes/` (URL do v1). `[TODO-NICOLE: confirmar a URL]`
+  - LinkedIn: `https://www.linkedin.com/in/nicole-karolyne-gomes/` Links na tela (EN) usam `?locale=en-US`; o JSON-LD usa a URL sem parâmetro. Confirmado (Jeff, 04/12). Perfil ainda sendo atualizado.
   - Nome acessível do link de e-mail: "Email Nicole" (o texto visível fica "Email").
 
 ### 2.2 Selected work
@@ -94,7 +94,7 @@ Notas:
 
 ### 2.2a Selo "Self-initiated project" (CRITIQUE C3)
 
-Flag no frontmatter do case: `selfInitiated: boolean`. Case 1 = `false`. **Cases 2 e 3 = em aberto** (`[TODO-NICOLE: P2-18]`); até a resposta, tratar como `true` se forem publicados. Com `true`, o selo aparece nos 4 lugares abaixo e na OG image. Com `false`, nada muda.
+Flag no frontmatter do case: `selfInitiated: boolean`. Case 1 = `false`. **Cases 2 e 3 = em aberto** (`[TODO-NICOLE: P2-18]`; tendência em 04/12: 1 e 2 de trabalho, 3 pessoal, ainda não decidido); até a resposta, tratar como `true` se forem publicados. Com `true`, o selo aparece nos 4 lugares abaixo e na OG image. Com `false`, nada muda.
 
 | Onde | `selfInitiated: true` | `selfInitiated: false` |
 |---|---|---|
@@ -144,7 +144,7 @@ Nota: no 05, o texto do canvas ("AI drafts, people decide…") não tinha sujeit
 - Rótulo: `ABOUT`
 - 3 frases. A versão do canvas dizia "I lead content design" e "years writing for banking chatbots". Nenhuma das duas está nas fontes, então reescrevi:
 
-> I trained as an English teacher, then moved into content design. Today I'm a Senior Content Designer at Lojas Renner, where I build the voice and tone guides, glossaries and controlled vocabularies that product teams share. I care most about the moments when something goes wrong. `[TODO-NICOLE: revisar as 3 frases; confirmar o cargo]`
+> I trained as an English teacher, then moved into content design. Today I'm a Senior Content Designer at Lojas Renner, where I build the voice and tone guides, glossaries and controlled vocabularies that product teams share. I care most about the moments when something goes wrong. `[TODO-NICOLE: revisar as 3 frases]`
 
 - `EDUCATION`: Teaching degree in English and Literature (Licenciatura), ULBRA · Postgrad in UX Design, PUCRS.
 - `LANGUAGES`: Portuguese (native) · English (C1) · Spanish (A2). O espanhol está no CV; se ela preferir, sai.
@@ -317,7 +317,7 @@ O exemplo do bot na Microcopy do canvas ("cancel my thing") é placeholder. Se a
 ## 8. Conflitos entre fontes (para o orquestrador decidir com a Nicole)
 
 1. **Compass.uol e Santander.** O PLAN §3 (prova: "Santander (via Compass.uol)") e o DESIGN-BRIEF ("UX Writer na Compass.uol (atendimento Santander)") contradizem o CV. No CV, as funções da Compass são sobre os produtos digitais da Lojas Renner e o Guia de Redação. As do Santander estão na SX Negócios (Grupo Santander), como Dialogue Designer. O card 02 do v1, que o PLAN §2 lista como erro, bate com o CV. **Decisão provisória:** prova sem "via" (`Lojas Renner · Santander · …`, como no canvas) e About escrita conforme o CV, com `[TODO-NICOLE]`.
-2. **Cargo.** CV: "Content Designer Pleno, jul/2024–presente". LinkedIn: "Content Designer". PLAN: Senior Content Designer desde ~set/2026. **Segui o PLAN**; falta a data exata.
+2. **Cargo.** CV: "Content Designer Pleno, jul/2024–presente". LinkedIn: "Content Designer". PLAN: Senior Content Designer desde ~set/2026. **Confirmado Senior (Jeff, 04/12).** CV e LinkedIn sendo atualizados; falta a data exata.
 3. **Pós PUCRS.** CV: 2023–2025. LinkedIn: out/2022–out/2023. **Site sem anos** até a confirmação.
 4. **Graduação.** O canvas diz "BA Letters–English"; o LinkedIn diz "Licentiate degree". Usei "Teaching degree in English and Literature (Licenciatura)" (CRITIQUE M2).
 5. **Textos do canvas sem fonte:** "I lead content design", "years writing for banking chatbots" (no CV: 5 meses de Dialogue Designer com roteiros de telefone), "tested with real customers before rollout", "published as docs-as-code", ferramentas Jira/Markdown/WalkMe, tempos de leitura e os leads do case 1. Todos foram reescritos ou marcados.

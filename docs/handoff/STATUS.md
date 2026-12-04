@@ -52,7 +52,7 @@
 ## F2 Fundação (início 03/12/2026)
 
 - Decisão Jeff: construir com placeholder e alimentar depois. Nicole ainda não aprovou a F1.
-- `estudos/` **não** copiado para `public/`: é material privado e o repo é público (desvio do §8; pergunta aberta ao Jeff).
+- `estudos/` no repo privado `nkarolyne/estudos` (Pages grátis exige repo público; decisão Jeff 04/12). Fora do histórico deste repo.
 - A7 quase sem trabalho na F2 (fontes via npm, favicon do v1): feito pelo orquestrador/A3.
 
 | Entrega | Dono | Status |
@@ -62,6 +62,11 @@
 
 **Gate F2 (conferido pelo O):** build e `astro check` sem erro · noindex em 3/3 páginas · links com `/portfolio/` · zero fonte externa · sem sitemap · Lighthouse home e cv, mobile e desktop: Perf 100, A11y 100, BP 100, SEO 60 (só `is-crawlable`, esperado) / 100 no build `PUBLIC_INDEXABLE=true` local (nunca publicado) · visual 375 e 1440, claro e escuro ok.
 
-**Pendências F2 → Nicole/Jeff:** jobTitle "Senior" no JSON-LD (CV diz Pleno) · URL do LinkedIn a confirmar · `cv.pdf` não existe (botão com marcador) · escopos do CV só em PT no CONTENT (A1 precisa EN) · case 3 aparece como link até Nicole confirmar · `estudos/` fora do repo público.
+**Pendências F2 → Nicole/Jeff:** `cv.pdf` não existe (botão com marcador) · escopos do CV só em PT no CONTENT (A1 precisa EN) · case 3 aparece como link até Nicole confirmar · `estudos/` fora do repo público.
 **Pedidos de token para A2:** escala de espaçamento, padding hero/contato, sublinhado (espessura/offset), `--lh-88` .98 vs .96, métricas de fallback das fontes (CLS).
 **Rotas de case** (`/work/...`) dão 404 até a F3.
+
+### 04/12 — respostas do Jeff
+- Cargo **Senior** confirmado (CV e LinkedIn sendo atualizados).
+- LinkedIn: `https://www.linkedin.com/in/nicole-karolyne-gomes/?locale=en-US` nos links da tela; JSON-LD sem parâmetro.
+- Cases: tendência 1 e 2 de trabalho, 3 pessoal. **Não decidido: tudo segue placeholder** (selos atuais mantidos).
