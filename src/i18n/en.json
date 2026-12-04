@@ -11,6 +11,14 @@
     "linkedinText": "LinkedIn ↗",
     "cvText": "CV →"
   },
+  "case": {
+    "kicker": "CASE", "back": "← Work", "next": "Next case", "headerLabel": "Case study",
+    "cv": "CV", "email": "Email", "contactLabel": "GET IN TOUCH", "contactRow": "Contact",
+    "moreWork": "MORE WORK", "allWork": "Back to all work →", "selfLine": "SELF-INITIATED PROJECT",
+    "meta": { "role": "ROLE", "team": "TEAM", "timeline": "TIMELINE", "tools": "TOOLS", "result": "RESULT" },
+    "turn": "THE TURN", "decision": "DECISION", "step": "STEP", "changed": "WHAT CHANGED", "rejected": "Rejected:", "source": "Source:"
+  },
+  "caption": { "en": "EN", "srEn": "English translation: " },
   "hero": {
     "eyebrow": "SENIOR CONTENT DESIGNER · UX WRITER",
     "before": "I write the words that make complex products ",

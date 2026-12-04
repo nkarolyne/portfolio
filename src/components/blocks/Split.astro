@@ -1,0 +1,51 @@
+---
+import Pic from '../Pic.astro';
+import TranslationCaption from '../TranslationCaption.astro';
+import en from '../../i18n/en.json';
+// 16 Split: tela antes → tela depois + "WHAT CHANGED". Cada lado passa por Pic (imagem real ou [PLACEHOLDER: alt]).
+// `textOnly` = o Plano B sem telas: vira BeforeAfter (legendas BEFORE / AFTER + o que mudou), sem marcador.
+// `text` = string da tela (PT); `textEn` = tradução.
+interface Side { src?: ImageMetadata | string; alt: string; text: string; textEn?: string }
+interface Props { before: Side; after: Side; lang?: string; textOnly?: boolean }
+const { before, after, lang = 'pt-BR', textOnly = false } = Astro.props;
+const shots = !textOnly;
+---
+<figure class:list={['sp', { text: !shots }]} data-block="split" data-rewrite>
+  {shots ? (
+    <>
+      <div class="b"><Pic src={before.src} alt={before.alt} ratio="9 / 16" /></div>
+      <span class="arr" aria-hidden="true">→</span>
+      <div class="a"><Pic src={after.src} alt={after.alt} ratio="9 / 16" /></div>
+    </>
+  ) : null}
+  <div class="cb">
+    <p class="cap">{en.microcopy.before} · <s lang={lang} data-rewrite-before>{before.text}</s></p>
+    {before.textEn && <TranslationCaption en={before.textEn} />}
+  </div>
+  <div class="ca">
+    <p class="cap">{en.microcopy.after} · <mark lang={lang} data-rewrite-after>{after.text}</mark></p>
+    {after.textEn && <TranslationCaption en={after.textEn} />}
+  </div>
+  <figcaption class="what"><p class="lbl">{en.case.changed}</p><slot /></figcaption>
+</figure>
+<style>
+  .sp { display: grid; gap: 12px; }
+  .b, .a { width: 62%; }
+  .arr { font-size: var(--fs-22); line-height: 1; margin: 12px 0; }
+  .cap { margin-top: 0; font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); overflow-wrap: anywhere; }
+  .what { margin-top: 8px; font-size: var(--fs-16); line-height: var(--lh-secondary); }
+  .lbl { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); margin-bottom: 8px; }
+  @media (min-width: 768px) {
+    .sp { grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 12px; align-items: end; }
+    .b, .a { width: auto; }
+    .b { grid-column: 1 / span 3; grid-row: 1; }
+    .arr { grid-column: 4; grid-row: 1; text-align: center; font-size: var(--fs-30); margin: 0 0 40%; }
+    .a { grid-column: 5 / span 3; grid-row: 1; }
+    .cb { grid-column: 1 / span 3; grid-row: 2; }
+    .ca { grid-column: 5 / span 3; grid-row: 2; }
+    .what { grid-column: 8 / span 2; grid-row: 1; margin-top: 0; }
+    .text .cb { grid-column: 1 / span 4; grid-row: 1; }
+    .text .ca { grid-column: 5 / span 5; grid-row: 1; }
+    .text .what { grid-column: 1 / -1; grid-row: 2; margin-top: 12px; }
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+import Pic from '../Pic.astro';
+// 04 ImageText: imagem 4:3 + (rótulo, H3, texto). `side` = lado da imagem (alterne entre usos). Texto = filho do bloco.
+interface Props { src?: ImageMetadata | string; alt: string; described?: string; label: string; title: string; side?: 'left' | 'right' }
+const { src, alt, described, label, title, side = 'left' } = Astro.props;
+---
+<div class:list={['it', side]} data-block="image-text">
+  <div class="im"><Pic src={src} alt={alt} described={described} ratio="4 / 3" /></div>
+  <div class="txt">
+    <p class="lbl">{label}</p>
+    <h3>{title}</h3>
+    <div class="t"><slot /></div>
+  </div>
+</div>
+<style>
+  .txt { margin-top: 20px; }
+  .lbl { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); margin-bottom: 8px; }
+  h3 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: 1.15; margin-bottom: 12px; }
+  .t { font-size: var(--fs-16); line-height: var(--lh-secondary); color: var(--color-text-muted); }
+  .t :global(p + p) { margin-top: 12px; }
+  @media (min-width: 1024px) {
+    .it { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .txt { margin-top: 0; }
+    h3 { font-size: var(--fs-30); }
+    .left .im { grid-column: 1 / span 6; grid-row: 1; }
+    .left .txt { grid-column: 7 / span 3; grid-row: 1; }
+    .right .txt { grid-column: 1 / span 3; grid-row: 1; }
+    .right .im { grid-column: 4 / span 6; grid-row: 1; }
+  }
+</style>

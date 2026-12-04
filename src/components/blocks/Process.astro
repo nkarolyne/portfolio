@@ -1,0 +1,35 @@
+---
+import en from '../../i18n/en.json';
+// 13 Process: 3 colunas (4–6 passos quebram em 2 linhas); mobile vertical com ponto. "STEP 01" automático pela posição.
+interface Props { steps: { title: string; text: string }[] }
+const { steps } = Astro.props;
+---
+<ol class="proc" data-block="process">
+  {steps.map((s, i) => (
+    <li>
+      <span class="dot" aria-hidden="true"></span>
+      <p class="step">{en.case.step} {String(i + 1).padStart(2, '0')}</p>
+      <h3>{s.title}</h3>
+      <p class="t">{s.text}</p>
+      <span class="arr" aria-hidden="true">→</span>
+    </li>
+  ))}
+</ol>
+<style>
+  .proc { display: grid; }
+  li { position: relative; padding: 0 0 28px 28px; border-left: var(--rule) solid var(--color-text); }
+  li:last-child { border-left-color: transparent; }
+  .dot { position: absolute; left: -5px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-text); }
+  .arr { display: none; }
+  .step { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-label); color: var(--color-accent-text); }
+  h3 { margin: 8px 0; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); }
+  .t { font-size: var(--fs-16); line-height: var(--lh-secondary); color: var(--color-text-muted); }
+  @media (min-width: 768px) {
+    .proc { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; }
+    li { padding: 20px 0 0; border-left: 0; border-top: var(--rule) solid var(--color-text); }
+    li:last-child { border-top-color: var(--color-text); }
+    .dot { display: none; }
+    .arr { display: block; position: absolute; right: -4px; top: -13px; width: 16px; text-align: center; font-size: var(--fs-16); line-height: 1; background: var(--color-bg); color: var(--color-text); }
+    li:nth-child(3n) .arr, li:last-child .arr { display: none; }
+  }
+</style>

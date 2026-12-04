@@ -9,10 +9,10 @@ const n = en.notFound;
   title="Page not found — Nicole Karolyne Gomes"
   description="The page you tried to open doesn't exist. See Nicole Karolyne Gomes's content design work instead."
 >
-  <section class="nf container">
+  <section class="nf container" data-rewrite>
     <p class="label kicker">{n.kicker}</p>
-    <p class="before"><span class="micro lbl">BEFORE</span> <s>{n.before}</s></p>
-    <h1>{n.h1Pre}<em>{n.h1Mark}</em></h1>
+    <p class="before"><span class="micro lbl">BEFORE</span> <s data-rewrite-before>{n.before}</s></p>
+    <h1>{n.h1Pre}<em data-rewrite-after>{n.h1Mark}</em></h1>
     <p class="text">{n.text}</p>
     <div class="actions">
       <a class="btn btn-primary" href={url('') + '#work'}>{n.seeWork}</a>

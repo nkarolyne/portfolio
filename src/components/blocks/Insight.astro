@@ -1,0 +1,27 @@
+---
+import en from '../../i18n/en.json';
+// 02 Insight: faixa bordô full-bleed (máx. 1 por case). Frase = filho do bloco.
+interface Props { label?: string }
+const { label = en.case.turn } = Astro.props;
+---
+<section class="panel bleed" data-block="insight" aria-label={label}>
+  <div class="container">
+    <div class="in" data-reveal="insight">
+      <p class="label lbl">{label}</p>
+      <div class="phrase"><slot /></div>
+    </div>
+  </div>
+</section>
+<style>
+  .bleed { margin-top: var(--bleed-gap); padding-block: var(--band-pad); }
+  .phrase :global(p) { margin: 0; }
+  .phrase :global(p + p) { margin-top: .5em; }
+  .lbl { color: var(--color-on-accent); margin-bottom: 16px; }
+  .phrase { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-30); line-height: 1.06; letter-spacing: -.03em; overflow-wrap: anywhere; }
+  @media (min-width: 768px) { .phrase { font-size: var(--fs-44); } }
+  @media (min-width: 1024px) {
+    .in { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); align-items: baseline; }
+    .lbl { grid-column: 1 / span 3; margin-bottom: 0; }
+    .phrase { grid-column: 4 / span 8; font-size: var(--fs-64); line-height: 1.04; letter-spacing: var(--ls-64); }
+  }
+</style>

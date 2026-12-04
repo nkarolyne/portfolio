@@ -1,0 +1,84 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import en from '../../i18n/en.json';
+import MetaBar from '../MetaBar.astro';
+import Pic from '../Pic.astro';
+import TranslationCaption from '../TranslationCaption.astro';
+// Abertura do case (DESIGN §7 CaseHero): kicker · H1 · resumo · MetaBar · faixa preta de abertura. Tudo vem do frontmatter.
+// Faixa sem telas: termo-chave (frontmatter `opening.term`) em mono grande + [PLACEHOLDER] visível.
+interface Props { entry: CollectionEntry<'work'> }
+const { entry } = Astro.props;
+const d = entry.data;
+const o = d.opening;
+const kicker = `${en.case.kicker} ${d.number} · ${d.selfInitiated ? en.case.selfLine : (d.client ?? '[TODO-NICOLE: client]').toUpperCase()}`;
+const short = d.title.length <= 30; // título curto cabe em 2 linhas a 120px (≥ 1280); senão 88
+const imgs = o?.images ?? [];
+const realTerm = !!o?.term && !o.term.startsWith('['); // termo real e sem telas = faixa de texto deliberada, sem marcador
+---
+<div class="hero" data-block="case-hero">
+  <div class="container top">
+    <p class="kicker label">{kicker}</p>
+    <h1 class:list={{ short }} data-case-title data-slug={entry.id} style={`view-transition-name: case-${entry.id}`}>{d.title}</h1>
+    {d.summary && (
+      <p class="sum">{d.summary.pre}{d.summary.bold}{d.summary.post}{d.heroResult && <> <b>{d.heroResult}</b></>}</p>
+    )}
+    <MetaBar role={d.role} team={d.team} timeline={d.timeline} tools={d.tools} result={d.result} selfInitiated={d.selfInitiated} />
+  </div>
+  <figure class="band open" data-block="case-opening">
+    <div class="container">
+      {imgs.length ? (
+        <div class="phones">
+          {imgs.map((im, i) => <div class="ph-w" data-n={i}><Pic src={im.src} alt={im.alt} ratio="9 / 19.5" phone eager={i === 0} /></div>)}
+        </div>
+      ) : (
+        <div class="term">
+          <p class="t">{o?.term ?? '[TODO-NICOLE: key term from the title]'}</p>
+          {!realTerm && <p class="ph note">[PLACEHOLDER: opening image]</p>}
+        </div>
+      )}
+      {(o?.caption || o?.captionEn) && <figcaption class="cp"><TranslationCaption caption={o?.caption} en={o?.captionEn} /></figcaption>}
+    </div>
+  </figure>
+</div>
+<style>
+  .top { padding-top: 56px; }
+  .kicker { font-size: var(--fs-12); letter-spacing: var(--ls-micro); margin-bottom: 16px; }
+  h1 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-44); line-height: 1; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .sum { margin-top: 24px; font-size: var(--fs-19); line-height: var(--lh-secondary); color: var(--color-text-muted); max-width: 640px; }
+  .sum b { color: var(--color-text); font-weight: var(--fw-bold); }
+  .open { margin: 48px 0 0; padding-block: 56px; }
+  .phones { display: flex; justify-content: center; align-items: flex-end; gap: 16px; }
+  .ph-w { flex: 0 0 140px; }
+  .ph-w:nth-child(2) { flex-basis: 170px; }
+  .ph-w:nth-child(n+3) { display: none; }
+  .term .t { font-family: var(--font-mono); font-size: var(--fs-30); line-height: 1.15; overflow-wrap: anywhere; }
+  .term .note { margin-top: 24px; padding: 12px 16px; }
+  .cp { margin-top: 24px; }
+  @media (min-width: 768px) {
+    .top { padding-top: 80px; }
+    .kicker { font-size: var(--fs-14); letter-spacing: var(--ls-label); }
+    h1 { font-size: var(--fs-64); letter-spacing: var(--ls-64); }
+    .open { margin-top: 64px; padding-block: 80px; }
+    .phones { gap: 32px; }
+    .ph-w { flex-basis: 200px; }
+    .ph-w:nth-child(2) { flex-basis: 250px; }
+    .ph-w:nth-child(n+3) { display: block; }
+    .term .t { font-size: var(--fs-44); }
+    .cp { margin-top: 32px; }
+  }
+  @media (min-width: 1024px) {
+    .top { padding-top: 112px; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+    .top > :global(*) { grid-column: 1 / -1; }
+    .kicker { margin-bottom: 0; }
+    .top > h1 { grid-column: 1 / span 10; margin-top: 32px; font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); }
+    .top > .sum { grid-column: 1 / span 7; margin-top: 40px; max-width: none; }
+    .open { margin-top: 96px; padding-block: 120px; }
+    .ph-w { flex-basis: 260px; }
+    .ph-w:nth-child(2) { flex-basis: 320px; }
+    .phones { gap: 48px; }
+    .term .t { font-size: var(--fs-64); }
+    .cp { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); margin-top: 40px; }
+    .cp > :global(*) { grid-column: 4 / span 8; }
+  }
+  @media (min-width: 1280px) { h1.short { font-size: var(--fs-120); line-height: var(--lh-120); letter-spacing: var(--ls-120); } }
+</style>

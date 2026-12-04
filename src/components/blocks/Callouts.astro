@@ -1,0 +1,28 @@
+---
+import Pic from '../Pic.astro';
+// 15 Callouts (1–2 por case): tela 4:3 com pinos numerados (x, y em %) + notas. Cada nota começa pelo elemento de UI.
+// Sem `src`: com `described` vira cartão de tela descrita; sem os dois, [PLACEHOLDER]. As notas numeradas ficam sempre.
+interface Props { src?: ImageMetadata | string; alt: string; described?: string; pins: { x: number; y: number; note: string }[] }
+const { src, alt, described, pins } = Astro.props;
+---
+<div class="co" data-block="callouts">
+  <div class="shot">
+    <Pic src={src} alt={alt} described={described} ratio="4 / 3" />
+    {src && pins.map((p, i) => <span class="pin" aria-hidden="true" style={`left:${p.x}%;top:${p.y}%`}>{i + 1}</span>)}
+  </div>
+  <ol class="notes">
+    {pins.map((p, i) => <li><span class="num">{i + 1}</span><span>{p.note}</span></li>)}
+  </ol>
+</div>
+<style>
+  .shot { position: relative; }
+  .pin { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; display: grid; place-items: center; border-radius: 50%; background: var(--color-accent); color: var(--color-on-accent); font-family: var(--font-mono); font-size: var(--fs-14); }
+  .notes { margin-top: 20px; }
+  li { display: flex; gap: 12px; padding: 12px 0; border-top: var(--rule) solid var(--color-rule); font-size: var(--fs-16); line-height: 1.5; }
+  .num { min-width: 20px; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-accent-text); }
+  @media (min-width: 1024px) {
+    .co { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .shot { grid-column: 1 / span 6; }
+    .notes { grid-column: 7 / span 3; margin-top: 0; }
+  }
+</style>

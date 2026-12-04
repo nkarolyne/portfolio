@@ -1,4 +1,125 @@
-# CRITIQUE.md — A9, gate F1 (03/12/2026)
+# CRITIQUE.md — A9
+
+---
+
+# F3 — case 1 (Renner) + revisão do site (04/12/2026)
+
+> **TL;DR**
+> - **Contagem:** 0 CRÍTICO · 6 IMPORTANTE · 9 MENOR.
+> - **Gate F3: passa.** Nenhum fato inventado sem marcador no corpo do case, nenhuma página quebrada (fora o case 03, aceito até a F4), `noindex, nofollow` nas 4 páginas, 1 `h1` por página, foco visível em todas as faixas, estado final correto com JS (Rewrite volta ao HTML original) e sem JS / reduced motion (todo movimento está dentro de `prefers-reduced-motion: no-preference`).
+> - **Corrigir antes de a Nicole preencher:** F3-I1 (meta/OG/JSON-LD afirmam "checked with comprehension tests" sem marcador; a trava do CI não pega), F3-I2 (os `alt` das imagens são instruções sem marcador; se alguém puser o `src` e esquecer o `alt`, "Nicole: tela 1…" vai para o ar), F3-I3 (o marcador da linha EN não diz que a string PT precisa de aspas; sem aspas o `lang="pt-BR"` some).
+> - **Teste do recrutador (case):** passa em 60s depois de preenchido. Kicker, título, resumo com resultado em negrito, ficha de 5 colunas e 8 leads de 30px dão a leitura em diagonal. Risco: no mobile o nome da Nicole não aparece em lugar nenhum do case (F3-I4).
+> - **Fidelidade:** grid (rótulo col. 1–3, tudo a partir de x=406 em 1440), ritmo (96 + fio + 56; 152 até faixa; faixas 120/140/160/120), H1 88px (a 120px o título iria para 3 linhas, então 88 está certo), 2 painéis bordô (Insight + Next case), #6B0F24 nos dois temas (D1), barra escura #E29AA8. Bate com DESIGN §4.2/4.3 e com o canvas.
+
+Escopo: telas renderizadas em http://localhost:4399/portfolio/ (home, case 1, CV, 404), 1440 e 375, claro e escuro; HTML/CSS do `dist`; teclado real (Tab) no case; links internos com curl. Não li handoffs nem relatórios dos agentes.
+
+## O que foi conferido e passou
+- **noindex:** `<meta name="robots" content="noindex, nofollow">` em `/`, `/cv/`, `/work/renner-voice-system/` e `/404.html`. Sem canonical. OK com PLAN §4.5.
+- **Cabeçalhos:** 1 `h1` por página. Case: h1 → h2 (rótulos `0N — NAME`) → h3 (ImageText, passos do Process). Landmarks: `header > nav[aria-label="Case study"]`, `main#main`, skip-link funciona.
+- **Teclado (case, 1440, escuro):** Skip → ← Work → CV → Email → ◐ → Next case → e-mail → LinkedIn → CV. Foco #E29AA8 no cabeçalho escuro, #FAFAF7 no painel bordô; contorno visível. Carrossel do Gallery só fica focável quando rola (mobile), com foco #E29AA8 dentro da faixa.
+- **PT:** `<s>` e `<mark>` do BeforeAfter com `lang="pt-BR"`. `TranslationCaption` põe `lang="pt-BR"` nos trechos entre aspas.
+- **Barra de progresso:** `aria-hidden="true"`, #6B0F24 no claro, #E29AA8 no escuro, escondida sem `scroll()` (D15 ok).
+- **Foco em faixa preta no tema claro (D2):** em 375, tema claro, Tab até o carrossel do Gallery dentro do Inverted: contorno `rgb(226,154,168)` visível (print conferido).
+- **lang no CV e âncoras:** cursos em PT no `/cv/` com `lang="pt-BR"`; `#work` e `#about` existem na home. Cabeçalhos de home, CV e 404 em ordem (h1 → h2 → h3), 1 `h1` cada.
+- **Motion (conferido lendo CSS/HTML do `dist`, não em runtime com reduced motion ou JS desligado):** reveal, subida das seções, View Transition, varredura e menu ficam todos dentro de `@media (prefers-reduced-motion: no-preference)`; nada nasce com `opacity:0` no CSS base. Rewrite: só arma blocos fora da tela, toca 1 vez, volta ao HTML original (conferido no DOM depois da animação).
+- **Sem estouro horizontal** em 375 (scrollWidth = 375).
+- **Ritmo:** nunca 2 full-bleed seguidos; contagem de blocos dentro dos limites (Insight 1, Inverted 1, BeforeAfter 3, Quote 1, Stats 0).
+- **Copy sem marcador (no-ai-slop, detect):** travessão (—) nos rótulos `0N — NAME`, em `Fig. N —` e nos `<title>` não conta como tique de prosa: é separador de rótulo vindo do canvas e do CONTENT. Rótulos do case (`THE TURN`, `Why:`, `Rejected:`, `Next case →`, `GET IN TOUCH`), título e 404 sem padrões de IA. Achados pequenos em F3-M8.
+
+---
+
+## IMPORTANTE
+
+### F3-I1 · Meta description, OG e JSON-LD afirmam um fato sem marcador
+- **Onde:** `/work/renner-voice-system/` → `<meta name="description">`, `og:description`, JSON-LD `CreativeWork.description` (fonte: `metaDescription` em `src/content/work/renner-voice-system.mdx`).
+- **O quê:** "…a shared voice, glossary and controlled vocabulary for Lojas Renner's digital products, **checked with comprehension tests**." No resumo visível o mesmo trecho vem seguido de `[TODO-NICOLE: confirmar que os testes foram deste projeto]`; nos metadados, não. O CV sustenta que ela conduz testes de compreensão na Renner, mas não que foram deste projeto.
+- **Por que importa:** é exatamente o texto que o Google e o LinkedIn mostram. A trava do CI (`/\[(TODO|PLACEHOLDER|00)/`) não pega, porque o meta não tem marcador: se a Nicole disser "os testes foram de outro projeto", a página visível muda e o meta continua afirmando.
+- **Por que não é CRÍTICO:** o fato não é inventado (o CV diz que ela conduz testes de compreensão na Renner) e o texto é o aprovado no CONTENT §5, que já avisa que depende de confirmação. Falta só o marcador. Se o orquestrador ler a regra (a) ao pé da letra (todo fato sem marcador = crítico), este item sobe para CRÍTICO; a correção é de 1 linha.
+- **Correção:** ligar o meta à mesma confirmação. Ou incluir o marcador no `metaDescription` até a resposta (o CI segura a indexação), ou gerar o meta a partir de `summary.pre + bold` para que um único campo mude os dois.
+
+### F3-I2 · `alt` das imagens é instrução para a Nicole, sem marcador
+- **Onde:** `renner-voice-system.mdx` → `ImageText alt`, `ShowcaseA alt`, os 3 `screens[].alt` do Gallery ("Nicole: tela 1 do fluxo final, só tela pública. Sem tela? Mande a string principal em PT.").
+- **O quê:** hoje o `Pic` sem `src` prefixa `[PLACEHOLDER]`, então o CI pega. Mas quando alguém puser o `src`, o `Pic` usa o `alt` cru, sem prefixo.
+- **Por que importa:** basta esquecer de trocar o `alt` para o leitor de tela ler, em português, "Nicole: tela 1 do fluxo final…" num site em inglês, e a trava não avisa. Quebra PLAN §4.5 (alt descreve a tela e cita a string principal).
+- **Correção:** escrever os `alt` como `[TODO-NICOLE: alt em EN — o que a tela mostra + a string principal entre aspas]`. Assim o marcador sobrevive à troca do `src` e o CI segura.
+
+### F3-I3 · O marcador da linha EN não diz que a string PT precisa de aspas
+- **Onde:** `opening.captionEn`, `ShowcaseA en`, `screens[].en`: `[TODO-NICOLE: string em PT = tradução EN]`. Renderizado em `.tc .en`.
+- **O quê:** `TranslationCaption` só põe `lang="pt-BR"` em trechos entre aspas (`ptParts`). O marcador não pede aspas. Se a Nicole mandar `Finalizar compra = Complete purchase`, a string PT sai sem `lang`.
+- **Por que importa:** PLAN §4.5 exige `lang="pt-BR"` em todo trecho PT; o leitor de tela lê "Finalizar compra" com pronúncia inglesa. Ninguém percebe olhando a tela.
+- **Correção:** trocar o marcador por `[TODO-NICOLE: "string em PT" = English (com aspas)]`, como o padrão do CONTENT §6.1. Opcional: o build avisar quando a linha EN tiver `=` sem aspas.
+
+### F3-I4 · No mobile, o case não mostra o nome da Nicole
+- **Onde:** `/work/renner-voice-system/` em 375px → `.ch .name` tem `display:none`; a página de case não tem rodapé.
+- **O quê:** para caber CV + Email (C4), o nome some do cabeçalho mobile. O canvas `CaseMobile` mostra "← Work · Nicole Karolyne". Sem rodapé, a única pista é o e-mail no painel Next case, no fim da página.
+- **Por que importa:** o link do case é o que mais circula (LinkedIn, mensagem de recrutador) e boa parte abre no celular. O recrutador lê um case inteiro sem ver de quem é.
+- **Correção:** manter o nome no mobile e encurtar o resto: "←" sozinho (com `aria-label="Back to work"`) ou mover o ◐ para dentro do Next case. Alternativa: kicker `CASE 01 · LOJAS RENNER · NICOLE KAROLYNE` só no mobile. Registrar em DECISOES como divergência do canvas.
+
+### F3-I5 · "Download CV (PDF)" leva a 404
+- **Onde:** `/cv/` → `a.btn-primary[href="/portfolio/cv.pdf"][download]`.
+- **O quê:** `public/cv.pdf` não existe; o marcador ao lado explica, mas o botão continua ativo.
+- **Por que importa:** link quebrado no staging, e é o botão principal da página que o recrutador mais procura. Não é o 404 aceito do case 03. A meta description do CV também promete "PDF download".
+- **Correção:** só renderizar o botão quando o arquivo existir (checar no build) e, até lá, mostrar o marcador no lugar do botão. Ou o CI falhar se o `href` apontar para arquivo ausente.
+
+### F3-I6 · Três campos para o mesmo resultado, com marcadores diferentes
+- **Onde:** frontmatter do case 1: `result: '[TODO-NICOLE]'`, `resultCaption`, `heroResult`, mais o lead do `07 — IMPACT`. Na tela: ficha "RESULT [TODO-NICOLE]", resumo em negrito, WorkRow da home, lead do Impact.
+- **O quê:** `result` é um marcador vazio (não diz o que mandar) e os outros 3 pedem "o resultado em 1 linha" com palavras diferentes.
+- **Por que importa:** a Nicole vai responder uma vez; quem preencher tende a copiar em 2 lugares e esquecer 1, e o resultado (o que o recrutador lê primeiro) fica divergente entre home, ficha e Impact.
+- **Correção:** marcador `result` explicar o formato ("número ou 2–3 palavras, ex. 4 → 1 termos"); `heroResult` e lead do Impact virem do mesmo campo, ou o marcador dizer "igual a `heroResult`".
+
+---
+
+## MENOR
+
+### F3-M1 · Next case aponta para o case 03 e não segue a regra de "1 case publicado"
+- **Onde:** `.nc a.lnk[href="/portfolio/work/dita-help-documentation/"]`.
+- **O quê:** o 404 está aceito até a F4. Mas CONTENT §2.0 define `case.nextSingle` (`MORE WORK · Back to all work →`) para quando só há 1 case publicado, e §6.1 diz "case 02 ou o próximo publicado". Na home, o case 03 conta como publicado ("02 CASES", `Read case · [00] min`), contra o CONTENT §2.2 ("Coming soon até a confirmação").
+- **Correção:** se a F4 atrasar, usar `nextSingle` no staging; ao publicar o 02, apontar para ele.
+
+### F3-M2 · `aria-label` do Showcase repete o `alt` da imagem
+- **Onde:** `ShowcaseA.astro` → `<section aria-label={alt}>` e `Pic alt={alt}`.
+- **O quê:** o leitor de tela anuncia a região com o texto do alt e depois a imagem com o mesmo texto.
+- **Correção:** tirar o `aria-label` da `section` (é faixa visual, não região de navegação) ou usar um rótulo curto ("Test screen").
+
+### F3-M3 · Sem JS, o contador do carrossel fica vazio
+- **Onde:** Gallery mobile → `p.count[data-count]` vazio no HTML.
+- **O quê:** DESIGN §6.12 / CONTENT `carousel.noJs` pedem texto fixo "{total} examples" sem JS.
+- **Correção:** servir `3 examples` no HTML e o script trocar por "1 / 3".
+
+### F3-M4 · Alvo "CV" no cabeçalho do case tem 17px de largura no mobile
+- **Onde:** `.ch .right a` em 375px (17×48).
+- **O quê:** passa no WCAG 2.5.8 pela exceção de espaçamento, mas fica abaixo do `--touch-min` (48) do próprio DESIGN.
+- **Correção:** `min-width: var(--touch-min)` e texto centralizado.
+
+### F3-M5 · Sem `og:image`
+- **Onde:** todas as páginas.
+- **O quê:** DECISOES cita "imagem OG" no visual definido pelo A2; não há `og:image`. Link de case colado no LinkedIn sai sem imagem.
+- **Correção:** gerar a OG do case (kicker + título) antes da F6; com `noindex` não é urgente.
+
+### F3-M6 · Barra de progresso continua com reduced motion
+- **Onde:** `.rp` (MOTION #10).
+- **O quê:** diverge do PLAN §4 ("tudo desliga"); MOTION registra como pendente com o Jeff. Não é bloqueio (reflete a rolagem da própria pessoa).
+- **Correção:** Jeff decidir e fechar em DECISOES.
+
+### F3-M7 · O marcador do termo da abertura é longo demais para a faixa
+- **Onde:** `.hero .open .term .t` (mono grande, 3 linhas em 1440).
+- **O quê:** o texto final é 1 termo ("controlled vocabulary"), mas o marcador traz instrução e sugestão juntos. Não quebra, só confirma que o layout aguenta 1–3 palavras.
+- **Correção:** nenhuma no código; no marcador, dizer "1 a 3 palavras".
+
+### F3-M8 · Copy sem marcador (no-ai-slop, detect)
+- Título "…**at scale**": "at scale" passa no teste da portabilidade (serve para qualquer case). Trocar por algo concreto quando a Nicole disser o escopo (ex. "for N squads").
+- How I work 05, "AI can draft. I decide what ships, and I check every claim.": frases curtas empilhadas, ritmo de bordão. Já tem `[TODO-NICOLE]`.
+- About, "I care most about the moments when something goes wrong.": fecho que soa como aforismo e serve para qualquer pessoa. Já tem marcador de revisão; trocar por um exemplo concreto (mensagens de erro, fluxo de pagamento).
+- Lembrete (não é para mexer agora): o Insight `[PLACEHOLDER]` é uma antítese clássica ("wasn't X. It was Y."), como o CONTENT M1 já anota. Não pode sobreviver à troca.
+
+### F3-M9 · Página CV tem link "CV →" para ela mesma
+- **Onde:** `/cv/` → painel de contato.
+- **Correção:** esconder o link CV no `ContactPanel` quando a página for `/cv/`.
+
+---
+
+# F1 (03/12/2026)
+
 
 > **TL;DR**
 > - **Contagem:** 4 CRÍTICO · 15 IMPORTANTE · 12 MENOR.

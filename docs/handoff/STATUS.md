@@ -1,6 +1,8 @@
 # STATUS — Portfólio Nicole (v2)
 
-> **TL;DR (03/12/2026):** **F2 no ar (staging, placeholder):** home EN + /cv/ + 404, Lighthouse 100/100/100 (SEO 60 por causa do noindex proposital; 100 no build indexável local). Casos 404 até F3.
+> **TL;DR (04/12/2026):** **F3 no ar (staging, placeholder):** case 1 Renner em `/work/renner-voice-system/` com os 13 pedidos para a Nicole visíveis na página; 16 animações (A4); JSON-LD dos cases (A5). A9: 0 crítico. **Gate F3 = OK Nicole** (conteúdo e sigilo).
+>
+> Anterior (03/12): **F2 no ar (staging, placeholder):** home EN + /cv/ + 404, Lighthouse 100/100/100 (SEO 60 por causa do noindex proposital; 100 no build indexável local). Casos 404 até F3.
 >
 > Anterior: F0 técnica pronta (staging com noindex: https://nkarolyne.github.io/portfolio/). **F1 entregue:** `CONTENT.md` (A1), `DESIGN.md` v2 + `MOTION.md` (A2), crítica A9 com 4 críticos **todos resolvidos**. Hero B escolhido. **Gate F1: OK do Jeff (03/12); Nicole pendente. F2 iniciada por decisão do Jeff com conteúdo placeholder** (`[TODO-NICOLE]` visível, alimentado depois). Gate F0 ainda pendente: material da Nicole (§11).
 
@@ -70,3 +72,17 @@
 - Cargo **Senior** confirmado (CV e LinkedIn sendo atualizados).
 - LinkedIn: `https://www.linkedin.com/in/nicole-karolyne-gomes/?locale=en-US` nos links da tela; JSON-LD sem parâmetro.
 - Cases: tendência 1 e 2 de trabalho, 3 pessoal. **Não decidido: tudo segue placeholder** (selos atuais mantidos).
+
+## F3 Case 1 + movimento (04/12/2026)
+
+| Entrega | Dono | Status |
+|---|---|---|
+| Layout do case, CaseHeader, MetaBar, NextCase, 17 blocos (sem DitaSample), MDX | A3 | Pronto |
+| Corpo do case 1 com `[TODO-NICOLE]` dizendo o que mandar; rótulos UI no CONTENT §2.0 | A1 | Pronto (lista de 13 pedidos em `handoff/A1.md`) |
+| 16 animações do MOTION.md, Rewrite JS 0,75 kB, ~1,7 kB JS total | A4 | Pronto (`handoff/A4.md`) |
+| JSON-LD CreativeWork + BreadcrumbList, og:type article | A5 | Pronto |
+| Crítica | A9 | 0 crítico · 6 importante · 9 menor (`CRITIQUE.md` F3) |
+
+**Conferido pelo O:** build/check 0 erro · noindex 4/4 · paths `/portfolio/` · Lighthouse case mobile+desktop 100/100/100, SEO 60 só `is-crawlable`.
+**Corrigido pelo O após A9:** alts das imagens agora são `[TODO-NICOLE: …]` (F3-I2, CI pega) · case 3 → `status: soon` (some o link 404; Next case vira "Back to all work").
+**Em aberto:** F3-I1 "checked with comprehension tests" nos metadados depende da Nicole confirmar · F3-I4 nome some no mobile do case · F3-I5 cv.pdf · F3-I6 resultado em 3 campos · barra de progresso com reduced motion (DESIGN §11.3) · token requests do A3/A4 para A2 · bug do minificador CSS com `animation-timeline` (ver A4.md, não "limpar").

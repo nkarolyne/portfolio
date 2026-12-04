@@ -38,8 +38,10 @@ const { links } = Astro.props;
   .foot-in { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 20px; font-family: var(--font-mono); font-size: var(--fs-14); }
   .foot-in a { display: inline-flex; align-items: center; min-height: 48px; }
   @media (prefers-reduced-motion: no-preference) {
-    dialog[open] { animation: fade var(--dur-menu) var(--ease-out); }
-    @keyframes fade { from { opacity: 0; } }
+    /* fade abre e fecha; navegador sem `allow-discrete` abre/fecha na hora */
+    dialog { opacity: 0; transition: opacity var(--dur-menu) var(--ease-out), display var(--dur-menu) allow-discrete, overlay var(--dur-menu) allow-discrete; }
+    dialog[open] { opacity: 1; }
+    @starting-style { dialog[open] { opacity: 0; } }
   }
 </style>
 <script>

@@ -1,6 +1,11 @@
 # CONTENT.md — Portfólio Nicole Karolyne Gomes (v2)
 
-> **TL;DR (03/12/2026, A1, F1)**
+> **TL;DR (04/12/2026, A1, F3)**
+> - **Case 1 (F3):** corpo em `src/content/work/renner-voice-system.mdx` = esqueleto completo do §6.1 (seções 1–8). Leads `[PLACEHOLDER]` verbatim; todo fato é `[TODO-NICOLE: o que mandar]`, em PT. Impact = Quote (sem número autorizado; o Problem perdeu o Quote, limite 1). Sem Stats, sem `[00]`. Lista do que a Nicole manda: `handoff/A1.md` › F3.
+> - **Rótulos de UI do case** aprovados e registrados no §2.0. Única troca: aria-label do cabeçalho do case `Case` → `Case study`.
+> - Leads do case 1 ainda são os do canvas (M1: antítese e tríade). Reescrever quando os fatos chegarem.
+
+> **TL;DR anterior (03/12/2026, A1, F1)**
 > - **Pronto para a F2:** textos EN da home (hero B, Selected work, How I work, About, Contact, nav, rodapé, 404), estrutura da página CV, rótulos de contato do case, metas (title ≤ 60, description ≤ 155, conferidos por script) e mapa de palavras-chave.
 > - **Depende da Nicole (`[TODO-NICOLE]`):** todos os resultados, as datas e o cargo sênior, os itens da Microcopy, o conteúdo dos 3 cases, a foto e a lista de ferramentas. Lista de perguntas no fim (seção 9), em ordem de prioridade para a F3.
 > - **Conflitos entre fontes (seção 8):** o PLAN diz "Santander (via Compass.uol)", mas o CV põe o trabalho para a Renner na Compass e o Santander na SX Negócios. Também há textos do canvas sem fonte, e o case 3 tem commits feitos pelo Jeff. Resolvido aqui sem afirmar nada que as fontes não sustentem.
@@ -57,6 +62,15 @@ Fontes usadas: `PLAN.md`, `docs/design/` (canvas, HANDOFF, DECISOES), CV (PDF), 
 | `theme.menu` (texto visível no menu mobile) | ◐ Dark theme / ◐ Light theme |
 | `case.nextSingle` (Next case quando só há 1 case publicado) | MORE WORK · `Back to all work →` |
 | `cv.download` | Download CV (PDF) ↓ (texto único; o DESIGN §8.5 deve usar este) |
+| `case.headerLabel` (aria-label do `<nav>` do cabeçalho do case) | Case study (A3 usava "Case": ambíguo no leitor de tela, que lê "Case, navigation") |
+| `case.turn` (rótulo padrão do Insight) | THE TURN |
+| `case.decision` (rótulo do BeforeAfter) | DECISION {n} → "DECISION 01" |
+| `case.step` (rótulo do Process) | STEP {n} → "STEP 01" |
+| `case.changed` (legenda do Split) | WHAT CHANGED |
+| `case.rejected` (linha do BeforeAfter, depois de `Why:`) | Rejected: |
+| `case.source` (linha do Stats) | Source: |
+| `caption.srEn` (só leitor de tela, antes da tradução) | English translation: |
+| (sem chave: texto do frontmatter `opening.caption`, plural de `caption.screenPt`) | Screens in Portuguese. |
 | `dita.tabs` | Rendered · XML source |
 | `dita.types` | Concept · Task · Reference |
 
@@ -220,6 +234,8 @@ Regras comuns: escaneável em 60s, lido em 4–5 min. Cada seção abre com 1 fr
 **Leads finais (CRITIQUE M1):** sem antítese "não X, mas Y" e sem tríade. Os leads `[PLACEHOLDER]` abaixo vêm do canvas e têm esses tiques; serão reescritos com os fatos da Nicole e revisados com o slop-stopper antes da F3.
 
 ### 6.1 Case 1 — Lojas Renner (Template A) · `/work/renner-voice-system/` · **F3**
+
+**Status do corpo (04/12, F3):** esqueleto publicado em staging, 100% marcadores. Ordem: Prose · Insight · Prose (+ImageText) · Section (+Process) · Prose · ShowcaseA · Section (BeforeAfter ×3) · Inverted (Gallery ×3) · Section (Quote) · Marginalia · Next case. Contagem: Insight 1 · Inverted 1 · BeforeAfter 3 · Quote 1 · Stats 0 · Timeline 0. Passos do Process (`Audit · Test · Govern`) levam `[PLACEHOLDER]` até a Nicole confirmar as etapas. `opening.term`: proposta A1 = `controlled vocabulary`, ainda marcador até aprovação (com termo real e sem telas, o hero vira o fallback sem marcador).
 
 **Status:** trabalho real. O projeto específico ainda não foi escolhido (§11). Os leads do canvas falam de checkout, "4 names for one action" e "customers noticed". São **exemplos do designer**, não fatos: valem como `[PLACEHOLDER]` até a Nicole contar o projeto. O que o CV sustenta: atuação cross tribos; Manuais de Tom e Voz, Glossário e Vocabulários Controlados; condução de testes de compreensão; apoio a testes de usabilidade; trabalho com POs, CX e Marketing; contribuição no Guia de Redação (na fase Compass).
 

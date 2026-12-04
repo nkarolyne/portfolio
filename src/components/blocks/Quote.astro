@@ -1,0 +1,18 @@
+---
+// 09 Quote (máx. 1). Texto = filho (escreva as aspas; termos em PT: <span lang="pt-BR">). `by` = "— Nome · papel".
+interface Props { by: string }
+---
+<div class="qw" data-block="quote">
+  <blockquote>
+    <div class="q"><slot /></div>
+    <footer>{Astro.props.by}</footer>
+  </blockquote>
+</div>
+<style>
+  blockquote { margin: 0; max-width: 100%; }
+  @media (min-width: 1024px) { .qw { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); } blockquote { grid-column: 1 / span 8; } }
+  .q { font-family: var(--font-display); font-weight: var(--fw-regular); font-size: var(--fs-30); line-height: 1.15; letter-spacing: var(--ls-44); overflow-wrap: anywhere; }
+  .q :global(p) { margin: 0; }
+  footer { margin-top: 24px; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
+  @media (min-width: 1024px) { .q { font-size: var(--fs-44); } }
+</style>

@@ -1,7 +1,7 @@
 ---
 number: '03'
 title: In-app help for an expense report flow
-status: published
+status: soon
 selfInitiated: true
 summary:
   pre: 'Task-based help '

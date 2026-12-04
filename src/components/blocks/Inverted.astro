@@ -1,0 +1,6 @@
+---
+// 06 Inverted: faixa preta full-bleed com rótulo + lead + bloco (normalmente Gallery). Sem fio: a faixa substitui.
+import Section from './Section.astro';
+interface Props { label: string; lead: string; id?: string }
+---
+<Section {...Astro.props} variant="band"><slot /></Section>

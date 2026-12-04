@@ -1,0 +1,49 @@
+---
+// Seção do case: fio + rótulo (cols 1–3) + lead (cols 4–11) + corpo (cols 4–12, subgrid de 9). DESIGN §4.2–4.3.
+// Base de Prose, Inverted e de qualquer seção com blocos (BeforeAfter, Stats…). `variant="band"` = faixa preta full-bleed (Inverted).
+interface Props { label: string; lead: string; variant?: 'rule' | 'band'; id?: string }
+const { label, lead, variant = 'rule', id } = Astro.props;
+const band = variant === 'band';
+const sid = id ?? 'sec-' + label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+---
+<section id={sid} aria-labelledby={`${sid}-h`} class:list={['sec', { band }]} data-block={band ? 'inverted' : 'section'}>
+  <div class="container">
+    {!band && <div class="rule" aria-hidden="true"></div>}
+    <div class="in" data-reveal>
+      <h2 class="label" id={`${sid}-h`}>{label}</h2>
+      <p class="lead">{lead}</p>
+      <div class="body"><slot /></div>
+    </div>
+  </div>
+</section>
+<style>
+  .sec { margin-top: var(--sec-gap); }
+  .sec.band { margin-top: var(--bleed-gap); padding-block: var(--band-pad); }
+  .rule { height: var(--rule); background: var(--color-rule); }
+  .in { padding-top: var(--after-rule); }
+  .band .in { padding-top: 0; }
+  h2 { margin-bottom: 16px; text-transform: uppercase; }
+  .lead { font-weight: var(--fw-medium); font-size: var(--fs-22); line-height: var(--lh-lead); letter-spacing: var(--ls-30); color: var(--color-text); }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: var(--space-lead-text); }
+  .body > :global(*) { grid-column: 1 / -1; min-width: 0; }
+  .body > :global(* + *) { margin-top: var(--blk); }
+  .body > :global(p) { font-size: var(--fs-19); line-height: var(--lh-text); color: var(--color-text); }
+  .body > :global(p + p) { margin-top: var(--space-lead-text); }
+  .body > :global(p + :not(p)) { margin-top: var(--txt-blk); }
+  .body > :global(.ba + .ba) { margin-top: 40px; }
+  @media (min-width: 768px) {
+    .lead { font-size: var(--fs-30); }
+    .body { grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .body > :global(p) { max-width: 640px; }
+    .body > :global(.ba + .ba) { margin-top: 40px; }
+  }
+  @media (min-width: 1024px) {
+    .in { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+    h2 { grid-column: 1 / span 3; grid-row: 1; align-self: baseline; margin-bottom: 0; }
+    .lead { grid-column: 4 / span 8; grid-row: 1; align-self: baseline; }
+    .body { grid-column: 4 / -1; grid-row: 2; }
+    .body > :global(p) { grid-column: 1 / span 7; max-width: none; }
+    .body > :global(.ba + .ba) { margin-top: 56px; }
+  }
+  @media (min-width: 1280px) { .body > :global(p) { grid-column: 1 / span 6; } }
+</style>

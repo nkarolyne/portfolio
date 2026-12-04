@@ -4,8 +4,8 @@ import { z } from 'astro/zod';
 
 // Frontmatter dos cases (corpo vem na F3). Texto: docs/CONTENT.md §2.2. Fato sem fonte = marcador.
 const work = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/work' }),
-  schema: z.object({
+  loader: glob({ pattern: '*.{md,mdx}', base: './src/content/work' }),
+  schema: ({ image }) => z.object({
     number: z.string(),
     title: z.string(),
     status: z.enum(['published', 'soon']).default('published'),
@@ -17,6 +17,21 @@ const work = defineCollection({
     role: z.string(),
     // Calculado no build a partir do corpo (F3). Sem corpo = marcador [00] na tela.
     readingMinutes: z.number().optional(),
+    // F3 — página do case (só entradas com corpo MDX geram página). Valor = CONTENT.md ou marcador.
+    client: z.string().optional(), // kicker "CASE 01 · {CLIENT}" quando selfInitiated = false
+    team: z.string().optional(),
+    timeline: z.string().optional(),
+    tools: z.string().optional(),
+    heroResult: z.string().optional(), // resultado em 1 linha, vai em <b> no resumo do hero
+    metaTitle: z.string().optional(),
+    metaDescription: z.string().optional(),
+    // Faixa de abertura: até 3 telas (sem telas = faixa preta com o termo-chave em mono)
+    opening: z.object({
+      term: z.string().optional(),
+      caption: z.string().optional(),
+      captionEn: z.string().optional(),
+      images: z.array(z.object({ src: image(), alt: z.string() })).max(3).optional(),
+    }).optional(),
   }),
 });
 

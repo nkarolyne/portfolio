@@ -1,0 +1,20 @@
+---
+import en from '../i18n/en.json';
+import { ptParts as parts } from '../lib/pt';
+// Legenda de tela em PT (DESIGN §6.16). `caption` = linha 1 ("Fig. N — …. Screen in Portuguese."); `en` = linha 2 (tradução).
+// Trechos entre aspas (“…” ou "…") são as strings PT: saem em <span lang="pt-BR">.
+interface Props { caption?: string; en?: string }
+const { caption, en: tr } = Astro.props;
+---
+<div class="tc">
+  {caption && <p class="cap">{parts(caption).map((p) => (p.pt ? <span lang="pt-BR">{p.text}</span> : p.text))}</p>}
+  {tr && (
+    <p class="en"><span class="lbl" aria-hidden="true">{en.caption.en}</span><span class="sr-only">{en.caption.srEn}</span>{parts(tr).map((p) => (p.pt ? <span lang="pt-BR">{p.text}</span> : p.text))}</p>
+  )}
+</div>
+<style>
+  .cap { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
+  .en { margin-top: 8px; font-size: var(--fs-14); line-height: var(--lh-caption); color: var(--color-text-muted); }
+  .cap:first-child:last-child, .en:first-child { margin-top: 0; }
+  .lbl { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); margin-right: 8px; }
+</style>

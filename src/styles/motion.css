@@ -1,0 +1,35 @@
+/* Movimento (A4, MOTION.md). Regra única: o HTML servido já é o estado final.
+   O estado inicial só existe no `from` do @keyframes (fill both) dentro de `no-preference` (+ @supports).
+   Sem JS ou com reduce: tudo pronto, nada se move. Só transform/opacity/translate (CLS ~0). */
+
+/* Aliases locais até o A2 criar os tokens (ver docs/handoff/A4.md › Pedidos de token). */
+:root {
+  --dur-h1: 300ms; --dur-underline: 200ms; --delay-underline: 300ms; /* hero: 300 + 200 = 500ms < 600ms */
+  --dur-vt: 300ms;                                                   /* View Transition (proposta A2) */
+  --range-rise: 160px; --range-stagger: 40px;                        /* faixa de rolagem da subida e do stagger */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* #8 View Transition home <-> case. Navegador sem suporte: navegação normal. */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--dur-vt); animation-timing-function: var(--ease-out); }
+  /* #11 troca de tema: cross-fade da raiz (classe posta pelo ThemeToggle durante a transição) */
+  :root.vt-theme::view-transition-group(*), :root.vt-theme::view-transition-old(*), :root.vt-theme::view-transition-new(*) { animation-duration: var(--dur-theme); }
+
+  /* #9 Rewrite: o JS só arma blocos fora da tela. Risco = linha de 1px (--rule) a meia altura, 0 -> 100%. */
+  s[data-armed] { text-decoration: none; background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 var(--rule); }
+  s[data-armed][data-on] { background-size: 100% var(--rule); transition: background-size var(--dur-strike) linear; }
+  [data-rewrite-after] > [aria-hidden] > :last-child { visibility: hidden; } /* ainda não digitado: ocupa espaço, não aparece */
+  [data-rewrite-after][data-typing] { background-color: transparent; }
+  mark[data-rewrite-after] { transition: background-color var(--dur-fade); }
+
+  /* #3 #5 subida das seções e da frase do Insight: faixa de rolagem, não tempo */
+  @supports (animation-timeline: view()) {
+    /* timeline em regra separada (:is): o minificador (lightningcss) funde `animation-timeline` no shorthand `animation`, que o Chrome ainda não aceita */
+    [data-reveal] { animation: rise linear both; }
+    :is([data-reveal]) { animation-timeline: view(); animation-range: entry 0% entry var(--range-rise); }
+    /* #4 gallery: tela n começa (n) x 40px mais tarde (= 80ms da nota m5) */
+    [data-reveal="stagger"] { animation-range: entry calc(var(--i, 0) * var(--range-stagger)) entry calc(var(--range-rise) + var(--i, 0) * var(--range-stagger)); }
+    @keyframes rise { from { opacity: 0; translate: 0 var(--rise); } }
+  }
+}

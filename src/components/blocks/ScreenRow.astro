@@ -1,0 +1,88 @@
+---
+import Pic from '../Pic.astro';
+import TranslationCaption from '../TranslationCaption.astro';
+import type { Screen } from '../../lib/types';
+// Fileira de telas de celular: base de Gallery (colunas iguais, 9:16) e ShowcaseB (celulares fixos, 9:19.5).
+// Mobile: carrossel nativo (scroll-snap) + contador "n / total" (só com JS). Sem imagem em nenhuma tela e com `string` em todas:
+// vira lista numerada de strings reais (DESIGN §7 "Sem imagem"): estado final legítimo, sem marcador.
+interface Props { items: Screen[]; variant: 'gallery' | 'phones'; label: string }
+const { items, variant, label } = Astro.props;
+const phones = variant === 'phones';
+const list = items.every((s) => !s.src && s.string);
+const nn = (i: number) => String(i + 1).padStart(2, '0');
+---
+{list ? (
+  <div class="flow" data-block="screens-text">
+    <ol>
+      {items.map((s, i) => (
+        <li><span class="n">{nn(i)}{s.label ? ` · ${s.label}` : ''}</span><span class="str" lang="pt-BR">{s.string}</span>{s.en && <TranslationCaption en={s.en} />}</li>
+      ))}
+    </ol>
+  </div>
+) : (
+  <div class:list={['sr', variant]} data-screens>
+    <div class="scroll" role="region" aria-label={label} data-carousel>
+    <ul class="row" style={`--n:${items.length}`}>
+      {items.map((s, i) => (
+        <li data-reveal="stagger" style={`--i:${i}`}>
+          <figure>
+            <Pic src={s.src} alt={s.alt} ratio={phones ? '9 / 19.5' : '9 / 16'} phone={phones} />
+            {(s.label || s.en) && (
+              <figcaption><span class="cap">{s.label ? `${nn(i)} · ${s.label}` : ''}</span>{s.en && <TranslationCaption en={s.en} />}</figcaption>
+            )}
+          </figure>
+        </li>
+      ))}
+    </ul>
+    </div>
+    <p class="count" data-count data-total={items.length} aria-hidden="true"></p>
+  </div>
+)}
+<style>
+  .scroll { position: relative; overflow-x: auto; scroll-snap-type: x mandatory; margin-right: calc(var(--m) * -1); padding-right: var(--m); scrollbar-width: none; }
+  .scroll::-webkit-scrollbar { display: none; }
+  .row { display: flex; gap: 12px; }
+  @media (prefers-reduced-motion: no-preference) { .scroll { scroll-behavior: smooth; } }
+  li { flex: 0 0 220px; scroll-snap-align: start; }
+  figcaption { margin-top: 12px; }
+  .cap { display: block; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); margin-bottom: 8px; }
+  .cap:empty { display: none; }
+  .count { display: none; margin-top: 16px; font-family: var(--font-mono); font-size: var(--fs-14); color: var(--color-text-muted); }
+  :global(.js) .count { display: block; }
+  /* lista de strings */
+  .flow ol { display: grid; gap: 24px; }
+  .flow li { display: block; border-top: var(--rule) solid var(--color-rule); padding-top: 16px; }
+  .n { display: block; font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); margin-bottom: 8px; }
+  .str { display: block; font-family: var(--font-mono); font-size: var(--fs-16); line-height: 1.5; }
+  @media (min-width: 768px) {
+    .scroll { overflow: visible; margin-right: 0; padding-right: 0; }
+    .row { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; }
+    li { flex: initial; }
+    .count { display: none !important; }
+    .phones .row { display: flex; justify-content: center; align-items: flex-start; gap: 32px; }
+    .phones li { flex: 0 0 220px; }
+  }
+  @media (min-width: 1024px) {
+    .row { gap: var(--gutter); }
+    .phones .row { gap: 56px; }
+    .phones li { flex: 0 0 280px; }
+  }
+  @media (max-width: 767px) { .phones .row { justify-content: flex-start; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-screens]').forEach((root) => {
+    const row = root.querySelector<HTMLElement>('[data-carousel]')!, count = root.querySelector<HTMLElement>('[data-count]')!;
+    const items = [...row.querySelector('ul')!.children] as HTMLElement[], total = items.length;
+    const update = () => {
+      const over = row.scrollWidth > row.clientWidth + 1;
+      row.tabIndex = over ? 0 : -1; // só é parada de teclado quando rola
+      const step = items[1] ? items[1].offsetLeft - items[0].offsetLeft : 1;
+      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+      const n = atEnd ? total : Math.min(total, Math.round(row.scrollLeft / step) + 1);
+      count.textContent = `${n} / ${total}`; // sem "swipe": nada depende de gesto
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(row);
+    update();
+  });
+</script>

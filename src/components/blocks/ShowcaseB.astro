@@ -1,0 +1,20 @@
+---
+import ScreenRow from './ScreenRow.astro';
+import TranslationCaption from '../TranslationCaption.astro';
+import type { Screen } from '../../lib/types';
+// 11 Showcase B: faixa preta, 2–3 celulares lado a lado (9:19.5), legenda comum (cols 4–11). Mobile: carrossel.
+interface Props { screens: Screen[]; label: string; caption?: string; en?: string }
+const { screens, label, caption, en } = Astro.props;
+---
+<section class="band show" data-block="showcase-b" aria-label={label}>
+  <div class="container" data-reveal>
+    <ScreenRow items={screens} variant="phones" label={label} />
+    {(caption || en) && <div class="cp"><TranslationCaption caption={caption} en={en} /></div>}
+  </div>
+</section>
+<style>
+  .show { margin-top: var(--bleed-gap); padding-block: var(--show-pad); }
+  .cp { margin-top: 20px; }
+  @media (min-width: 768px) { .cp { margin-top: 32px; } }
+  @media (min-width: 1024px) { .cp { margin-top: 40px; padding-left: calc((100% + var(--gutter)) / 12 * 3); max-width: calc((100% + var(--gutter)) / 12 * 11 ); } }
+</style>

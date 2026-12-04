@@ -1,0 +1,6 @@
+---
+// 01 Prose: rótulo + lead + parágrafos (filhos). Aceita outros blocos depois do texto (Quote, ImageText, Process…).
+import Section from './Section.astro';
+interface Props { label: string; lead: string; id?: string }
+---
+<Section {...Astro.props}><slot /></Section>

@@ -1,0 +1,68 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import en from '../i18n/en.json';
+import { url } from '../lib/url';
+// DESIGN §6.15 + C4. `next` = próximo case publicado (mesma regra do WorkList: status "published"); sem outro = "MORE WORK / Back to all work →".
+// O link do case e a linha de contato são irmãos (sem <a> dentro de <a>). Sem view-transition-name.
+interface Props { next?: CollectionEntry<'work'> }
+const { next } = Astro.props;
+const c = en.contact;
+---
+<section class="panel nc" data-block="next-case" aria-labelledby="nc-label">
+  <div class="container">
+    <a class="lnk" href={next ? url(`work/${next.id}/`) : url('') + '#work'}>
+      <span class="lbl label" id="nc-label">{next ? <>{en.case.next} <span class="arr" aria-hidden="true">→</span></> : en.case.moreWork}</span>
+      <span class="main">
+        {next?.data.selfInitiated && <span class="tag" data-self>{en.case.selfLine}</span>}
+        <span class="ttl">
+          {next && <span class="num" aria-hidden="true">{next.data.number}</span>}
+          <span>{next ? next.data.title : en.case.allWork}</span>
+        </span>
+      </span>
+    </a>
+    <div class="row">
+      <p class="cl">{en.case.contactLabel}</p>
+      <ul aria-label={en.case.contactRow}>
+        <li><a href={`mailto:${c.email}`}>{c.email}</a></li>
+        <li><a href={c.linkedin}>{c.linkedinText}</a></li>
+        <li><a href={url('cv/')}>{c.cvText}</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .nc { margin-top: var(--bleed-gap); padding-block: 72px; }
+  .lnk { display: block; color: var(--color-on-accent); }
+  .lbl { display: block; margin-bottom: 16px; color: var(--color-on-accent); text-transform: uppercase; }
+  .main { display: block; }
+  .arr { display: inline-block; }
+  .tag { margin-bottom: 12px; border-color: var(--color-rule-on-accent); color: var(--color-on-accent); }
+  .ttl { display: block; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-44); line-height: var(--lh-64); letter-spacing: var(--ls-44); overflow-wrap: anywhere; }
+  .num { margin-right: 16px; opacity: var(--opacity-next-num); }
+  .row { margin-top: 32px; padding-top: 16px; border-top: var(--rule) solid var(--color-rule-on-accent); font-family: var(--font-mono); }
+  .cl { font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-on-accent-muted); margin-bottom: 8px; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: var(--fs-14); }
+  li a { display: inline-flex; align-items: center; min-height: 48px; color: var(--color-on-accent); text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 6px; overflow-wrap: anywhere; }
+  .lnk:focus-visible, li a:focus-visible { outline-offset: var(--focus-offset); }
+  @media (hover: hover) {
+    li a:hover { text-decoration: none; }
+    .lnk:hover .arr { transform: translateX(var(--arrow-shift)); }
+  }
+  @media (prefers-reduced-motion: no-preference) { .arr { transition: transform var(--dur-hover) var(--ease-out); } }
+  @media (min-width: 768px) {
+    .nc { padding-block: 96px; }
+    .ttl { font-size: var(--fs-64); line-height: var(--lh-64); letter-spacing: var(--ls-64); }
+    .row { margin-top: 48px; padding-top: 20px; }
+    ul { gap: 0 32px; }
+  }
+  @media (min-width: 1024px) {
+    .nc { padding-block: 120px; }
+    .lnk { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+    .lbl { grid-column: 1 / span 3; align-self: baseline; margin-bottom: 0; }
+    .main { grid-column: 4 / -1; display: block; }
+    .ttl { font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); }
+    .row { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); margin-top: 56px; padding-top: 24px; align-items: baseline; }
+    .cl { grid-column: 1 / span 3; margin-bottom: 0; }
+    ul { grid-column: 4 / -1; gap: 0 40px; }
+  }
+</style>

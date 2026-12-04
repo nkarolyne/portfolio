@@ -1,0 +1,12 @@
+---
+import Pic from '../Pic.astro';
+import TranslationCaption from '../TranslationCaption.astro';
+// 03 FullImage: 16:9 + legenda. Sem `src`: com `described` vira cartão de tela descrita; sem os dois, [PLACEHOLDER].
+interface Props { src?: ImageMetadata | string; alt: string; described?: string; caption?: string; en?: string }
+const { src, alt, described, caption, en } = Astro.props;
+---
+<figure data-block="full-image">
+  <Pic src={src} alt={alt} described={described} ratio="16 / 9" />
+  {(caption || en) && <figcaption><TranslationCaption caption={caption} en={en} /></figcaption>}
+</figure>
+<style>figcaption { margin-top: 12px; }</style>

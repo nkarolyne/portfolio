@@ -1,0 +1,21 @@
+---
+import en from '../../i18n/en.json';
+// 08 Stats (máx. 1 por case; até 3 números; linha de fonte obrigatória; sem contador animado).
+interface Props { items: { value: string; label: string }[]; source?: string }
+const { items, source = '[TODO-NICOLE: source]' } = Astro.props;
+---
+<div class="stats" data-block="stats">
+  <ul class="row" style={`--n:${Math.min(items.length, 3)}`}>
+    {items.slice(0, 3).map((s) => <li class="s"><span class="v">{s.value}</span><span class="l">{s.label}</span></li>)}
+  </ul>
+  <p class="src">{en.case.source} {source}</p>
+</div>
+<style>
+  .row { display: grid; gap: 24px; }
+  .s { border-top: 2px solid var(--color-text); padding-top: 16px; }
+  .v { display: block; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-64); line-height: var(--lh-64); letter-spacing: var(--ls-64); overflow-wrap: anywhere; }
+  .l { display: block; margin-top: 8px; font-size: var(--fs-16); color: var(--color-text-muted); }
+  .src { margin-top: 12px; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
+  @media (min-width: 768px) { .row { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .src { margin-top: 16px; } }
+  @media (min-width: 1024px) { .v { font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); } }
+</style>

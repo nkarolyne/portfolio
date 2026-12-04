@@ -36,10 +36,10 @@ const view = tabbed ? groups : [{ id: 'all', label: '', items }];
                   {d.mock.kind === 'toast' && <span class="toast"><span>{d.mock.text}</span><span class="act">{d.mock.label}</span></span>}
                   {d.mock.kind === 'chat' && <><span class="bubble user">{d.mock.text}</span><span class="bubble bot">{d.mock.label}</span></>}
                 </div>
-                <div class="txt">
+                <div class="txt" data-rewrite>
                   {d.source === 'exercise' && <span class="tag">{m.exercise}</span>}
-                  <p class="before"><span class="micro lbl">{m.before}</span><s lang={pt}>{d.before}</s>{d.beforeEn && <span class="en">{d.beforeEn}</span>}</p>
-                  <p class="after"><span class="micro lbl">{m.after}</span><mark lang={pt}>{d.after}</mark>{d.afterEn && <span class="en">{d.afterEn}</span>}</p>
+                  <p class="before"><span class="micro lbl">{m.before}</span><s lang={pt} data-rewrite-before>{d.before}</s>{d.beforeEn && <span class="en">{d.beforeEn}</span>}</p>
+                  <p class="after"><span class="micro lbl">{m.after}</span><mark lang={pt} data-rewrite-after>{d.after}</mark>{d.afterEn && <span class="en">{d.afterEn}</span>}</p>
                   <p class="why"><b>{m.why}</b> {d.why}</p>
                 </div>
               </div>
@@ -62,6 +62,11 @@ const view = tabbed ? groups : [{ id: 'all', label: '', items }];
   @media (hover: hover) { .tab:hover:not([aria-selected="true"]) { border-color: var(--color-text); } }
   :global(.js) [data-tabbed] .gname { display: none; }
   :global(.js) [data-tabbed] .group:not([data-active]) { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .cards { scroll-behavior: smooth; }
+    :global(.js) [data-tabbed] .group[data-active] { animation: tab-in var(--dur-fade) var(--ease-out); }
+    @keyframes tab-in { from { opacity: 0; } }
+  }
   .gname { margin-top: 40px; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); }
 
   .cards { display: flex; gap: 12px; margin: 24px calc(-1 * var(--m)) 0; padding-inline: var(--m); scroll-padding-inline: var(--m); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }

@@ -5,7 +5,7 @@ const c = en.contact;
 ---
 <section class="hero container">
   <p class="label kicker">{en.hero.eyebrow}</p>
-  <h1>{en.hero.before}<em>{en.hero.mark}</em></h1>
+  <h1><span class="rise">{en.hero.before}<em>{en.hero.mark}</em></span></h1>
   <div class="grid below">
     <div class="copy">
       <p class="sub">{en.hero.sub}</p>
@@ -23,8 +23,17 @@ const c = en.contact;
   .hero { --pt: var(--space-after-rule); --pb: var(--space-band-mobile); padding-block: var(--pt) var(--pb); }
   .kicker { font-size: var(--fs-12); letter-spacing: var(--ls-micro); margin-bottom: 24px; }
   h1 { font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-44); line-height: var(--lh-64); letter-spacing: var(--ls-64); max-width: 1200px; }
-  em { text-decoration: underline; text-decoration-color: var(--color-accent-text); text-decoration-thickness: 4px; text-underline-offset: 7px; }
+  em { --th: 4px; --off: 7px; text-decoration: underline; text-decoration-color: var(--color-accent-text); text-decoration-thickness: var(--th); text-underline-offset: var(--off); }
   [data-theme="dark"] em { color: var(--color-accent-text); }
+  /* #1 #2 reveal: H1 sobe de dentro de uma máscara (translate, não opacity: é o LCP); grifo se desenha depois. Total 500ms. */
+  @media (prefers-reduced-motion: no-preference) {
+    h1 { overflow: clip; padding-block: .15em; margin-block: -.15em; }
+    .rise { display: block; animation: up var(--dur-h1) var(--ease-out) both; }
+    @keyframes up { from { translate: 0 100%; } }
+    /* grifo = fundo com a mesma espessura/offset do text-decoration (descent da Bricolage = .27em); 0 -> 100% da esquerda */
+    em { text-decoration: none; background: linear-gradient(var(--color-accent-text), var(--color-accent-text)) no-repeat 0 calc(100% - (.27em - var(--off) - var(--th))) / 100% var(--th); animation: draw var(--dur-underline) var(--ease-out) var(--delay-underline) both; }
+    @keyframes draw { from { background-size: 0 var(--th); } }
+  }
   .below { display: block; margin-top: 32px; }
   .sub { font-size: var(--fs-16); line-height: var(--lh-text); max-width: 600px; }
   .proof { margin-top: 20px; font-family: var(--font-mono); font-size: var(--fs-12); color: var(--color-text-muted); }
@@ -35,7 +44,7 @@ const c = en.contact;
     .hero { --pt: var(--space-section-tablet); --pb: var(--space-home-section-tablet); }
     .kicker { font-size: var(--fs-14); letter-spacing: var(--ls-label); margin-bottom: 24px; }
     h1 { font-size: var(--fs-64); }
-    em { text-decoration-thickness: 5px; text-underline-offset: 9px; }
+    em { --th: 5px; --off: 9px; }
     .below { margin-top: 56px; }
     .sub { font-size: var(--fs-19); line-height: var(--lh-secondary); }
     .proof { font-size: var(--fs-14); margin-top: 20px; }
@@ -47,7 +56,7 @@ const c = en.contact;
     .hero { --pt: var(--space-home-section-tablet); --pb: var(--space-home-section); }
     .kicker { margin-bottom: 40px; }
     h1 { font-size: var(--fs-88); line-height: var(--lh-88); letter-spacing: var(--ls-88); }
-    em { text-decoration-thickness: 8px; text-underline-offset: 14px; }
+    em { --th: 8px; --off: 14px; }
     .below { display: grid; margin-top: 72px; }
     .copy { grid-column: 1 / span 6; }
     .proof { margin-top: 24px; }

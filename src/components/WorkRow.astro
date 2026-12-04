@@ -3,13 +3,14 @@ import type { CollectionEntry } from 'astro:content';
 import en from '../i18n/en.json';
 import { url } from '../lib/url';
 import CaseThumb from './CaseThumb.astro';
+import { readingMinutes } from '../lib/reading';
 interface Props { entry: CollectionEntry<'work'> }
 const { entry } = Astro.props;
 const d = entry.data;
 const soon = d.status === 'soon';
 const n = d.number;
 const ids = { title: `row-${n}-title`, badge: `row-${n}-badge`, sum: `row-${n}-sum`, res: `row-${n}-res` };
-const min = d.readingMinutes ?? '[00]'; // [00] = marcador de número sem valor (calculado no build quando houver corpo)
+const min = readingMinutes(entry) ?? d.readingMinutes ?? '[00]'; // calculado do corpo MDX (230 wpm); sem corpo = marcador [00]
 const Tag = soon ? 'div' : 'a';
 const linkProps = soon ? {} : {
   href: url(`work/${entry.id}/`),
@@ -22,7 +23,7 @@ const linkProps = soon ? {} : {
     <span class="num" aria-hidden="true">{n}</span>
     <div class="body">
       {d.selfInitiated && <span class="tag" id={ids.badge}>{en.work.badge}</span>}
-      <h3 id={ids.title}>{d.title}</h3>
+      <h3 id={ids.title} style={soon ? undefined : `view-transition-name: case-${entry.id}`}>{d.title}</h3>
       {d.summary && <p class="sum" id={ids.sum}>{d.summary.pre}<b>{d.summary.bold}</b>{d.summary.post}</p>}
       {!soon && d.result && (
         <div class="result" id={ids.res}><span class="big">{d.result}</span><span class="cap">{d.resultCaption}</span></div>

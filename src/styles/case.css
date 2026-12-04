@@ -1,0 +1,32 @@
+/* Só nas páginas de case (importado por layouts/Case.astro). Ritmo: DESIGN §4.3. Valores: tokens + px do DESIGN sem token. */
+
+/* faixa escura / "ilha escura" (§5.6): remapeia as variáveis, então qualquer bloco dentro fica certo nos 2 temas */
+.band {
+  background: var(--color-band); color: var(--color-on-band);
+  --color-text: var(--color-on-band); --color-text-muted: var(--color-on-band-muted);
+  --color-accent-text: var(--color-accent-on-band); --color-mark: var(--color-mark-on-band);
+  --color-rule: var(--color-rule-on-band); --focus-color: var(--color-accent-on-band);
+  --color-placeholder: var(--color-screen);
+}
+
+/* medidas por largura (mobile -> tablet -> desktop); os blocos só leem estas variáveis */
+:root {
+  --sec-gap: var(--space-section-mobile);   /* antes do fio de seção */
+  --bleed-gap: var(--space-section-mobile); /* conteúdo -> faixa full-bleed */
+  --after-rule: var(--space-after-rule-sm); /* depois do fio */
+  --band-pad: var(--space-band-mobile);     /* Insight, Inverted */
+  --show-pad: 56px;                         /* Showcase */
+  --blk: 40px;                              /* bloco -> bloco */
+  --txt-blk: 40px;                          /* texto -> bloco */
+}
+@media (min-width: 768px) {
+  :root { --sec-gap: var(--space-section-tablet); --bleed-gap: var(--space-section-tablet); --band-pad: var(--space-band-tablet); --show-pad: 96px; --blk: 56px; }
+}
+@media (min-width: 1024px) {
+  :root { --sec-gap: var(--space-block-block); --bleed-gap: var(--space-section); --after-rule: var(--space-after-rule); --band-pad: var(--space-band); --show-pad: 160px; --blk: var(--space-block-block); --txt-blk: var(--space-text-block); }
+}
+
+
+/* link dentro do texto do case (DESIGN §5.1): MDX renderiza <a> sem escopo de componente */
+.case p a, .case blockquote a { text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 3px; }
+@media (hover: hover) { .case p a:hover, .case blockquote a:hover { color: var(--color-accent-text); } }

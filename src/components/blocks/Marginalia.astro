@@ -1,0 +1,27 @@
+---
+import Section from './Section.astro';
+// 17 Marginalia (conta como Prose: nunca ao lado de outra Prose). Seção com rótulo + lead; cada item = parágrafo com <sup> + nota.
+// A nota vem logo depois do parágrafo no DOM; o <sup> é texto simples.
+interface Props { label: string; lead: string; id?: string; items: { text: string; note: string }[] }
+const { items, ...rest } = Astro.props;
+---
+<Section {...rest}>
+  {items.map((it, i) => (
+    <div class="m" data-block="marginalia">
+      <p class="p">{it.text}<sup>{i + 1}</sup></p>
+      <aside class="n"><span class="num">{i + 1} · </span>{it.note}</aside>
+    </div>
+  ))}
+</Section>
+<style>
+  .m + .m { margin-top: 0; }
+  .p { font-size: var(--fs-19); line-height: var(--lh-text); margin-bottom: 12px; }
+  sup { color: var(--color-accent-text); margin-left: 2px; }
+  .n { margin-bottom: 24px; padding-left: 12px; border-left: var(--rule) solid var(--color-accent-text); font-family: var(--font-mono); font-size: var(--fs-14); line-height: 1.5; color: var(--color-text-muted); overflow-wrap: anywhere; }
+  @media (min-width: 768px) { .p { max-width: 640px; } }
+  @media (min-width: 1024px) {
+    .m { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); }
+    .p { grid-column: 1 / span 6; max-width: none; margin-bottom: 24px; }
+    .n { grid-column: 7 / span 3; grid-row: 1; margin: 4px 0 24px; align-self: start; }
+  }
+</style>

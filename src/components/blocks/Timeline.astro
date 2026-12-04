@@ -1,0 +1,29 @@
+---
+// 14 Timeline (máx. 1). Data nas cols 4–5, evento nas 6–11; mobile 1 coluna. `datetime` opcional (data real → <time>).
+interface Props { items: { date: string; title: string; text: string; datetime?: string }[] }
+const { items } = Astro.props;
+---
+<ol class="tl" data-block="timeline">
+  {items.map((it) => (
+    <li>
+      <p class="date">{it.datetime ? <time datetime={it.datetime}>{it.date}</time> : it.date}</p>
+      <div class="ev"><h3>{it.title}</h3><p class="t">{it.text}</p></div>
+    </li>
+  ))}
+</ol>
+<style>
+  li { position: relative; padding: 0 0 28px 24px; border-left: var(--rule) solid var(--color-text); }
+  li:last-child { border-left-color: transparent; }
+  li::before { content: ''; position: absolute; left: -5px; top: 5px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-text); }
+  .date { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: .08em; color: var(--color-text-muted); }
+  h3 { margin-bottom: 6px; font-family: var(--font-display); font-weight: var(--fw-semibold); font-size: var(--fs-22); line-height: var(--lh-22); }
+  .t { font-size: var(--fs-16); line-height: var(--lh-secondary); color: var(--color-text-muted); }
+  @media (min-width: 768px) {
+    li { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); column-gap: var(--gutter); padding: 0; border-left: 0; }
+    li::before { display: none; }
+    .date { grid-column: 1 / span 2; padding-top: 2px; font-size: var(--fs-14); }
+    .ev { grid-column: 3 / span 6; position: relative; padding: 0 0 40px 28px; border-left: var(--rule) solid var(--color-text); }
+    li:last-child .ev { border-left-color: transparent; }
+    .ev::before { content: ''; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-accent-text); }
+  }
+</style>

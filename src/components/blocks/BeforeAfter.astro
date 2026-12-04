@@ -1,0 +1,45 @@
+---
+import en from '../../i18n/en.json';
+import TranslationCaption from '../TranslationCaption.astro';
+import { ptParts } from '../../lib/pt';
+// 07 BeforeAfter (3–5 por case). Estado final do Rewrite já no HTML: "antes" riscado, "depois" grifado.
+// Hook p/ A4: [data-rewrite] (raiz) > [data-rewrite-before] (<s>) e [data-rewrite-after] (<mark>) — igual na Microcopy e na 404.
+// `before`/`after` são strings da tela (PT por padrão); `beforeEn`/`afterEn` = tradução. `why`/`rejected` = texto curto.
+interface Props { n: string; before: string; after: string; beforeEn?: string; afterEn?: string; why: string; rejected: string; lang?: string }
+const { n, before, after, beforeEn, afterEn, why, rejected, lang = 'pt-BR' } = Astro.props;
+---
+<figure class="ba" data-block="before-after" data-rewrite>
+  <p class="dec">{en.case.decision} {n}</p>
+  <div class="pair">
+    <div class="side before">
+      <p class="micro lbl">{en.microcopy.before}</p>
+      <p class="str"><s lang={lang} data-rewrite-before>{before}</s></p>
+      {beforeEn && <TranslationCaption en={beforeEn} />}
+    </div>
+    <div class="side after">
+      <p class="micro lbl">{en.microcopy.after}</p>
+      <p class="str"><mark lang={lang} data-rewrite-after>{after}</mark></p>
+      {afterEn && <TranslationCaption en={afterEn} />}
+    </div>
+  </div>
+  <figcaption>
+    <p class="why"><b>{en.microcopy.why}</b> {ptParts(why).map((p) => (p.pt ? <span lang="pt-BR">{p.text}</span> : p.text))}</p>
+    <p class="rej"><b>{en.case.rejected}</b> {ptParts(rejected).map((p) => (p.pt ? <span lang="pt-BR">{p.text}</span> : p.text))}</p>
+  </figcaption>
+</figure>
+<style>
+  .ba { border-top: var(--rule) solid var(--color-text); padding-top: 20px; }
+  .dec { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-label); color: var(--color-accent-text); margin-bottom: 20px; }
+  .pair { display: grid; gap: 24px; font-family: var(--font-mono); font-size: var(--fs-16); line-height: 1.5; }
+  .lbl { color: var(--color-text-muted); margin-bottom: 8px; }
+  .before .str { color: var(--color-text-muted); }
+  .str { overflow-wrap: anywhere; }
+  figcaption { margin-top: 24px; display: grid; gap: 12px; font-size: var(--fs-16); line-height: var(--lh-secondary); }
+  .rej { color: var(--color-text-muted); }
+  .why b, .rej b { color: var(--color-text); font-weight: var(--fw-bold); }
+  @media (min-width: 768px) {
+    .pair, figcaption { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--gutter); }
+    .before, .why { grid-column: 1 / span 4; }
+    .after, .rej { grid-column: 5 / span 5; }
+  }
+</style>

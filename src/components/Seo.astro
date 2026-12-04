@@ -1,4 +1,5 @@
 ---
+import { getEntry } from 'astro:content';
 // A5: head SEO. Staging = noindex em tudo, sem canonical/og:url. F6 liga PUBLIC_INDEXABLE=true.
 interface Props { title: string; description: string; schema?: object[] }
 const { title, description, schema = [] } = Astro.props;
@@ -9,8 +10,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const isHome = Astro.url.pathname.replace(/\/$/, '') === base;
 
 // Só fatos do CONTENT.md. Campo sem valor confirmado fica fora (nunca marcador, nunca chute).
+const homeUrl = new URL(`${base}/`, Astro.site).href;
+const personId = `${homeUrl}#person`; // só existe indexável (mesma regra do canonical)
 const person = {
   '@type': 'Person',
+  ...(indexable && { '@id': personId }),
   name: 'Nicole Karolyne Gomes',
   jobTitle: 'Senior Content Designer', // CONTENT §7; data de promoção ainda [TODO-NICOLE] (fora daqui)
   description: 'Senior Content Designer & UX Writer — product content, voice & tone systems, and technical documentation. Based in Brazil, working in English and Portuguese.',
@@ -19,8 +23,34 @@ const person = {
   address: { '@type': 'PostalAddress', addressLocality: 'Novo Hamburgo', addressRegion: 'RS', addressCountry: 'BR' },
   ...(canonical && { url: canonical }),
 };
+// F3: case = /work/<slug>/ com entrada. Marcador ([TODO / [PLACEHOLDER / [00) nunca vai ao JSON-LD: campo some.
+const slug = Astro.url.pathname.match(/\/work\/([^/]+)\/?$/)?.[1];
+const entry = slug ? await getEntry('work', slug) : undefined;
+const isCase = !!entry;
+const clean = (v?: string) => (v && !/\[(TODO|PLACEHOLDER|00)/.test(v) ? v : undefined);
+let caseLd: object[] = [];
+if (entry) {
+  const d = entry.data;
+  const url = indexable ? new URL(`${base}/work/${entry.id}/`, Astro.site).href : undefined;
+  const client = !d.selfInitiated ? clean(d.client) : undefined; // selfInitiated: nunca afirma cliente
+  const keywords = d.tags.map(clean).filter(Boolean).join(', ');
+  caseLd = [
+    { '@context': 'https://schema.org', '@type': 'CreativeWork', name: clean(d.title), description: clean(d.metaDescription), inLanguage: 'en',
+      ...(keywords && { keywords }), ...(url && { url }),
+      author: indexable ? { '@id': personId } : { '@type': 'Person', name: person.name },
+      ...(client && { sourceOrganization: { '@type': 'Organization', name: client } }),
+      isPartOf: { '@type': 'WebSite', name: 'Nicole Karolyne Gomes', ...(indexable && { url: homeUrl }) } },
+    // item (URL) só indexável; staging omite (Google exige item, mas staging é noindex).
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', ...(indexable && { item: homeUrl }) },
+      { '@type': 'ListItem', position: 2, name: 'Work', ...(indexable && { item: `${homeUrl}#work` }) },
+      { '@type': 'ListItem', position: 3, name: clean(d.title), ...(url && { item: url }) },
+    ] },
+  ];
+}
 const ld = [
   ...(isHome ? [{ '@context': 'https://schema.org', '@type': 'ProfilePage', name: title, ...(canonical && { url: canonical }), mainEntity: person }] : []),
+  ...caseLd,
   ...schema, // F3: CreativeWork + BreadcrumbList dos cases entram aqui
 ];
 // F6: @astrojs/sitemap entra em astro.config.mjs (integrations), só com PUBLIC_INDEXABLE=true.
@@ -31,7 +61,7 @@ const ld = [
 <meta name="description" content={description} />
 {!indexable && <meta name="robots" content="noindex, nofollow" />}
 {canonical && <link rel="canonical" href={canonical} />}
-<meta property="og:type" content={isHome ? 'profile' : 'website'} />
+<meta property="og:type" content={isHome ? 'profile' : isCase ? 'article' : 'website'} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:locale" content="en_US" />

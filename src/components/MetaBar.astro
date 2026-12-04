@@ -1,0 +1,25 @@
+---
+import en from '../i18n/en.json';
+// Ficha do case (DESIGN §6.9): ROLE · TEAM · TIMELINE · TOOLS · RESULT. 5 colunas ≥ 1024, 3 no tablet, 2 no mobile.
+// `selfInitiated`: Tag "Self-initiated project" logo acima do fio (margin-bottom 16).
+interface Props { role?: string; team?: string; timeline?: string; tools?: string; result?: string; selfInitiated?: boolean }
+const { role = '[TODO-NICOLE]', team = '[TODO-NICOLE]', timeline = '[TODO-NICOLE]', tools = '[TODO-NICOLE]', result = '[TODO-NICOLE]', selfInitiated = false } = Astro.props;
+const m = en.case.meta;
+const rows = [[m.role, role], [m.team, team], [m.timeline, timeline], [m.tools, tools], [m.result, result]] as const;
+---
+<div class="mb">
+  {selfInitiated && <p class="tag">{en.work.badge}</p>}
+  <dl>
+    {rows.map(([k, v]) => <div><dt>{k}</dt><dd class:list={{ res: k === m.result }}>{v}</dd></div>)}
+  </dl>
+</div>
+<style>
+  .mb { margin-top: 40px; }
+  .tag { margin-bottom: 16px; }
+  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; border-top: var(--rule) solid var(--color-text); padding-top: 16px; }
+  dt { font-family: var(--font-mono); font-size: var(--fs-12); letter-spacing: var(--ls-micro); color: var(--color-text-muted); }
+  dd { margin-top: 4px; font-size: var(--fs-16); overflow-wrap: anywhere; }
+  .res { font-weight: var(--fw-bold); }
+  @media (min-width: 768px) { dl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .mb { margin-top: 72px; } dl { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding-top: 20px; } dd { margin-top: 6px; } }
+</style>

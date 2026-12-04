@@ -1,0 +1,34 @@
+---
+import Pic from '../Pic.astro';
+import TranslationCaption from '../TranslationCaption.astro';
+// 10 Showcase A: faixa preta full-bleed, 1 tela grande (cols 2–11, 16:10) + legenda (cols 4–11).
+// Sem `src`: com `strings` a faixa fica e mostra 2–3 strings em mono no lugar da tela; sem `strings`, [PLACEHOLDER].
+interface Props { src?: ImageMetadata | string; alt: string; strings?: string[]; caption?: string; en?: string }
+const { src, alt, strings, caption, en } = Astro.props;
+const text = !src && strings?.length;
+---
+<section class="band show" data-block="showcase-a" aria-label={alt}>
+  <div class="container">
+    <figure class="g" data-reveal>
+      <div class="shot">
+        {text ? (
+          <div class="strings" lang="pt-BR">{strings!.map((s) => <p>{s}</p>)}</div>
+        ) : (
+          <Pic src={src} alt={alt} ratio="16 / 10" />
+        )}
+      </div>
+      {(caption || en) && <figcaption><TranslationCaption caption={caption} en={en} /></figcaption>}
+    </figure>
+  </div>
+</section>
+<style>
+  .show { margin-top: var(--bleed-gap); padding-block: var(--show-pad); }
+  figcaption { margin-top: 20px; }
+  .strings { display: grid; gap: 16px; padding: 24px; border-radius: 2px; background: var(--color-placeholder); font-family: var(--font-mono); font-size: var(--fs-16); line-height: 1.5; overflow-wrap: anywhere; }
+  @media (min-width: 768px) { .strings { padding: 40px; font-size: var(--fs-22); } }
+  @media (min-width: 1024px) {
+    .g { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter); }
+    .shot { grid-column: 2 / span 10; }
+    figcaption { grid-column: 4 / span 8; margin-top: 24px; }
+  }
+</style>

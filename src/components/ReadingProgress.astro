@@ -1,0 +1,13 @@
+---
+// Barra de leitura (DESIGN §6.10). Aqui só o elemento estático, escondido (scaleX(0)): não existe barra cheia permanente.
+// A4 (#10): scaleX(0→1) ligado à rolagem. Sem `scroll()` fica escondida. Continua ativa com reduced motion (só reflete a rolagem; DESIGN §11.3).
+---
+<div class="rp" aria-hidden="true" data-reading-progress></div>
+<style>
+  .rp { position: fixed; top: 0; left: 0; z-index: 6; width: 100%; height: var(--progress-h); background: var(--color-progress); transform-origin: left; transform: scaleX(0); }
+  @supports (animation-timeline: scroll()) {
+    .rp { animation: grow linear both; }
+    .rp:is(.rp) { animation-timeline: scroll(root block); } /* regra separada: lightningcss funde no shorthand, que o Chrome não aceita */
+    @keyframes grow { to { transform: scaleX(1); } }
+  }
+</style>

@@ -1,0 +1,7 @@
+---
+import ScreenRow from './ScreenRow.astro';
+import type { Screen } from '../../lib/types';
+// 05 Gallery: 2–3 telas do mesmo fluxo, 9:16. Legenda numerada "01 · label" + linha EN. Mobile: carrossel.
+interface Props { screens: Screen[]; label: string }
+---
+<ScreenRow items={Astro.props.screens} variant="gallery" label={Astro.props.label} />
